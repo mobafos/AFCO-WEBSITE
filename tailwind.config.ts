@@ -11,7 +11,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        headline: ['Merriweather', 'serif'],
         code: ['monospace'],
       },
       colors: {
@@ -65,6 +65,15 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        // Custom colors from proposal for direct use if needed
+        'lime-green': '#63BB3F',
+        'teal-green': '#076A65',
+        'dark-navy': '#071019',
+        'soft-gray-blue': '#5D5F6D',
+        'placeholder-bg': '#CCCCCC',
+        'placeholder-text': '#7A7A7A',
+        'medium-gray': '#5D5F6D',
+        'dark-gray-nav': '#2E2E2E',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -93,6 +102,10 @@ export default {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
+      letterSpacing: {
+        '2px': '2px',
+        '1px': '1px',
+      }
     },
   },
   plugins: [require('tailwindcss-animate')],
