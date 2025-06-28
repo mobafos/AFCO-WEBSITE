@@ -55,7 +55,7 @@ export default function Home() {
                   <div className="h-12 w-px bg-border/50 hidden sm:block"></div>
                   <StatItem value={3000} suffix="+" label="SATISFIED CLIENTS" />
                    <div className="h-12 w-px bg-border/50 hidden sm:block"></div>
-                  <StatItem value={25} suffix="+" label="YEARS" />
+                  <StatItem value={25} suffix="+" label="YEARS OF TRUST" />
                 </div>
               </div>
             </div>
