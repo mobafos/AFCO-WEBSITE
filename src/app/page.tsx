@@ -10,14 +10,21 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
       <main className="flex-grow">
-        <section className="relative flex flex-col overflow-hidden">
-          {/* Subtle background element */}
-          <div aria-hidden="true" className="absolute inset-0 -z-10">
-            <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-secondary/50" />
+        <section className="relative flex flex-col overflow-hidden text-white">
+          <div aria-hidden="true" className="absolute inset-0 -z-20">
+            <video
+              src="https://videos.pexels.com/video-files/16555148/16555148-uhd_2560_1440_50fps.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover"
+            />
           </div>
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/60" />
 
           {/* Main Content */}
-          <div className="w-full p-6 sm:p-12 lg:py-32 lg:px-16 flex flex-col justify-center items-center">
+          <div className="relative z-10 w-full p-6 sm:p-12 lg:py-32 lg:px-16 flex flex-col justify-center items-center">
             <div className="max-w-5xl mx-auto text-center">
               {/* Top Label / Slogan */}
               <p className="font-body uppercase text-primary font-light tracking-widest text-sm md:text-base mb-8 md:mb-10 pt-10 lg:pt-0">
@@ -25,12 +32,12 @@ export default function Home() {
               </p>
 
               {/* Main Headline */}
-              <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-foreground mb-6">
+              <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
                 Pakistan’s Most Trusted Legal | Tax & Corporate Advisors
               </h1>
 
               {/* Supporting Paragraph */}
-              <p className="font-body text-muted-foreground text-base md:text-lg lg:text-xl max-w-3xl mx-auto mb-8 md:mb-12">
+              <p className="font-body text-gray-200 text-base md:text-lg lg:text-xl max-w-3xl mx-auto mb-8 md:mb-12">
                 Trusted by professionals and enterprises for expert guidance, risk management, and strategic growth.
               </p>
 
@@ -42,7 +49,7 @@ export default function Home() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="font-bold text-base py-4 px-8 rounded-md w-full sm:w-auto"
+                  className="font-bold text-base py-4 px-8 rounded-md w-full sm:w-auto border-white text-white hover:bg-white hover:text-black transition-colors"
                 >
                   Explore More
                 </Button>
@@ -52,9 +59,9 @@ export default function Home() {
               <div className="w-full max-w-4xl mx-auto p-6 sm:p-8">
                 <div className="flex flex-col space-y-8 sm:flex-row sm:space-y-0 justify-around items-center">
                   <StatItem value={500} suffix="+" label="SUCCESSFUL CASES" />
-                  <div className="h-12 w-px bg-border/50 hidden sm:block"></div>
+                  <div className="h-12 w-px bg-white/30 hidden sm:block"></div>
                   <StatItem value={3000} suffix="+" label="SATISFIED CLIENTS" />
-                   <div className="h-12 w-px bg-border/50 hidden sm:block"></div>
+                   <div className="h-12 w-px bg-white/30 hidden sm:block"></div>
                   <StatItem value={25} suffix="+" label="YEARS OF TRUST" />
                 </div>
               </div>
