@@ -15,28 +15,29 @@ export default function Home() {
           <div 
             className="w-full p-6 sm:p-12 lg:py-24 lg:px-16 flex flex-col justify-center items-center"
           >
-            <div className="max-w-3xl mx-auto text-center">
+            <div className="max-w-4xl mx-auto text-center">
               {/* Top Label / Slogan */}
               <p className="font-body uppercase text-primary font-light tracking-2px text-sm md:text-base mb-8 md:mb-10 pt-10 lg:pt-0">
                 SINCE 1998
               </p>
 
               {/* Main Headline */}
-              <h1 className="font-headline text-4xl sm:text-5xl md:text-[56px] font-bold leading-tight text-foreground mb-6">
+              <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-foreground mb-6">
                 Pakistan’s Most Trusted Legal | Tax & Corporate Advisors
               </h1>
 
               {/* Supporting Paragraph */}
-              <p className="font-body text-muted-foreground text-base max-w-lg mx-auto mb-6 md:mb-8">
+              <p className="font-body text-muted-foreground text-base md:text-lg max-w-2xl mx-auto mb-6 md:mb-8">
                 Trusted by professionals and enterprises for expert guidance, risk management, and strategic growth.
               </p>
 
               {/* CTA Buttons Row */}
               <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-10 md:mb-12 justify-center">
-                <Button className="bg-primary text-primary-foreground font-bold text-sm py-3 px-5 rounded-md shadow-lg hover:bg-primary/90 w-full sm:w-auto">
+                <Button size="lg" className="bg-primary text-primary-foreground font-bold text-sm py-3 px-5 rounded-md shadow-lg hover:bg-primary/90 w-full sm:w-auto">
                   Get Free Quote
                 </Button>
                 <Button
+                  size="lg"
                   variant="outline"
                   className="font-bold text-sm py-3 px-5 rounded-md w-full sm:w-auto"
                 >
@@ -45,7 +46,7 @@ export default function Home() {
               </div>
 
               {/* Statistics Section */}
-              <div className="flex flex-col space-y-6 sm:flex-row sm:space-y-0 sm:space-x-8 md:space-x-10 justify-center">
+              <div className="flex flex-col space-y-6 sm:flex-row sm:space-y-0 sm:space-x-8 md:space-x-12 justify-center">
                 <StatItem number="456K" label="CASE WINS" />
                 <StatItem number="253K" label="CLIENTS" />
                 <StatItem number="368K" label="COFFEES" />
@@ -54,13 +55,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-background border-t border-b border-border py-12">
+        <section className="bg-background border-t border-b border-border py-12 lg:py-16">
           <ClientLogos />
         </section>
 
         <section id="services" className="bg-secondary py-20 sm:py-28">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
               <ServiceCard
                 icon={Settings}
                 number="01"

@@ -15,7 +15,7 @@ const Navbar = () => {
 
   return (
     <nav className="bg-background shadow-md sticky top-0 z-50">
-      <div className="container mx-auto px-6 md:px-8 lg:px-16 py-4 flex justify-between items-center">
+      <div className="container mx-auto px-6 md:px-8 lg:px-16 py-5 flex justify-between items-center">
         {/* Left Side: Logo */}
         <div>
           <Link href="/" className="cursor-pointer">
@@ -28,7 +28,7 @@ const Navbar = () => {
         <ul className="hidden lg:flex items-center space-x-8">
           {navLinks.map((link) => (
             <li key={link.label}>
-              <Link href={link.href} className="text-[#2E2E2E] text-sm font-bold hover:text-primary transition-colors">
+              <Link href={link.href} className="text-[#2E2E2E] text-base font-bold hover:text-primary transition-colors">
                 {link.label}
               </Link>
             </li>
@@ -36,7 +36,7 @@ const Navbar = () => {
         </ul>
 
         {/* Top-Right Button (hidden on small screens) */}
-        <Button className="hidden lg:inline-flex bg-primary text-primary-foreground font-bold text-sm py-2.5 px-4 rounded-md hover:bg-primary/90">
+        <Button size="lg" className="hidden lg:inline-flex bg-primary text-primary-foreground font-bold text-sm py-2.5 px-4 rounded-md hover:bg-primary/90">
           Get Free Quote
         </Button>
         
