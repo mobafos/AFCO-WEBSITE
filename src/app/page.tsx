@@ -23,9 +23,7 @@ export default function Home() {
 
             {/* Main Headline */}
             <h1 className="font-headline text-4xl sm:text-5xl md:text-[56px] font-bold leading-tight text-foreground mb-6">
-              People Do Not Win
-              <br />
-              People Fights – <span className="text-primary">Lawyers Do</span>
+              Pakistan’s Most Trusted Legal, Tax & Corporate Advisors
             </h1>
 
             {/* Supporting Paragraph */}
