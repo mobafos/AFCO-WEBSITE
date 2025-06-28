@@ -75,9 +75,6 @@ export default function Home() {
               data-ai-hint="legal document"
             />
           </div>
-          <div className="absolute right-4 lg:right-8 bottom-8 text-white/30 text-xs [writing-mode:vertical-rl] transform rotate-180">
-            <span>Facebook &nbsp;&middot;&nbsp; Twitter &nbsp;&middot;&nbsp; Instagram</span>
-          </div>
         </div>
       </main>
 
