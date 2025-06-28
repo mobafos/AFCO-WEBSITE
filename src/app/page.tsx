@@ -50,8 +50,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Right Column (Dark Navy Background) */}
-        <div className="w-full lg:w-1/2 bg-dark-navy flex items-center justify-center relative p-8 md:p-16 min-h-[50vh] lg:min-h-0">
+        {/* Right Column (White Background) */}
+        <div className="w-full lg:w-1/2 bg-background flex items-center justify-center relative p-8 md:p-16 min-h-[50vh] lg:min-h-0">
           {/* Decorative Accent Rectangle */}
           <div 
             className="absolute top-[20%] left-[15%] w-32 h-48 md:w-40 md:h-60 bg-accent opacity-30 transform -rotate-12 blur-sm -z-0"
@@ -82,7 +82,7 @@ export default function Home() {
 
           {/* Vertical Social Media Text */}
           <div className="absolute right-4 md:right-8 top-1/2 transform -translate-y-1/2 -rotate-90 origin-center hidden sm:block">
-            <p className="font-body text-background/70 font-thin text-xs tracking-1px whitespace-nowrap">
+            <p className="font-body text-muted-foreground font-thin text-xs tracking-1px whitespace-nowrap">
               Instagram · Twitter · Facebook
             </p>
           </div>
