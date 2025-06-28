@@ -35,7 +35,7 @@ export default function Home() {
           </div>
 
           {/* Main Content */}
-          <div className="relative w-full p-6 sm:p-12 lg:py-32 lg:px-16 flex flex-col justify-center items-center">
+          <div className="relative w-full p-6 sm:p-12 lg:pt-32 lg:pb-20 lg:px-16 flex flex-col justify-center items-center">
             <div className="max-w-5xl mx-auto text-center">
               {/* Top Label / Slogan */}
               <p className="font-body uppercase text-primary font-light tracking-widest text-sm md:text-base mb-8 md:mb-10 pt-10 lg:pt-0">
@@ -53,7 +53,7 @@ export default function Home() {
               </p>
 
               {/* CTA Buttons Row */}
-              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-16 md:mb-20 justify-center">
+              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12 justify-center">
                 <Button size="lg" className="bg-primary text-primary-foreground font-bold text-base py-4 px-8 rounded-md shadow-lg hover:bg-primary/90 w-full sm:w-auto">
                   Get Free Quote
                 </Button>
