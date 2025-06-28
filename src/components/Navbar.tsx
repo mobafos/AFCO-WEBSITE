@@ -1,9 +1,26 @@
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { Menu } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { cn } from '@/lib/utils';
 
 const Navbar = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   const navLinks = [
     { href: '#', label: 'Home' },
     { href: '#services', label: 'Services' },
@@ -14,13 +31,22 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="bg-background shadow-md sticky top-0 z-50">
+    <nav className={cn(
+      "sticky top-0 z-50 transition-colors duration-300",
+      isScrolled ? "bg-background shadow-md" : "bg-transparent"
+    )}>
       <div className="container mx-auto px-6 md:px-8 lg:px-16 py-5 flex justify-between items-center">
         {/* Left Side: Logo */}
         <div>
           <Link href="/" className="cursor-pointer">
-            <h2 className="font-headline text-2xl md:text-3xl font-bold text-foreground">AFCO</h2>
-            <p className="text-muted-foreground uppercase text-[10px] tracking-wider font-medium">ASIF FARID & COMPANY</p>
+            <h2 className={cn(
+              "font-headline text-2xl md:text-3xl font-bold transition-colors",
+              isScrolled ? "text-foreground" : "text-white"
+            )}>AFCO</h2>
+            <p className={cn(
+              "uppercase text-[10px] tracking-wider font-medium transition-colors",
+              isScrolled ? "text-muted-foreground" : "text-gray-200"
+            )}>ASIF FARID & COMPANY</p>
           </Link>
         </div>
 
@@ -28,7 +54,10 @@ const Navbar = () => {
         <ul className="hidden lg:flex items-center space-x-8">
           {navLinks.map((link) => (
             <li key={link.label}>
-              <Link href={link.href} className="text-[#2E2E2E] text-base font-bold hover:text-primary transition-colors">
+              <Link href={link.href} className={cn(
+                "text-base font-bold hover:text-primary transition-colors",
+                isScrolled ? "text-[#2E2E2E]" : "text-white"
+              )}>
                 {link.label}
               </Link>
             </li>
@@ -36,7 +65,14 @@ const Navbar = () => {
         </ul>
 
         {/* Top-Right Button (hidden on small screens) */}
-        <Button size="lg" className="hidden lg:inline-flex bg-primary text-primary-foreground font-bold text-sm py-2.5 px-4 rounded-md hover:bg-primary/90">
+        <Button
+          size="lg"
+          variant={isScrolled ? 'default' : 'outline'}
+          className={cn(
+            "hidden lg:inline-flex font-bold text-sm transition-colors",
+            !isScrolled && 'border-white text-white hover:bg-white hover:text-black'
+          )}
+        >
           Get Free Quote
         </Button>
         
@@ -44,7 +80,7 @@ const Navbar = () => {
         <div className="lg:hidden">
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className={cn("transition-colors", isScrolled ? "text-foreground hover:bg-accent/10" : "text-white hover:bg-white/20")}>
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Open menu</span>
               </Button>
