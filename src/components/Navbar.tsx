@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Menu } from 'lucide-react';
 
 const Navbar = () => {
   const navLinks = [
     { href: '#', label: 'Home' },
-    { href: '#', label: 'Services' },
+    { href: '#services', label: 'Services' },
     { href: '#', label: 'Team' },
     { href: '#', label: 'About' },
     { href: '#', label: 'News' },
@@ -13,7 +15,7 @@ const Navbar = () => {
 
   return (
     <nav className="bg-background shadow-md sticky top-0 z-50">
-      <div className="container mx-auto px-8 lg:px-16 py-4 flex justify-between items-center">
+      <div className="container mx-auto px-6 md:px-8 lg:px-16 py-4 flex justify-between items-center">
         {/* Left Side: Logo */}
         <div>
           <Link href="/" className="cursor-pointer">
@@ -26,7 +28,7 @@ const Navbar = () => {
         <ul className="hidden lg:flex items-center space-x-8">
           {navLinks.map((link) => (
             <li key={link.label}>
-              <Link href={link.href} className="text-[#2E2E2E] text-sm hover:text-primary transition-colors">
+              <Link href={link.href} className="text-[#2E2E2E] text-sm font-bold hover:text-primary transition-colors">
                 {link.label}
               </Link>
             </li>
@@ -38,11 +40,44 @@ const Navbar = () => {
           Get Free Quote
         </Button>
         
-        {/* Mobile Menu Button (placeholder, actual menu would need more setup) */}
+        {/* Mobile Menu Button */}
         <div className="lg:hidden">
-          <Button variant="ghost" size="icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-          </Button>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-[300px] sm:w-[400px] p-0">
+              <div className="p-6">
+                <div className="mb-8">
+                  <SheetClose asChild>
+                    <Link href="/" className="cursor-pointer">
+                      <h2 className="font-headline text-2xl font-bold text-foreground">AFCO</h2>
+                      <p className="text-muted-foreground uppercase text-[10px] tracking-wider font-medium">ASIF FARID & COMPANY</p>
+                    </Link>
+                  </SheetClose>
+                </div>
+                <ul className="flex flex-col space-y-4">
+                  {navLinks.map((link) => (
+                    <li key={link.label}>
+                      <SheetClose asChild>
+                        <Link href={link.href} className="text-lg font-medium text-foreground hover:text-primary transition-colors">
+                          {link.label}
+                        </Link>
+                      </SheetClose>
+                    </li>
+                  ))}
+                </ul>
+                <SheetClose asChild>
+                  <Button className="w-full mt-8 bg-primary text-primary-foreground font-bold py-3 px-5 rounded-md shadow-lg hover:bg-primary/90">
+                    Get Free Quote
+                  </Button>
+                </SheetClose>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </nav>
