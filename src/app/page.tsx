@@ -8,23 +8,35 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
       <main className="flex-grow flex flex-col lg:flex-row">
-        {/* Left Column (White Background) */}
-        <div className="w-full lg:w-1/2 bg-background p-8 sm:p-12 md:p-16 flex flex-col justify-center">
-          <div className="max-w-xl mx-auto lg:mx-0">
+        {/* Left Column (with background image) */}
+        <div 
+          className="w-full lg:w-1/2 p-8 sm:p-12 md:p-16 flex flex-col justify-center relative overflow-hidden"
+          data-ai-hint="law library"
+        >
+          <Image
+            src="https://placehold.co/1200x800.png"
+            alt="Law library background"
+            layout="fill"
+            objectFit="cover"
+            className="z-0"
+            priority
+          />
+          <div className="absolute inset-0 bg-dark-navy/80 z-10"></div>
+          <div className="max-w-xl mx-auto lg:mx-0 relative z-20">
             {/* Top Label / Slogan */}
             <p className="font-body uppercase text-primary font-light tracking-2px text-sm md:text-base mb-8 md:mb-10 pt-10 lg:pt-0">
               LEGALIZED SINCE 2002
             </p>
 
             {/* Main Headline */}
-            <h1 className="font-headline text-4xl sm:text-5xl md:text-[56px] font-bold leading-tight text-foreground mb-6">
+            <h1 className="font-headline text-4xl sm:text-5xl md:text-[56px] font-bold leading-tight text-white mb-6">
               People Do Not Win
               <br />
-              People Fights – <span className="text-accent">Lawyers Do</span>
+              People Fights – <span className="text-primary">Lawyers Do</span>
             </h1>
 
             {/* Supporting Paragraph */}
-            <p className="font-body text-muted-foreground text-base max-w-lg mb-6 md:mb-8">
+            <p className="font-body text-white/80 text-base max-w-lg mb-6 md:mb-8">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
             </p>
 
@@ -35,7 +47,7 @@ export default function Home() {
               </Button>
               <Button
                 variant="outline"
-                className="font-bold text-sm py-3 px-5 rounded-md border-2 border-foreground text-foreground hover:bg-foreground/5 hover:text-foreground w-full sm:w-auto"
+                className="font-bold text-sm py-3 px-5 rounded-md border-2 border-white text-white hover:bg-white/10 hover:text-white w-full sm:w-auto"
               >
                 Explore More
               </Button>
@@ -43,9 +55,9 @@ export default function Home() {
 
             {/* Statistics Section */}
             <div className="flex flex-col space-y-6 sm:flex-row sm:space-y-0 sm:space-x-8 md:space-x-10">
-              <StatItem number="456K" label="CASE WINS" />
-              <StatItem number="253K" label="CLIENTS" />
-              <StatItem number="368K" label="COFFEES" />
+              <StatItem number="456K" label="CASE WINS" numberColor="text-white" />
+              <StatItem number="253K" label="CLIENTS" numberColor="text-white" />
+              <StatItem number="368K" label="COFFEES" numberColor="text-white" />
             </div>
           </div>
         </div>
