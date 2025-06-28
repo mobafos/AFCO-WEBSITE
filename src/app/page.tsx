@@ -21,6 +21,17 @@ export default function Home() {
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-black/60" />
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: `
+                  radial-gradient(circle at top left, hsl(var(--primary) / 0.2), transparent 40%),
+                  radial-gradient(circle at top right, hsl(var(--primary) / 0.2), transparent 40%),
+                  radial-gradient(circle at bottom left, hsl(var(--primary) / 0.2), transparent 40%),
+                  radial-gradient(circle at bottom right, hsl(var(--primary) / 0.2), transparent 40%)
+                `,
+              }}
+            />
           </div>
 
           {/* Main Content */}
