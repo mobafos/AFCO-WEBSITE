@@ -5,6 +5,7 @@ import Image from 'next/image';
 import ServiceCard from '@/components/ServiceCard';
 import { Settings, Award, TrendingUp } from 'lucide-react';
 import ClientLogos from '@/components/ClientLogos';
+import Typewriter from '@/components/Typewriter';
 
 export default function Home() {
   return (
@@ -23,7 +24,12 @@ export default function Home() {
 
             {/* Main Headline */}
             <h1 className="font-headline text-4xl sm:text-5xl md:text-[56px] font-bold leading-tight text-foreground mb-6">
-              Pakistan’s Most Trusted Legal | Tax & Corporate Advisors
+              Pakistan’s Most Trusted{' '}
+              <Typewriter
+                words={['Legal', 'Tax', 'Corporate']}
+                className="text-primary"
+              />{' '}
+              Advisors
             </h1>
 
             {/* Supporting Paragraph */}
