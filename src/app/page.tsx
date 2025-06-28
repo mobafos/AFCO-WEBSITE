@@ -53,7 +53,7 @@ export default function Home() {
                 <div className="flex flex-col space-y-8 sm:flex-row sm:space-y-0 justify-around items-center">
                   <StatItem value={500} suffix="+" label="CASE WINS" />
                   <div className="h-12 w-px bg-border/50 hidden sm:block"></div>
-                  <StatItem value={250} suffix="K+" label="CLIENTS" />
+                  <StatItem value={3000} suffix="+" label="CLIENTS" />
                    <div className="h-12 w-px bg-border/50 hidden sm:block"></div>
                   <StatItem value={360} suffix="K+" label="COFFEES" />
                 </div>
