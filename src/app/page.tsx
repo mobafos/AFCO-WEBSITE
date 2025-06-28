@@ -18,7 +18,7 @@ export default function Home() {
           <div className="max-w-xl mx-auto lg:mx-0">
             {/* Top Label / Slogan */}
             <p className="font-body uppercase text-primary font-light tracking-2px text-sm md:text-base mb-8 md:mb-10 pt-10 lg:pt-0">
-              LEGALIZED SINCE 2002
+              SINCE 1998
             </p>
 
             {/* Main Headline */}
