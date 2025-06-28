@@ -28,7 +28,7 @@ export default function Home() {
 
             {/* Supporting Paragraph */}
             <p className="font-body text-muted-foreground text-base max-w-lg mb-6 md:mb-8">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Trusted by professionals and enterprises for expert guidance, risk management, and strategic growth.
             </p>
 
             {/* CTA Buttons Row */}
