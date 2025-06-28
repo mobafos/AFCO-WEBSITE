@@ -64,20 +64,18 @@ export default function Home() {
           <div className="w-full lg:w-5/12 bg-dark-navy flex items-center justify-center relative p-8 md:p-16 min-h-[50vh] lg:min-h-0">
             <div className="relative w-full max-w-sm mx-auto h-[450px] sm:h-[500px] lg:max-w-[450px]">
               <Image
-                src="https://placehold.co/300x450.png"
+                src="https://images.pexels.com/photos/416405/pexels-photo-416405.jpeg"
                 alt="Lawyer portrait"
                 width={300}
                 height={450}
-                className="rounded-lg shadow-2xl absolute top-0 right-0"
-                data-ai-hint="lawyer portrait"
+                className="rounded-lg shadow-2xl absolute top-0 right-0 object-cover"
               />
               <Image
-                src="https://placehold.co/280x420.png"
+                src="https://images.pexels.com/photos/416405/pexels-photo-416405.jpeg"
                 alt="Legal document"
                 width={280}
                 height={420}
-                className="rounded-lg shadow-2xl absolute bottom-0 left-0 z-10"
-                data-ai-hint="legal document"
+                className="rounded-lg shadow-2xl absolute bottom-0 left-0 z-10 object-cover"
               />
             </div>
           </div>
