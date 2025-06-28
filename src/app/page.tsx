@@ -56,7 +56,7 @@ export default function Home() {
 
               {/* CTA Buttons Row */}
               <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12 justify-center opacity-0 animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
-                <Button size="lg" className="bg-primary text-primary-foreground font-bold text-base py-4 px-8 rounded-md shadow-lg hover:bg-primary/90 w-full sm:w-auto">
+                <Button size="lg" className="btn-ripple bg-primary text-primary-foreground font-bold text-base py-4 px-8 rounded-md shadow-lg w-full sm:w-auto">
                   Get Free Quote
                 </Button>
                 <Button
