@@ -7,22 +7,23 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
-      <main className="flex-grow flex flex-col lg:flex-row">
-        {/* Left Column (with background image) */}
-        <div 
-          className="w-full lg:w-1/2 p-8 sm:p-12 md:p-16 flex flex-col justify-center relative overflow-hidden"
+      <main className="flex-grow flex flex-col lg:flex-row relative">
+        <Image
+          src="https://placehold.co/1920x1080.png"
+          alt="Law library background"
+          layout="fill"
+          objectFit="cover"
+          className="z-0"
+          priority
           data-ai-hint="law library"
+        />
+        <div className="absolute inset-0 bg-dark-navy/80 z-10"></div>
+
+        {/* Left Column */}
+        <div 
+          className="w-full lg:w-1/2 p-8 sm:p-12 md:p-16 flex flex-col justify-center relative z-20"
         >
-          <Image
-            src="https://placehold.co/1200x800.png"
-            alt="Law library background"
-            layout="fill"
-            objectFit="cover"
-            className="z-0"
-            priority
-          />
-          <div className="absolute inset-0 bg-dark-navy/80 z-10"></div>
-          <div className="max-w-xl mx-auto lg:mx-0 relative z-20">
+          <div className="max-w-xl mx-auto lg:mx-0">
             {/* Top Label / Slogan */}
             <p className="font-body uppercase text-primary font-light tracking-2px text-sm md:text-base mb-8 md:mb-10 pt-10 lg:pt-0">
               LEGALIZED SINCE 2002
@@ -62,17 +63,9 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Right Column (Image) */}
-        <div className="w-full lg:w-1/2 relative min-h-[50vh] lg:min-h-0">
-          <Image 
-            src="https://placehold.co/800x1200.png"
-            alt="Person working at a desk"
-            layout="fill"
-            objectFit="cover"
-            className="w-full h-full"
-            data-ai-hint="person desk"
-            priority
-          />
+        {/* Right Column (empty to show background) */}
+        <div className="w-full lg:w-1/2 relative z-20 min-h-[50vh] lg:min-h-0">
+          {/* This column is empty but takes up space, allowing the background image to be visible. */}
         </div>
       </main>
     </div>
