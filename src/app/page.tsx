@@ -61,7 +61,7 @@ export default function Home() {
                 </Button>
                 <Button
                   size="lg"
-                  className="sh02 bg-[#256a7b] text-white hover:bg-[#256a7b]/90 font-bold text-base py-4 px-8 rounded-md w-full sm:w-auto transition-colors"
+                  className="sh02 bg-[#256a7b] text-white hover:bg-[#256a7b]/90 font-bold text-base py-4 px-8 rounded-md w-full sm:w-auto transition-all duration-300 hover:scale-110"
                 >
                   Explore More
                 </Button>
