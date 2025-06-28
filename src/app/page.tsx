@@ -10,8 +10,8 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
       <main className="flex-grow">
-        <section className="relative flex flex-col overflow-hidden text-white">
-          <div aria-hidden="true" className="absolute inset-0 -z-20">
+        <section className="relative flex flex-col overflow-hidden">
+          <div aria-hidden="true" className="absolute inset-0">
             <video
               src="https://videos.pexels.com/video-files/16555148/16555148-uhd_2560_1440_50fps.mp4"
               autoPlay
@@ -20,11 +20,11 @@ export default function Home() {
               playsInline
               className="w-full h-full object-cover"
             />
+            <div className="absolute inset-0 bg-black/60" />
           </div>
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/60" />
 
           {/* Main Content */}
-          <div className="relative z-10 w-full p-6 sm:p-12 lg:py-32 lg:px-16 flex flex-col justify-center items-center">
+          <div className="relative w-full p-6 sm:p-12 lg:py-32 lg:px-16 flex flex-col justify-center items-center">
             <div className="max-w-5xl mx-auto text-center">
               {/* Top Label / Slogan */}
               <p className="font-body uppercase text-primary font-light tracking-widest text-sm md:text-base mb-8 md:mb-10 pt-10 lg:pt-0">
@@ -32,7 +32,7 @@ export default function Home() {
               </p>
 
               {/* Main Headline */}
-              <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+              <h1 className="font-headline text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
                 Pakistan’s Most Trusted Legal | Tax & Corporate Advisors
               </h1>
 
