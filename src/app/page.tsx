@@ -10,46 +10,53 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
       <main className="flex-grow">
-        <section className="flex flex-col">
+        <section className="relative flex flex-col overflow-hidden">
+          {/* Subtle background element */}
+          <div aria-hidden="true" className="absolute inset-0 -z-10">
+            <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-secondary/50" />
+          </div>
+
           {/* Main Content */}
-          <div 
-            className="w-full p-6 sm:p-12 lg:py-24 lg:px-16 flex flex-col justify-center items-center"
-          >
-            <div className="max-w-4xl mx-auto text-center">
+          <div className="w-full p-6 sm:p-12 lg:py-32 lg:px-16 flex flex-col justify-center items-center">
+            <div className="max-w-5xl mx-auto text-center">
               {/* Top Label / Slogan */}
-              <p className="font-body uppercase text-primary font-light tracking-2px text-sm md:text-base mb-8 md:mb-10 pt-10 lg:pt-0">
+              <p className="font-body uppercase text-primary font-light tracking-widest text-sm md:text-base mb-8 md:mb-10 pt-10 lg:pt-0">
                 SINCE 1998
               </p>
 
               {/* Main Headline */}
-              <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-foreground mb-6">
+              <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-foreground mb-6">
                 Pakistan’s Most Trusted Legal | Tax & Corporate Advisors
               </h1>
 
               {/* Supporting Paragraph */}
-              <p className="font-body text-muted-foreground text-base md:text-lg max-w-2xl mx-auto mb-6 md:mb-8">
+              <p className="font-body text-muted-foreground text-base md:text-lg lg:text-xl max-w-3xl mx-auto mb-8 md:mb-12">
                 Trusted by professionals and enterprises for expert guidance, risk management, and strategic growth.
               </p>
 
               {/* CTA Buttons Row */}
-              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-10 md:mb-12 justify-center">
-                <Button size="lg" className="bg-primary text-primary-foreground font-bold text-sm py-3 px-5 rounded-md shadow-lg hover:bg-primary/90 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-16 md:mb-20 justify-center">
+                <Button size="lg" className="bg-primary text-primary-foreground font-bold text-base py-4 px-8 rounded-md shadow-lg hover:bg-primary/90 w-full sm:w-auto">
                   Get Free Quote
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
-                  className="font-bold text-sm py-3 px-5 rounded-md w-full sm:w-auto"
+                  className="font-bold text-base py-4 px-8 rounded-md w-full sm:w-auto"
                 >
                   Explore More
                 </Button>
               </div>
 
               {/* Statistics Section */}
-              <div className="flex flex-col space-y-6 sm:flex-row sm:space-y-0 sm:space-x-8 md:space-x-12 justify-center">
-                <StatItem number="456K" label="CASE WINS" />
-                <StatItem number="253K" label="CLIENTS" />
-                <StatItem number="368K" label="COFFEES" />
+              <div className="w-full max-w-4xl mx-auto bg-card/50 backdrop-blur-sm border border-border/50 rounded-lg p-6 sm:p-8 shadow-sm">
+                <div className="flex flex-col space-y-8 sm:flex-row sm:space-y-0 justify-around items-center">
+                  <StatItem number="456K" label="CASE WINS" />
+                  <div className="h-12 w-px bg-border/50 hidden sm:block"></div>
+                  <StatItem number="253K" label="CLIENTS" />
+                   <div className="h-12 w-px bg-border/50 hidden sm:block"></div>
+                  <StatItem number="368K" label="COFFEES" />
+                </div>
               </div>
             </div>
           </div>
