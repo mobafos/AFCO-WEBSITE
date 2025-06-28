@@ -1,13 +1,87 @@
+'use client';
+
+import React, { useState, useEffect, useRef } from 'react';
+
 interface StatItemProps {
-  number: string;
+  value: number;
   label: string;
-  numberColor?: string;
+  suffix?: string;
+  duration?: number;
 }
 
-const StatItem: React.FC<StatItemProps> = ({ number, label, numberColor = "text-foreground" }) => {
+// Custom hook to detect when an element is visible on screen
+const useIntersectionObserver = (
+  ref: React.RefObject<HTMLElement>,
+  options: IntersectionObserverInit
+) => {
+  const [isIntersecting, setIntersecting] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIntersecting(true);
+        observer.disconnect();
+      }
+    }, options);
+
+    const currentRef = ref.current;
+    if (currentRef) {
+      observer.observe(currentRef);
+    }
+
+    return () => {
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
+    };
+  }, [ref, options]);
+
+  return isIntersecting;
+};
+
+const StatItem: React.FC<StatItemProps> = ({ value, label, suffix = '', duration = 2000 }) => {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const isVisible = useIntersectionObserver(ref, { threshold: 0.1 });
+
+  useEffect(() => {
+    if (isVisible) {
+      let start = 0;
+      const end = value;
+      if (start === end) {
+        setCount(end);
+        return;
+      };
+
+      let startTime: number | null = null;
+
+      const animate = (timestamp: number) => {
+        if (!startTime) startTime = timestamp;
+        const progress = timestamp - startTime;
+        const percentage = Math.min(progress / duration, 1);
+        
+        // easeOutExpo easing function
+        const easedProgress = percentage === 1 ? 1 : 1 - Math.pow(2, -10 * percentage);
+
+        const currentCount = Math.floor(easedProgress * end);
+        setCount(currentCount);
+
+        if (progress < duration) {
+          requestAnimationFrame(animate);
+        } else {
+          setCount(end);
+        }
+      };
+
+      requestAnimationFrame(animate);
+    }
+  }, [isVisible, value, duration]);
+
   return (
-    <div className="flex flex-col items-center text-center">
-      <span className={`font-body text-3xl md:text-4xl lg:text-5xl font-bold ${numberColor}`}>{number}</span>
+    <div ref={ref} className="flex flex-col items-center text-center">
+      <span className="font-body text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
+        {count}{suffix}
+      </span>
       <span className="font-body uppercase text-xs md:text-sm text-primary font-medium mt-1">{label}</span>
     </div>
   );
