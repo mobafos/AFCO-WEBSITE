@@ -51,7 +51,7 @@ export default function Home() {
               {/* Statistics Section */}
               <div className="w-full max-w-4xl mx-auto bg-card/50 backdrop-blur-sm border border-border/50 rounded-lg p-6 sm:p-8 shadow-sm">
                 <div className="flex flex-col space-y-8 sm:flex-row sm:space-y-0 justify-around items-center">
-                  <StatItem value={500} suffix="+" label="CASE WINS" />
+                  <StatItem value={500} suffix="+" label="SUCCESSFUL CASES" />
                   <div className="h-12 w-px bg-border/50 hidden sm:block"></div>
                   <StatItem value={3000} suffix="+" label="CLIENTS" />
                    <div className="h-12 w-px bg-border/50 hidden sm:block"></div>

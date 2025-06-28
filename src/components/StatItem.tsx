@@ -78,7 +78,7 @@ const StatItem: React.FC<StatItemProps> = ({ value, label, suffix = '', duration
   }, [isVisible, value, duration]);
 
   return (
-    <div ref={ref} className="flex flex-col items-center text-center">
+    <div ref={ref} className="flex flex-col items-center text-center sm:flex-1">
       <span className="font-body text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
         {count}{suffix}
       </span>
