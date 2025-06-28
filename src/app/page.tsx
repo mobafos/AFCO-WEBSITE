@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import ServiceCard from '@/components/ServiceCard';
 import { Settings, Award, TrendingUp } from 'lucide-react';
+import ClientLogos from '@/components/ClientLogos';
 
 export default function Home() {
   return (
@@ -79,6 +80,10 @@ export default function Home() {
           </div>
         </div>
       </main>
+
+      <section className="bg-background border-t border-b border-border py-12">
+        <ClientLogos />
+      </section>
 
       <section className="bg-secondary py-20 sm:py-28">
         <div className="container mx-auto px-4">
