@@ -62,42 +62,17 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Right Column (White Background) */}
-        <div className="w-full lg:w-1/2 bg-background flex items-center justify-center relative p-8 md:p-16 min-h-[50vh] lg:min-h-0">
-          {/* Decorative Accent Rectangle */}
-          <div 
-            className="absolute top-[20%] left-[15%] w-32 h-48 md:w-40 md:h-60 bg-accent opacity-30 transform -rotate-12 blur-sm -z-0"
-            aria-hidden="true"
-          ></div>
-           <div 
-            className="absolute bottom-[15%] right-[10%] w-24 h-32 md:w-32 md:h-40 bg-primary opacity-20 transform rotate-6 blur-md -z-0"
-            aria-hidden="true"
-          ></div>
-
-
-          {/* Image Mockup Placeholder */}
-          <div 
-            className="w-full max-w-[300px] h-[433px] sm:max-w-[375px] sm:h-[542px] md:max-w-[450px] md:h-[650px] bg-placeholder-bg rounded-xl flex items-center justify-center shadow-2xl relative z-10"
-            data-ai-hint="legal document mockup"
-          >
-            {/* Using Next/Image for placeholder - if it were a real image, src would be the image URL */}
-             <Image 
-              src="https://placehold.co/450x650.png"
-              alt="Legal Mockup Placeholder"
-              width={450}
-              height={650}
-              className="object-cover w-full h-full rounded-xl"
-              priority
-            />
-            <span className="absolute text-placeholder-text font-mono text-lg">450 × 650</span>
-          </div>
-
-          {/* Vertical Social Media Text */}
-          <div className="absolute right-4 md:right-8 top-1/2 transform -translate-y-1/2 -rotate-90 origin-center hidden sm:block">
-            <p className="font-body text-muted-foreground font-thin text-xs tracking-1px whitespace-nowrap">
-              Instagram · Twitter · Facebook
-            </p>
-          </div>
+        {/* Right Column (Image) */}
+        <div className="w-full lg:w-1/2 relative min-h-[50vh] lg:min-h-0">
+          <Image 
+            src="https://placehold.co/800x1200.png"
+            alt="Person working at a desk"
+            layout="fill"
+            objectFit="cover"
+            className="w-full h-full"
+            data-ai-hint="person desk"
+            priority
+          />
         </div>
       </main>
     </div>
