@@ -1,7 +1,6 @@
 import Navbar from '@/components/Navbar';
 import StatItem from '@/components/StatItem';
 import { Button } from '@/components/ui/button';
-import Image from 'next/image';
 import ServiceCard from '@/components/ServiceCard';
 import { Settings, Award, TrendingUp } from 'lucide-react';
 import ClientLogos from '@/components/ClientLogos';
@@ -12,12 +11,12 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
       <main className="flex-grow">
-        <section className="flex flex-col lg:flex-row">
-          {/* Left Column */}
+        <section className="flex flex-col">
+          {/* Main Content */}
           <div 
-            className="w-full lg:w-7/12 p-6 sm:p-12 lg:p-16 flex flex-col justify-center"
+            className="w-full p-6 sm:p-12 lg:py-24 lg:px-16 flex flex-col justify-center items-center"
           >
-            <div className="max-w-xl mx-auto lg:mx-0">
+            <div className="max-w-3xl mx-auto text-center">
               {/* Top Label / Slogan */}
               <p className="font-body uppercase text-primary font-light tracking-2px text-sm md:text-base mb-8 md:mb-10 pt-10 lg:pt-0">
                 SINCE 1998
@@ -34,12 +33,12 @@ export default function Home() {
               </h1>
 
               {/* Supporting Paragraph */}
-              <p className="font-body text-muted-foreground text-base max-w-lg mb-6 md:mb-8">
+              <p className="font-body text-muted-foreground text-base max-w-lg mx-auto mb-6 md:mb-8">
                 Trusted by professionals and enterprises for expert guidance, risk management, and strategic growth.
               </p>
 
               {/* CTA Buttons Row */}
-              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-10 md:mb-12">
+              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-10 md:mb-12 justify-center">
                 <Button className="bg-primary text-primary-foreground font-bold text-sm py-3 px-5 rounded-md shadow-lg hover:bg-primary/90 w-full sm:w-auto">
                   Get Free Quote
                 </Button>
@@ -52,31 +51,11 @@ export default function Home() {
               </div>
 
               {/* Statistics Section */}
-              <div className="flex flex-col space-y-6 sm:flex-row sm:space-y-0 sm:space-x-8 md:space-x-10">
+              <div className="flex flex-col space-y-6 sm:flex-row sm:space-y-0 sm:space-x-8 md:space-x-10 justify-center">
                 <StatItem number="456K" label="CASE WINS" />
                 <StatItem number="253K" label="CLIENTS" />
                 <StatItem number="368K" label="COFFEES" />
               </div>
-            </div>
-          </div>
-
-          {/* Right Column */}
-          <div className="w-full lg:w-5/12 bg-dark-navy flex items-center justify-center relative p-8 md:p-16 min-h-[50vh] lg:min-h-0">
-            <div className="relative w-full max-w-sm mx-auto h-[450px] sm:h-[500px] lg:max-w-[450px]">
-              <Image
-                src="https://images.pexels.com/photos/416405/pexels-photo-416405.jpeg"
-                alt="Lawyer portrait"
-                width={300}
-                height={450}
-                className="rounded-lg shadow-2xl absolute top-0 right-0 object-cover"
-              />
-              <Image
-                src="https://images.pexels.com/photos/416405/pexels-photo-416405.jpeg"
-                alt="Legal document"
-                width={280}
-                height={420}
-                className="rounded-lg shadow-2xl absolute bottom-0 left-0 z-10 object-cover"
-              />
             </div>
           </div>
         </section>
