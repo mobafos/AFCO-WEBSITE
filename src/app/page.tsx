@@ -56,7 +56,7 @@ export default function Home() {
 
               {/* CTA Buttons Row */}
               <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12 justify-center opacity-0 animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
-                <Button size="lg" className="group sh02 bg-primary text-primary-foreground hover:bg-white hover:text-primary font-bold text-base py-4 px-8 rounded-md shadow-lg w-full sm:w-auto transition-colors">
+                <Button size="lg" className="btn-pulse-rounded group sh02 bg-primary text-primary-foreground hover:bg-white hover:text-primary font-bold text-base py-4 px-8 rounded-md shadow-lg w-full sm:w-auto transition-colors">
                   <span className="inline-block transition-transform duration-300 group-hover:scale-110">Get Free Quote</span>
                 </Button>
                 <Button
