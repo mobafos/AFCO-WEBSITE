@@ -1,3 +1,5 @@
+'use client';
+
 import Navbar from '@/components/Navbar';
 import StatItem from '@/components/StatItem';
 import { Button } from '@/components/ui/button';
@@ -60,10 +62,11 @@ export default function Home() {
                   </Link>
                 </Button>
                 <Button
+                  asChild
                   size="lg"
                   className="sh02 bg-[#256a7b] text-white hover:bg-[#256a7b]/90 font-bold text-base py-4 px-8 rounded-md w-full sm:w-auto transition-all duration-300 hover:scale-110"
                 >
-                  Explore More
+                  <Link href="#contact">Contact Us</Link>
                 </Button>
               </div>
 
