@@ -27,7 +27,7 @@ const Navbar = () => {
     { href: '#', label: 'Team' },
     { href: '#', label: 'About' },
     { href: '#', label: 'News' },
-    { href: '#', label: 'Contact' },
+    { href: '#contact', label: 'Contact' },
   ];
 
   return (
@@ -65,16 +65,18 @@ const Navbar = () => {
         </ul>
 
         {/* Top-Right Button (hidden on small screens) */}
-        <Button
-          size="lg"
-          variant={isScrolled ? 'default' : 'outline'}
-          className={cn(
-            "hidden lg:inline-flex font-bold text-sm transition-colors",
-            !isScrolled && 'border-white text-white hover:bg-white hover:text-black'
-          )}
-        >
-          Get Free Quote
-        </Button>
+        <Link href="#contact">
+          <Button
+            size="lg"
+            variant="default"
+            className={cn(
+              "hidden lg:inline-flex font-bold text-sm transition-all duration-300 ease-in-out",
+              "hover:scale-110 hover:bg-primary hover:shadow-[0_0_15px_5px_hsl(var(--primary)/0.4)]"
+            )}
+          >
+            Book A Consultation
+          </Button>
+        </Link>
         
         {/* Mobile Menu Button */}
         <div className="lg:hidden">
@@ -107,9 +109,11 @@ const Navbar = () => {
                   ))}
                 </ul>
                 <SheetClose asChild>
-                  <Button className="w-full mt-8 bg-primary text-primary-foreground font-bold py-3 px-5 rounded-md shadow-lg hover:bg-primary/90">
-                    Get Free Quote
-                  </Button>
+                  <Link href="#contact">
+                    <Button className="w-full mt-8 bg-primary text-primary-foreground font-bold py-3 px-5 rounded-md shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:bg-primary hover:shadow-[0_0_15px_5px_hsl(var(--primary)/0.4)]">
+                      Book A Consultation
+                    </Button>
+                  </Link>
                 </SheetClose>
               </div>
             </SheetContent>
