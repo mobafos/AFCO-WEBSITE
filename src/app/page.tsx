@@ -1,10 +1,7 @@
-'use client';
-
 import Navbar from '@/components/Navbar';
 import StatItem from '@/components/StatItem';
 import { Button } from '@/components/ui/button';
 import ServiceCard from '@/components/ServiceCard';
-import { Settings, Award, TrendingUp } from 'lucide-react';
 import ClientLogos from '@/components/ClientLogos';
 import Link from 'next/link';
 
@@ -92,21 +89,21 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
               <ServiceCard
-                icon={Settings}
+                icon="Settings"
                 number="01"
                 title="Professional Services"
                 description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque nisl eros, elementum sapient."
                 animationDelay={0}
               />
               <ServiceCard
-                icon={Award}
+                icon="Award"
                 number="02"
                 title="Top Legal Experts"
                 description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque nisl eros, elementum sapient."
                 animationDelay={200}
               />
               <ServiceCard
-                icon={TrendingUp}
+                icon="TrendingUp"
                 number="03"
                 title="Competitive Pricing"
                 description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque nisl eros, elementum sapient."

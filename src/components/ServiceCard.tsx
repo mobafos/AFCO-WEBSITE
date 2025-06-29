@@ -1,6 +1,7 @@
 'use client';
 
 import type { LucideProps } from 'lucide-react';
+import { Settings, Award, TrendingUp } from 'lucide-react';
 import type React from 'react';
 import { useState, useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
@@ -35,18 +36,28 @@ const useIntersectionObserver = (
   return isIntersecting;
 };
 
+const icons = {
+  Settings,
+  Award,
+  TrendingUp,
+};
 
 interface ServiceCardProps {
-  icon: React.ComponentType<LucideProps>;
+  icon: keyof typeof icons;
   number: string;
   title: string;
   description: string;
   animationDelay?: number;
 }
 
-const ServiceCard: React.FC<ServiceCardProps> = ({ icon: Icon, number, title, description, animationDelay = 0 }) => {
+const ServiceCard: React.FC<ServiceCardProps> = ({ icon: iconName, number, title, description, animationDelay = 0 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const isVisible = useIntersectionObserver(ref, { threshold: 0.1 });
+  const Icon = icons[iconName];
+
+  if (!Icon) {
+    return null;
+  }
 
   return (
     <div 
