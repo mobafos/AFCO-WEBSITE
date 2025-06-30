@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet';
 import { Menu } from 'lucide-react';
@@ -39,14 +40,14 @@ const Navbar = () => {
         {/* Left Side: Logo */}
         <div>
           <Link href="/" className="cursor-pointer">
-            <h2 className={cn(
-              "font-headline text-2xl md:text-3xl font-bold transition-colors",
-              isScrolled ? "text-foreground" : "text-white"
-            )}>AFCO</h2>
-            <p className={cn(
-              "uppercase text-[10px] tracking-wider font-medium transition-colors",
-              isScrolled ? "text-muted-foreground" : "text-gray-200"
-            )}>ASIF FARID & COMPANY</p>
+            <Image
+              src="https://i.ibb.co/Vkh3tXj/AFCO-WHITE-CROPPED.jpg"
+              alt="AFCO Logo"
+              width={150}
+              height={26}
+              priority
+              className={cn("transition-all duration-300", isScrolled ? "brightness-0" : "")}
+            />
           </Link>
         </div>
 
@@ -93,8 +94,13 @@ const Navbar = () => {
                 <div className="mb-8">
                   <SheetClose asChild>
                     <Link href="/" className="cursor-pointer">
-                      <h2 className="font-headline text-2xl font-bold text-foreground">AFCO</h2>
-                      <p className="text-muted-foreground uppercase text-[10px] tracking-wider font-medium">ASIF FARID & COMPANY</p>
+                       <Image
+                        src="https://i.ibb.co/Vkh3tXj/AFCO-WHITE-CROPPED.jpg"
+                        alt="AFCO Logo"
+                        width={150}
+                        height={26}
+                        className="brightness-0"
+                      />
                     </Link>
                   </SheetClose>
                 </div>
