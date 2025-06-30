@@ -10,9 +10,9 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
-      <SideInfoPanel />
       <main className="flex-grow">
         <section className="relative flex flex-col overflow-hidden">
+          <SideInfoPanel />
           <div aria-hidden="true" className="absolute inset-0">
             <video
               src="https://videos.pexels.com/video-files/16555148/16555148-uhd_2560_1440_50fps.mp4"

@@ -8,7 +8,7 @@ const SideInfoPanel = () => {
     <div
       title="Company Info & Contact"
       className={cn(
-        'group fixed left-0 top-1/2 z-40 -translate-y-1/2', // z-40 to be below navbar (z-50)
+        'group absolute left-0 top-1/2 z-40 -translate-y-1/2', // z-40 to be below navbar (z-50)
         'hidden md:flex', // Hidden on mobile
         'bg-black/70 backdrop-blur-md text-primary-foreground',
         'w-12 hover:w-64', // Initial and hover width
