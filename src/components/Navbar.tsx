@@ -41,7 +41,7 @@ const Navbar = () => {
         <div>
           <Link href="/" className="cursor-pointer">
             <Image
-              src="https://i.ibb.co/Vkh3tXj/AFCO-WHITE-CROPPED.jpg"
+              src="https://www.afcollp.com/images/logo.png"
               alt="AFCO Logo"
               width={150}
               height={26}
@@ -95,7 +95,7 @@ const Navbar = () => {
                   <SheetClose asChild>
                     <Link href="/" className="cursor-pointer">
                        <Image
-                        src="https://i.ibb.co/Vkh3tXj/AFCO-WHITE-CROPPED.jpg"
+                        src="https://www.afcollp.com/images/logo.png"
                         alt="AFCO Logo"
                         width={150}
                         height={26}
