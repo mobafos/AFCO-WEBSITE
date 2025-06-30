@@ -55,7 +55,7 @@ const Navbar = () => {
           {navLinks.map((link) => (
             <li key={link.label}>
               <Link href={link.href} className={cn(
-                "animated-gradient-underline text-base font-bold transition-colors",
+                "animated-gradient-underline text-base font-bold transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary",
                 isScrolled ? "text-[#2E2E2E]" : "text-white"
               )}>
                 {link.label}
@@ -101,7 +101,7 @@ const Navbar = () => {
                   {navLinks.map((link) => (
                     <li key={link.label}>
                       <SheetClose asChild>
-                        <Link href={link.href} className="animated-gradient-underline text-lg font-medium text-foreground transition-colors">
+                        <Link href={link.href} className="animated-gradient-underline text-lg font-medium text-foreground transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary">
                           {link.label}
                         </Link>
                       </SheetClose>
