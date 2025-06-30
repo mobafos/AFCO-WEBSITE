@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet';
 import { Menu } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
@@ -89,6 +89,7 @@ const Navbar = () => {
             </SheetTrigger>
             <SheetContent side="left" className="w-[300px] sm:w-[400px] p-0">
               <div className="p-6">
+                <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
                 <div className="mb-8">
                   <SheetClose asChild>
                     <Link href="/" className="cursor-pointer">
