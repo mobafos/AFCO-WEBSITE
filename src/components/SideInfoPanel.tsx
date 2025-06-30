@@ -80,7 +80,7 @@ const SideInfoPanel = () => {
 
           {/* Profile Download */}
           <div className="flex flex-col gap-3 px-4">
-             <a href="/AFCO-LLP-Company-Profile-Updated.pdf" download className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-all p-2 -m-2 rounded-md hover:bg-white/10 hover:scale-105">
+             <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-all p-2 -m-2 rounded-md hover:bg-white/10 hover:scale-105">
                 <Download className="h-5 w-5 shrink-0"/>
                 <span>Company Profile</span>
              </a>
