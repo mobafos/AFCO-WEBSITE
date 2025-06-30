@@ -48,7 +48,7 @@ export default function Home() {
               </h1>
 
               {/* Supporting Paragraph */}
-              <p className="font-body text-gray-200 text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto mb-8 md:mb-12 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+              <p className="font-body text-gray-200 text-base md:text-lg lg:text-xl max-w-4xl mx-auto mb-8 md:mb-12 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
                 Empowering professionals and businesses with expert legal, tax, and corporate services to ensure compliance, reduce risk, and accelerate growth.
               </p>
 
