@@ -4,11 +4,13 @@ import { Button } from '@/components/ui/button';
 import ServiceCard from '@/components/ServiceCard';
 import ClientLogos from '@/components/ClientLogos';
 import Link from 'next/link';
+import SideInfoPanel from '@/components/SideInfoPanel';
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
+      <SideInfoPanel />
       <main className="flex-grow">
         <section className="relative flex flex-col overflow-hidden">
           <div aria-hidden="true" className="absolute inset-0">
