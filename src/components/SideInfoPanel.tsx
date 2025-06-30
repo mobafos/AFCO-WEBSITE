@@ -54,14 +54,14 @@ const SideInfoPanel = () => {
           <div className="flex flex-col items-start gap-3 px-4">
              <h4 className="text-base font-semibold text-primary">Follow Us</h4>
              <div className="flex w-full justify-start items-center flex-wrap gap-4 pt-1">
-                <Link href="#" aria-label="LinkedIn" className="p-2 rounded-full hover:bg-white/10 transition-colors"><Linkedin className="h-6 w-6" /></Link>
-                <Link href="#" aria-label="Facebook" className="p-2 rounded-full hover:bg-white/10 transition-colors"><Facebook className="h-6 w-6" /></Link>
-                <Link href="https://wa.me/92516124100" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="p-2 rounded-full hover:bg-white/10 transition-colors">
+                <Link href="https://www.linkedin.com/company/106120612/admin/dashboard/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2 rounded-full hover:bg-white/10 transition-colors"><Linkedin className="h-6 w-6" /></Link>
+                <Link href="https://www.facebook.com/afcollp/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-2 rounded-full hover:bg-white/10 transition-colors"><Facebook className="h-6 w-6" /></Link>
+                <Link href="https://api.whatsapp.com/send/?phone=92516124100&text=Greetings%2C+and+thank+you+for+contacting+Asif+Farid+and+Company+LLP.+How+may+we+assist+you+today%3F%0A%0AKindly+share+your+inquiry+and+one+of+our+experts+will+respond+promptly+during+our+business+hours%2C+messages+received+in+off+hours+will+be+responded+on+next+working+day.+%0A%0AWe+are+committed+to+providing+you+with+exceptional+support.&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="p-2 rounded-full hover:bg-white/10 transition-colors">
                   <WhatsAppIcon />
                 </Link>
-                <Link href="#" aria-label="X" className="p-2 rounded-full hover:bg-white/10 transition-colors"><Twitter className="h-5 w-5" /></Link>
-                <Link href="#" aria-label="Instagram" className="p-2 rounded-full hover:bg-white/10 transition-colors"><Instagram className="h-6 w-6" /></Link>
-                <Link href="#" aria-label="TikTok" className="p-2 rounded-full hover:bg-white/10 transition-colors">
+                <Link href="https://x.com/asif_afco?lang=en" target="_blank" rel="noopener noreferrer" aria-label="X" className="p-2 rounded-full hover:bg-white/10 transition-colors"><Twitter className="h-5 w-5" /></Link>
+                <Link href="https://www.instagram.com/afco.isb/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2 rounded-full hover:bg-white/10 transition-colors"><Instagram className="h-6 w-6" /></Link>
+                <Link href="https://www.tiktok.com/@afco.isb" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="p-2 rounded-full hover:bg-white/10 transition-colors">
                   <TikTokIcon />
                 </Link>
              </div>
