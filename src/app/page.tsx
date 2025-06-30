@@ -1,5 +1,3 @@
-'use client';
-
 import Navbar from '@/components/Navbar';
 import StatItem from '@/components/StatItem';
 import { Button } from '@/components/ui/button';
@@ -40,23 +38,23 @@ export default function Home() {
           <div className="relative w-full p-6 sm:p-12 lg:pt-32 lg:pb-20 lg:px-16 flex flex-col justify-center items-center">
             <div className="max-w-5xl mx-auto text-center">
               {/* Top Label / Slogan */}
-              <p className="font-body uppercase text-primary font-light tracking-widest text-sm md:text-base mb-8 md:mb-10 pt-10 lg:pt-0 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+              <p className="font-body uppercase text-primary font-light tracking-widest text-base md:text-lg mb-8 md:mb-10 pt-10 lg:pt-0 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
                 SINCE 1998
               </p>
 
               {/* Main Headline */}
-              <h1 className="font-headline text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+              <h1 className="font-headline text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
                 Pakistan’s Most Trusted Legal | Tax & Corporate Advisors
               </h1>
 
               {/* Supporting Paragraph */}
-              <p className="font-body text-gray-200 text-base md:text-lg lg:text-xl max-w-3xl mx-auto mb-8 md:mb-12 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-                Trusted by professionals and enterprises for expert guidance, risk management, and strategic growth.
+              <p className="font-body text-gray-200 text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto mb-8 md:mb-12 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+                Empowering professionals and businesses with expert legal, tax, and corporate services to ensure compliance, reduce risk, and accelerate growth.
               </p>
 
               {/* CTA Buttons Row */}
               <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12 justify-center opacity-0 animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
-                <Button asChild size="lg" className="btn-pulse-rounded group sh02 bg-primary text-primary-foreground hover:bg-white hover:text-primary font-bold text-base py-4 px-8 rounded-md shadow-lg w-full sm:w-auto transition-colors">
+                <Button asChild size="lg" className="btn-pulse-rounded group sh02 bg-primary text-primary-foreground hover:bg-white hover:text-primary font-bold text-lg py-4 px-8 rounded-md shadow-lg w-full sm:w-auto transition-colors">
                   <Link href="#services">
                     <span className="inline-block transition-transform duration-300 group-hover:scale-110">Our Services</span>
                   </Link>
@@ -64,7 +62,7 @@ export default function Home() {
                 <Button
                   asChild
                   size="lg"
-                  className="sh02 bg-[#256a7b] text-white hover:bg-[#256a7b]/90 font-bold text-base py-4 px-8 rounded-md w-full sm:w-auto transition-all duration-300 hover:scale-110"
+                  className="sh02 bg-[#256a7b] text-white hover:bg-[#256a7b]/90 font-bold text-lg py-4 px-8 rounded-md w-full sm:w-auto transition-all duration-300 hover:scale-110"
                 >
                   <Link href="#contact">Contact Us</Link>
                 </Button>

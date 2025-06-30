@@ -79,10 +79,10 @@ const StatItem: React.FC<StatItemProps> = ({ value, label, suffix = '', duration
 
   return (
     <div ref={ref} className="flex flex-col items-center text-center sm:flex-1 transition-transform duration-300 ease-in-out hover:scale-110">
-      <span className="font-body text-3xl md:text-4xl lg:text-5xl font-bold text-white">
+      <span className="font-body text-4xl md:text-5xl lg:text-6xl font-bold text-white">
         {count}{suffix}
       </span>
-      <span className="font-body uppercase text-xs md:text-sm text-primary font-medium mt-1">{label}</span>
+      <span className="font-body uppercase text-sm md:text-base text-primary font-medium mt-1">{label}</span>
     </div>
   );
 };
