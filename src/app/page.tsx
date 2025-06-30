@@ -82,10 +82,9 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
-
-        <section className="bg-background border-t border-b border-border py-12 lg:py-16">
-          <ClientLogos />
+          <div className="relative w-full pb-12 lg:pb-16">
+            <ClientLogos />
+          </div>
         </section>
 
         <section id="services" className="bg-secondary py-20 sm:py-28">

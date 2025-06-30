@@ -99,7 +99,7 @@ export default {
         },
         'scroll-x': {
           '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-25%)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
         'fade-in-up': {
           '0%': {
@@ -115,7 +115,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'scroll-x': 'scroll-x 60s linear infinite',
+        'scroll-x': 'scroll-x 160s linear infinite',
         'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
       },
       letterSpacing: {
