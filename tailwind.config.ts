@@ -111,12 +111,23 @@ export default {
             transform: 'translateY(0)',
           },
         },
+        'attention-pulse': {
+          '0%, 95%, 100%': {
+            transform: 'scale(1)',
+            filter: 'drop-shadow(0 0 2px hsl(var(--primary) / 0.5))',
+          },
+          '97.5%': {
+            transform: 'scale(1.1)',
+            filter: 'drop-shadow(0 0 6px hsl(var(--primary) / 0.9))',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'scroll-x': 'scroll-x 160s linear infinite',
         'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
+        'attention-pulse': 'attention-pulse 20s ease-in-out infinite',
       },
       letterSpacing: {
         '2px': '2px',

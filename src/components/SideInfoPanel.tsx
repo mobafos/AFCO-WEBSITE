@@ -6,6 +6,7 @@ import { Separator } from './ui/separator';
 const SideInfoPanel = () => {
   return (
     <div
+      title="Company Info & Contact"
       className={cn(
         'group fixed left-0 top-1/2 z-40 -translate-y-1/2', // z-40 to be below navbar (z-50)
         'hidden md:flex', // Hidden on mobile
@@ -26,21 +27,21 @@ const SideInfoPanel = () => {
             'group-hover:opacity-0 group-hover:invisible'
           )}
         >
-          <Ellipsis className="h-6 w-6 text-primary" />
+          <Ellipsis className="h-6 w-6 text-primary animate-attention-pulse" />
         </div>
 
         {/* Expanded State Content */}
         <div
           className={cn(
-            'flex h-full w-[232px] flex-col justify-center gap-6',
+            'flex h-full w-[232px] flex-col justify-center gap-4',
             'opacity-0 invisible group-hover:opacity-100 group-hover:visible', // Fade in/out
             'transition-all duration-300 delay-150'
           )}
         >
           {/* Socials */}
-          <div className="flex flex-col items-center gap-3 px-4">
+          <div className="flex flex-col items-start gap-3 px-4">
              <h4 className="text-base font-semibold text-primary">Follow Us</h4>
-             <div className="flex w-full justify-around pt-1">
+             <div className="flex w-full justify-start gap-4 pt-1">
                 <Link href="#" aria-label="LinkedIn" className="p-2 rounded-full hover:bg-white/10 transition-colors"><Linkedin className="h-6 w-6" /></Link>
                 <Link href="#" aria-label="Facebook" className="p-2 rounded-full hover:bg-white/10 transition-colors"><Facebook className="h-6 w-6" /></Link>
                 <Link href="#" aria-label="WhatsApp" className="p-2 rounded-full hover:bg-white/10 transition-colors"><Phone className="h-6 w-6" /></Link>
@@ -51,7 +52,7 @@ const SideInfoPanel = () => {
 
           {/* Profile Download */}
           <div className="flex flex-col gap-3 px-4">
-             <a href="/company-profile.pdf" download className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors p-2 -m-2 rounded-md">
+             <a href="/company-profile.pdf" download className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-all p-2 -m-2 rounded-md hover:bg-white/10 hover:scale-105">
                 <Download className="h-5 w-5 shrink-0"/>
                 <span>Company Profile</span>
              </a>
