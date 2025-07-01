@@ -121,6 +121,14 @@ export default {
             filter: 'drop-shadow(0 0 6px hsl(var(--primary) / 0.9))',
           },
         },
+        'spin-once': {
+          from: {
+            transform: 'rotate(0deg)',
+          },
+          to: {
+            transform: 'rotate(360deg)',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -128,6 +136,7 @@ export default {
         'scroll-x': 'scroll-x 30s linear infinite',
         'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
         'attention-pulse': 'attention-pulse 20s ease-in-out infinite',
+        'spin-once': 'spin-once 0.6s ease-out',
       },
       letterSpacing: {
         '2px': '2px',

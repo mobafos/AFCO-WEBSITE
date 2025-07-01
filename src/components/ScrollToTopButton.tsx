@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 
 const ScrollToTopButton: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isSpinning, setIsSpinning] = useState(false);
 
   const toggleVisibility = () => {
     if (window.scrollY > 300) {
@@ -23,6 +24,8 @@ const ScrollToTopButton: React.FC = () => {
   };
 
   const scrollToTop = () => {
+    if (isSpinning) return;
+    setIsSpinning(true);
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
@@ -50,7 +53,13 @@ const ScrollToTopButton: React.FC = () => {
               isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
             )}
           >
-            <Hammer className="h-7 w-7" />
+            <Hammer
+              className={cn(
+                'h-7 w-7',
+                isSpinning && 'animate-spin-once'
+              )}
+              onAnimationEnd={() => setIsSpinning(false)}
+            />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="right">
