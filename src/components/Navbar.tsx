@@ -42,8 +42,8 @@ const Navbar = () => {
             ? "bg-background/80 backdrop-blur-md shadow-md rounded-full px-4 py-1"
             : "bg-transparent px-6 md:px-8 lg:px-16"
       )}>
-        {/* Left Side: Logo and Nav links */}
-        <div className="flex items-center gap-x-8">
+        {/* Left Side: Logo */}
+        <div className="flex-1 flex justify-start">
             <Link href="/" className="cursor-pointer">
               <Image
                 src={isScrolled ? "https://i.postimg.cc/9Qhjf3zC/Untitled-design-1.png" : "https://i.ibb.co/VYXPZ921/Untitled-design.png"}
@@ -54,8 +54,11 @@ const Navbar = () => {
                 className="transition-all duration-300"
               />
             </Link>
-          
-            <ul className="hidden lg:flex items-center space-x-8">
+        </div>
+
+        {/* Center: Nav links */}
+        <nav className="hidden lg:flex justify-center">
+            <ul className="flex items-center space-x-8">
               {navLinks.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className={cn(
@@ -67,11 +70,11 @@ const Navbar = () => {
                 </li>
               ))}
             </ul>
-        </div>
+        </nav>
 
 
         {/* Right Side: CTA Button and Mobile Menu */}
-        <div className="flex items-center">
+        <div className="flex-1 flex items-center justify-end">
             <Link href="#contact" className="hidden lg:inline-flex">
               <Button
                 size={isScrolled ? "default" : "lg"}
