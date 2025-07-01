@@ -2,11 +2,13 @@
 
 import type { FC, MouseEvent, ReactNode } from 'react';
 import React, { useRef, useState } from 'react';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 interface TiltedCardProps {
   children?: ReactNode;
   overlayContent?: ReactNode;
+  imageSrc?: string;
   containerHeight?: string;
   containerWidth?: string;
   rotateAmplitude?: number;
@@ -18,6 +20,7 @@ interface TiltedCardProps {
 const TiltedCard: FC<TiltedCardProps> = ({
   children,
   overlayContent,
+  imageSrc,
   containerHeight = '280px',
   containerWidth = '100%',
   rotateAmplitude = 10,
@@ -67,9 +70,23 @@ const TiltedCard: FC<TiltedCardProps> = ({
         'group relative rounded-lg shadow-lg',
         'transition-transform duration-300 ease-out transform-preserve-3d',
         'bg-card border border-border hover:shadow-2xl hover:shadow-primary/30',
+        'overflow-hidden',
         className
       )}
     >
+      {imageSrc && (
+        <>
+          <Image
+            src={imageSrc}
+            alt=""
+            fill
+            className="object-cover transition-transform duration-300 group-hover:scale-110"
+            data-ai-hint="taxation legal"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/20" />
+        </>
+      )}
+
       <div className="absolute inset-0 flex items-center justify-center p-6 transition-opacity duration-300 group-hover:opacity-0">
         {children}
       </div>

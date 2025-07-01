@@ -7,13 +7,14 @@ import Link from 'next/link';
 import {
   BookOpen, Calculator, FileSignature, Landmark, Lightbulb, Presentation, Scale, ShieldCheck, Users
 } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const icons = {
   Landmark, Scale, Calculator, Users, Presentation, Lightbulb, BookOpen, ShieldCheck, FileSignature,
 };
 
 const services = [
-  { title: 'Taxation Services', description: 'Comprehensive solutions for direct and indirect taxes, ensuring compliance and efficiency.', icon: 'Landmark', category: 'Tax' },
+  { title: 'Taxation Services', description: 'Comprehensive solutions for direct and indirect taxes, ensuring compliance and efficiency.', icon: 'Landmark', category: 'Tax', imageSrc: 'https://images.pexels.com/photos/6863176/pexels-photo-6863176.jpeg' },
   { title: 'Corporate & Legal Advisory', description: 'Expert guidance on corporate law, governance, and complex legal challenges.', icon: 'Scale', category: 'Legal' },
   { title: 'Financial & Accounting', description: 'Reliable financial services to support your business\'s stability and growth.', icon: 'Calculator', category: 'Corporate' },
   { title: 'HR & Organizational Consulting', description: 'Strategic HR support to build effective teams and optimize workplace performance.', icon: 'Users', category: 'Corporate' },
@@ -76,6 +77,7 @@ const ServicesSection = () => {
              return (
                 <TiltedCard
                     key={service.title}
+                    imageSrc={(service as any).imageSrc}
                     overlayContent={
                     <div className="flex flex-col items-center justify-center h-full">
                         <h3 className="text-xl md:text-2xl font-bold mb-3">{service.title}</h3>
@@ -89,9 +91,15 @@ const ServicesSection = () => {
                     }
                 >
                     {Icon && (
-                    <div className="bg-muted rounded-full p-6">
-                        <Icon className="w-16 h-16 text-primary" />
-                    </div>
+                      <div className={cn(
+                        'rounded-full p-6 transition-colors duration-300',
+                        (service as any).imageSrc ? 'bg-black/20 backdrop-blur-sm' : 'bg-muted'
+                      )}>
+                        <Icon className={cn(
+                          'w-16 h-16 transition-colors duration-300',
+                          (service as any).imageSrc ? 'text-white' : 'text-primary'
+                        )} />
+                      </div>
                     )}
                 </TiltedCard>
              )
