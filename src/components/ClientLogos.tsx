@@ -2,7 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 
 const LOGO_URLS = [
-  "https://i.postimg.cc/VN34cm59/1.png",
+  "https://i.postimg.cc/FKzJNHRf/asd.png",
   "https://i.postimg.cc/KjmPZzbT/10.png",
   "https://i.postimg.cc/C5JjdgMQ/11.png",
   "https://i.postimg.cc/FFxbTjbV/12.png",
