@@ -15,7 +15,7 @@ const icons = {
 
 const services = [
   { title: 'Taxation Services', description: 'We provide end-to-end solutions in direct and indirect taxation, from planning to compliance and representation.', icon: 'Receipt', category: 'Tax', imageSrc: 'https://images.pexels.com/photos/6863176/pexels-photo-6863176.jpeg' },
-  { title: 'Corporate & Legal Advisory', description: 'We handle company formation, SECP compliance, legal drafting, and corporate restructuring for all business types.', icon: 'Scale', category: 'Legal' },
+  { title: 'Corporate & Legal Advisory', description: 'We handle company formation, SECP compliance, legal drafting, and corporate restructuring for all business types.', icon: 'Scale', category: 'Legal', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/5e4a527d-a347-42f3-a491-d4c91cd3e2ea/segments/2:4:1/Flux_Dev_Create_an_ultrarealistic_image_of_a_clean_modern_offi_1.jpg' },
   { title: 'Financial & Accounting', description: 'We offer bookkeeping, reporting, financial planning, and control support to enable informed business decisions.', icon: 'Calculator', category: 'Corporate' },
   { title: 'HR & Organizational Consulting', description: 'We conduct HR audits, design policies, implement MIS, and support staff development to enhance workforce efficiency.', icon: 'Users', category: 'Corporate' },
   { title: 'Capacity Building & Trainings', description: 'We lead nationwide trainings on taxation, e-filing, compliance, and business growth with top institutions.', icon: 'Presentation', category: 'Corporate' },
