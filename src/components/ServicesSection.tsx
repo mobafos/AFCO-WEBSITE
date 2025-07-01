@@ -80,11 +80,11 @@ const ServicesSection = () => {
                     imageSrc={(service as any).imageSrc}
                     overlayContent={
                     <div className="flex flex-col items-center justify-center h-full">
-                        <h3 className="text-xl md:text-2xl font-bold mb-3">{service.title}</h3>
+                        <h3 className="text-xl md:text-2xl font-bold mb-3 text-primary-foreground">{service.title}</h3>
                         <p className="mb-6 max-w-xs text-sm md:text-base text-primary-foreground">
                         {service.description}
                         </p>
-                        <a href="#" className="inline-block text-primary font-bold mt-auto text-sm md:text-base transition-colors duration-300 hover:underline">
+                        <a href="#" className="inline-block text-primary-foreground font-bold mt-auto text-sm md:text-base transition-colors duration-300 hover:underline">
                         Learn More &gt;
                         </a>
                     </div>
