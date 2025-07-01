@@ -41,12 +41,12 @@ const Navbar = () => {
         <div>
           <Link href="/" className="cursor-pointer">
             <Image
-              src="https://i.ibb.co/VYXPZ921/Untitled-design.png"
+              src={isScrolled ? "https://i.postimg.cc/9Qhjf3zC/Untitled-design-1.png" : "https://i.ibb.co/VYXPZ921/Untitled-design.png"}
               alt="AFCO Logo"
               width={70}
               height={70}
               priority
-              className={cn("transition-all duration-300", isScrolled ? "brightness-0" : "")}
+              className="transition-all duration-300"
             />
           </Link>
         </div>
@@ -95,11 +95,10 @@ const Navbar = () => {
                   <SheetClose asChild>
                     <Link href="/" className="cursor-pointer">
                        <Image
-                        src="https://i.ibb.co/VYXPZ921/Untitled-design.png"
+                        src="https://i.postimg.cc/9Qhjf3zC/Untitled-design-1.png"
                         alt="AFCO Logo"
                         width={70}
                         height={70}
-                        className="brightness-0"
                       />
                     </Link>
                   </SheetClose>
