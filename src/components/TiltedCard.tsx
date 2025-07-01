@@ -93,7 +93,7 @@ const TiltedCard: FC<TiltedCardProps> = ({
       {displayOverlayContent && (
         <div
           className={cn(
-            'absolute inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 text-white',
+            'absolute inset-0 bg-primary/80 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 text-primary-foreground',
             'opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg'
           )}
         >
