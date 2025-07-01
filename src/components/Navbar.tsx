@@ -39,96 +39,98 @@ const Navbar = () => {
       <div className={cn(
           "container mx-auto flex items-center justify-between transition-all duration-300 ease-in-out",
           isScrolled
-            ? "bg-background/80 backdrop-blur-md shadow-xl rounded-full px-4"
+            ? "bg-background/80 backdrop-blur-md shadow-md rounded-full px-4 py-1"
             : "bg-transparent px-6 md:px-8 lg:px-16"
       )}>
-        {/* Left Side: Logo */}
-        <div>
-          <Link href="/" className="cursor-pointer">
-            <Image
-              src={isScrolled ? "https://i.postimg.cc/9Qhjf3zC/Untitled-design-1.png" : "https://i.ibb.co/VYXPZ921/Untitled-design.png"}
-              alt="AFCO Logo"
-              width={110}
-              height={110}
-              priority
-              className="transition-all duration-300"
-            />
-          </Link>
+        {/* Left Side: Logo and Nav links */}
+        <div className="flex items-center gap-x-8">
+            <Link href="/" className="cursor-pointer">
+              <Image
+                src={isScrolled ? "https://i.postimg.cc/9Qhjf3zC/Untitled-design-1.png" : "https://i.ibb.co/VYXPZ921/Untitled-design.png"}
+                alt="AFCO Logo"
+                width={isScrolled ? 70 : 110}
+                height={isScrolled ? 70 : 110}
+                priority
+                className="transition-all duration-300"
+              />
+            </Link>
+          
+            <ul className="hidden lg:flex items-center space-x-8">
+              {navLinks.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className={cn(
+                    "animated-gradient-underline inline-block text-base font-bold transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary",
+                    isScrolled ? "text-[#2E2E2E]" : "text-white"
+                  )}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
         </div>
 
-        {/* Center/Right Side: Menu Links (hidden on small screens) */}
-        <ul className="hidden lg:flex items-center space-x-8">
-          {navLinks.map((link) => (
-            <li key={link.label}>
-              <Link href={link.href} className={cn(
-                "animated-gradient-underline inline-block text-base font-bold transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary",
-                isScrolled ? "text-[#2E2E2E]" : "text-white"
-              )}>
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
 
-        {/* Top-Right Button (hidden on small screens) */}
-        <Link href="#contact">
-          <Button
-            size="lg"
-            variant="default"
-            className={cn(
-              "hidden lg:inline-flex font-bold text-sm transition-all duration-300 ease-in-out",
-              "hover:scale-110 hover:bg-primary hover:shadow-[0_0_15px_5px_hsl(var(--primary)/0.4)]"
-            )}
-          >
-            Book A Consultation
-          </Button>
-        </Link>
-        
-        {/* Mobile Menu Button */}
-        <div className="lg:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className={cn("transition-colors", isScrolled ? "text-foreground hover:bg-accent/10" : "text-white hover:bg-white/20")}>
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Open menu</span>
+        {/* Right Side: CTA Button and Mobile Menu */}
+        <div className="flex items-center">
+            <Link href="#contact" className="hidden lg:inline-flex">
+              <Button
+                size={isScrolled ? "default" : "lg"}
+                variant="default"
+                className={cn(
+                  "font-bold text-sm transition-all duration-300 ease-in-out",
+                  "hover:scale-110 hover:bg-primary hover:shadow-[0_0_15px_5px_hsl(var(--primary)/0.4)]"
+                )}
+              >
+                Book A Consultation
               </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] sm:w-[400px] p-0">
-              <div className="p-6">
-                <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
-                <div className="mb-8">
-                  <SheetClose asChild>
-                    <Link href="/" className="cursor-pointer">
-                       <Image
-                        src="https://i.postimg.cc/9Qhjf3zC/Untitled-design-1.png"
-                        alt="AFCO Logo"
-                        width={110}
-                        height={110}
-                      />
-                    </Link>
-                  </SheetClose>
-                </div>
-                <ul className="flex flex-col space-y-4">
-                  {navLinks.map((link) => (
-                    <li key={link.label}>
+            </Link>
+            
+            {/* Mobile Menu Button */}
+            <div className="lg:hidden">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className={cn("transition-colors", isScrolled ? "text-foreground hover:bg-accent/10" : "text-white hover:bg-white/20")}>
+                    <Menu className="h-6 w-6" />
+                    <span className="sr-only">Open menu</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-[300px] sm:w-[400px] p-0">
+                  <div className="p-6">
+                    <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
+                    <div className="mb-8">
                       <SheetClose asChild>
-                        <Link href={link.href} className="animated-gradient-underline inline-block text-lg font-medium text-foreground transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary">
-                          {link.label}
+                        <Link href="/" className="cursor-pointer">
+                           <Image
+                            src="https://i.postimg.cc/9Qhjf3zC/Untitled-design-1.png"
+                            alt="AFCO Logo"
+                            width={110}
+                            height={110}
+                          />
                         </Link>
                       </SheetClose>
-                    </li>
-                  ))}
-                </ul>
-                <SheetClose asChild>
-                  <Link href="#contact">
-                    <Button className="w-full mt-8 bg-primary text-primary-foreground font-bold py-3 px-5 rounded-md shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:bg-primary hover:shadow-[0_0_15px_5px_hsl(var(--primary)/0.4)]">
-                      Book A Consultation
-                    </Button>
-                  </Link>
-                </SheetClose>
-              </div>
-            </SheetContent>
-          </Sheet>
+                    </div>
+                    <ul className="flex flex-col space-y-4">
+                      {navLinks.map((link) => (
+                        <li key={link.label}>
+                          <SheetClose asChild>
+                            <Link href={link.href} className="animated-gradient-underline inline-block text-lg font-medium text-foreground transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary">
+                              {link.label}
+                            </Link>
+                          </SheetClose>
+                        </li>
+                      ))}
+                    </ul>
+                    <SheetClose asChild>
+                      <Link href="#contact">
+                        <Button className="w-full mt-8 bg-primary text-primary-foreground font-bold py-3 px-5 rounded-md shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:bg-primary hover:shadow-[0_0_15px_5px_hsl(var(--primary)/0.4)]">
+                          Book A Consultation
+                        </Button>
+                      </Link>
+                    </SheetClose>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
         </div>
       </div>
     </header>
