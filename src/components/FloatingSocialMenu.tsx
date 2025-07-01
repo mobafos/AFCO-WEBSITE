@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Plus, Linkedin, Facebook, Instagram } from 'lucide-react';
+import { Linkedin, Facebook, Instagram } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // Reusing icons from SideInfoPanel for consistency
@@ -26,6 +26,11 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
+const ShareIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" className="h-8 w-8">
+        <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a3.004 3.004 0 0 0 0-1.39l7.02-4.11a3 3 0 1 0-.97-1.68L7.94 9.63a3 3 0 1 0 0 4.73l7.11 4.18a3 3 0 1 0 2.95-2.46Z"/>
+    </svg>
+);
 
 const socialLinks = [
   {
@@ -110,9 +115,9 @@ const FloatingSocialMenu: React.FC = () => {
         {/* Trigger Button */}
         <button
           aria-label="Toggle social menu"
-          className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-300 ease-in-out group-hover:rotate-45"
+          className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-300 ease-in-out"
         >
-          <Plus className="h-8 w-8" />
+          <ShareIcon />
         </button>
       </div>
     </div>
