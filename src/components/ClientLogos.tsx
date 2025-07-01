@@ -85,7 +85,7 @@ const ClientLogos: React.FC = () => {
       </h2>
       <div 
         ref={scrollerRef}
-        className="relative w-full overflow-x-auto [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        className="relative w-full overflow-x-auto overflow-y-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
       >
         <div className="flex items-center gap-16 px-8">
           {logos.map((url, index) => (
