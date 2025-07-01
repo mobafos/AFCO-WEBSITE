@@ -7,7 +7,6 @@ import SideInfoPanel from '@/components/SideInfoPanel';
 import AnimatedHeadline from '@/components/AnimatedHeadline';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
-import ServicesSection from '@/components/ServicesSection';
 
 export default function Home() {
   return (
@@ -87,8 +86,6 @@ export default function Home() {
             <ClientLogos />
           </div>
         </section>
-
-        <ServicesSection />
         
       </main>
       <FloatingSocialMenu />
