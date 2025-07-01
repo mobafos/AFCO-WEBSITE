@@ -19,10 +19,6 @@ const services = [
   { title: 'Financial & Accounting', description: 'Reliable financial services to support your business\'s stability and growth.', icon: 'Calculator', category: 'Corporate' },
   { title: 'HR & Organizational Consulting', description: 'Strategic HR support to build effective teams and optimize workplace performance.', icon: 'Users', category: 'Corporate' },
   { title: 'Capacity Building & Trainings', description: 'Customized training programs to enhance skills and drive professional development.', icon: 'Presentation', category: 'Corporate' },
-  { title: 'Business Strategy & Support', description: 'Actionable strategies and support to navigate markets and achieve goals.', icon: 'Lightbulb', category: 'Corporate' },
-  { title: 'Bookkeeping & Reporting', description: 'Accurate bookkeeping and timely financial reporting for clear business insights.', icon: 'BookOpen', category: 'Tax' },
-  { title: 'SECP Advisory & Compliance', description: 'Navigating SECP regulations with expert advisory and compliance services.', icon: 'ShieldCheck', category: 'Legal' },
-  { title: 'Legal Documentation', description: 'Precise and reliable legal documentation and representation services.', icon: 'FileSignature', category: 'Legal' },
 ];
 
 const ServicesSection = () => {
@@ -80,11 +76,11 @@ const ServicesSection = () => {
                     imageSrc={(service as any).imageSrc}
                     overlayContent={
                     <div className="flex flex-col items-center justify-center h-full">
-                        <h3 className="text-xl md:text-2xl font-bold mb-3 text-primary-foreground">{service.title}</h3>
-                        <p className="mb-6 max-w-xs text-sm md:text-base text-primary-foreground">
+                        <h3 className="text-xl md:text-2xl font-bold mb-3 text-white">{service.title}</h3>
+                        <p className="mb-6 max-w-xs text-sm md:text-base text-white">
                         {service.description}
                         </p>
-                        <a href="#" className="inline-block text-primary-foreground font-bold mt-auto text-sm md:text-base transition-colors duration-300 hover:underline">
+                        <a href="#" className="inline-block text-white font-bold mt-auto text-sm md:text-base transition-colors duration-300 hover:underline">
                         Learn More &gt;
                         </a>
                     </div>
