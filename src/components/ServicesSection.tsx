@@ -5,16 +5,16 @@ import TiltedCard from './TiltedCard';
 import { Button } from './ui/button';
 import Link from 'next/link';
 import {
-  BookOpen, Calculator, FileSignature, Landmark, Lightbulb, Presentation, Scale, ShieldCheck, Users
+  BookOpen, Calculator, FileSignature, Lightbulb, Presentation, Receipt, Scale, ShieldCheck, Users
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const icons = {
-  Landmark, Scale, Calculator, Users, Presentation, Lightbulb, BookOpen, ShieldCheck, FileSignature,
+  Receipt, Scale, Calculator, Users, Presentation, Lightbulb, BookOpen, ShieldCheck, FileSignature,
 };
 
 const services = [
-  { title: 'Taxation Services', description: 'Comprehensive solutions for direct and indirect taxes, ensuring compliance and efficiency.', icon: 'Landmark', category: 'Tax', imageSrc: 'https://images.pexels.com/photos/6863176/pexels-photo-6863176.jpeg' },
+  { title: 'Taxation Services', description: 'Comprehensive solutions for direct and indirect taxes, ensuring compliance and efficiency.', icon: 'Receipt', category: 'Tax', imageSrc: 'https://images.pexels.com/photos/6863176/pexels-photo-6863176.jpeg' },
   { title: 'Corporate & Legal Advisory', description: 'Expert guidance on corporate law, governance, and complex legal challenges.', icon: 'Scale', category: 'Legal' },
   { title: 'Financial & Accounting', description: 'Reliable financial services to support your business\'s stability and growth.', icon: 'Calculator', category: 'Corporate' },
   { title: 'HR & Organizational Consulting', description: 'Strategic HR support to build effective teams and optimize workplace performance.', icon: 'Users', category: 'Corporate' },
