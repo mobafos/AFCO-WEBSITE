@@ -80,7 +80,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon: iconName, title, descri
   };
 
   const scale = isHovered ? 1.05 : 1;
-  const transform = `perspective(1000px) rotateX(${rotate.x}deg) rotateY(${rotate.y}deg) scale(${scale})`;
+  const transform = `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg) scale(${scale})`;
   
   return (
     <div
@@ -94,7 +94,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon: iconName, title, descri
       }}
       className={cn(
         "group bg-card p-8 md:p-10 rounded-lg border border-border shadow-md text-center flex flex-col items-center",
-        "transition-all duration-300 ease-out",
+        "transition-transform duration-300 ease-out",
         "hover:shadow-2xl hover:shadow-primary/30",
         "opacity-0",
         isVisible && "animate-fade-in-up"
