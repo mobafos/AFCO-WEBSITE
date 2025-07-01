@@ -5,6 +5,7 @@ import ServiceCard from '@/components/ServiceCard';
 import ClientLogos from '@/components/ClientLogos';
 import Link from 'next/link';
 import SideInfoPanel from '@/components/SideInfoPanel';
+import AnimatedHeadline from '@/components/AnimatedHeadline';
 
 export default function Home() {
   return (
@@ -45,17 +46,15 @@ export default function Home() {
               </p>
 
               {/* Main Headline */}
-              <h1 className="font-headline text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-                Pakistan’s Most Trusted Legal | Tax & Corporate Advisors
-              </h1>
+              <AnimatedHeadline text="Pakistan’s Most Trusted Legal | Tax & Corporate Advisors" />
 
               {/* Supporting Paragraph */}
-              <p className="font-body text-gray-200 text-base md:text-lg lg:text-xl max-w-4xl mx-auto mb-8 md:mb-12 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+              <p className="font-body text-gray-200 text-base md:text-lg lg:text-xl max-w-4xl mx-auto mb-8 md:mb-12 opacity-0 animate-fade-in-up" style={{ animationDelay: '1.8s' }}>
                 Empowering professionals and businesses with expert legal, tax, and corporate services to ensure compliance, reduce risk, and accelerate growth.
               </p>
 
               {/* CTA Buttons Row */}
-              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12 justify-center opacity-0 animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
+              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12 justify-center opacity-0 animate-fade-in-up" style={{ animationDelay: '2.0s' }}>
                 <Button asChild size="lg" className="btn-pulse-rounded group sh02 bg-primary text-primary-foreground hover:bg-white hover:text-primary font-bold text-lg py-4 px-8 rounded-md shadow-lg w-full sm:w-auto transition-colors">
                   <Link href="#services">
                     <span className="inline-block transition-transform duration-300 group-hover:scale-110">Our Services</span>
@@ -71,7 +70,7 @@ export default function Home() {
               </div>
 
               {/* Statistics Section */}
-              <div className="w-full max-w-4xl mx-auto p-6 sm:p-8 opacity-0 animate-fade-in-up" style={{ animationDelay: '1.0s' }}>
+              <div className="w-full max-w-4xl mx-auto p-6 sm:p-8 opacity-0 animate-fade-in-up" style={{ animationDelay: '2.2s' }}>
                 <div className="flex flex-col space-y-8 sm:flex-row sm:space-y-0 justify-around items-center">
                   <StatItem value={500} suffix="+" label="SUCCESSFUL CASES" />
                   <div className="h-12 w-px bg-white/30 hidden sm:block"></div>
