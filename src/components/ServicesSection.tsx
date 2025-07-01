@@ -18,7 +18,7 @@ const services = [
   { title: 'Corporate & Legal Advisory', description: 'We handle company formation, SECP compliance, legal drafting, and corporate restructuring for all business types.', icon: 'Scale', category: 'Legal' },
   { title: 'Financial & Accounting', description: 'We offer bookkeeping, reporting, financial planning, and control support to enable informed business decisions.', icon: 'Calculator', category: 'Corporate' },
   { title: 'HR & Organizational Consulting', description: 'We conduct HR audits, design policies, implement MIS, and support staff development to enhance workforce efficiency.', icon: 'Users', category: 'Corporate' },
-  { title: 'Capacity Building & Trainings', description: 'Customized training programs to enhance skills and drive professional development.', icon: 'Presentation', category: 'Corporate' },
+  { title: 'Capacity Building & Trainings', description: 'We lead nationwide trainings on taxation, e-filing, compliance, and business growth with top institutions.', icon: 'Presentation', category: 'Corporate' },
 ];
 
 const ServicesSection = () => {
