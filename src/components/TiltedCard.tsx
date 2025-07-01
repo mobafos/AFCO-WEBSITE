@@ -69,9 +69,10 @@ const TiltedCard: FC<TiltedCardProps> = ({
         transform: transform,
       }}
       className={cn(
-        'group relative rounded-lg shadow-lg',
+        'group relative rounded-lg',
         'transition-transform duration-300 ease-out transform-preserve-3d',
-        'bg-card border border-border hover:shadow-2xl hover:shadow-primary/30',
+        'bg-card border border-border',
+        'shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30',
         'overflow-hidden',
         className
       )}
