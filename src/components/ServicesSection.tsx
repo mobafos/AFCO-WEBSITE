@@ -14,7 +14,7 @@ const icons = {
 };
 
 const services = [
-  { title: 'Taxation Services', description: 'Comprehensive solutions for direct and indirect taxes, ensuring compliance and efficiency.', icon: 'Receipt', category: 'Tax', imageSrc: 'https://images.pexels.com/photos/6863176/pexels-photo-6863176.jpeg' },
+  { title: 'Taxation Services', description: 'We provide end-to-end solutions in direct and indirect taxation, from planning to compliance and representation.', icon: 'Receipt', category: 'Tax', imageSrc: 'https://images.pexels.com/photos/6863176/pexels-photo-6863176.jpeg' },
   { title: 'Corporate & Legal Advisory', description: 'Expert guidance on corporate law, governance, and complex legal challenges.', icon: 'Scale', category: 'Legal' },
   { title: 'Financial & Accounting', description: 'Reliable financial services to support your business\'s stability and growth.', icon: 'Calculator', category: 'Corporate' },
   { title: 'HR & Organizational Consulting', description: 'Strategic HR support to build effective teams and optimize workplace performance.', icon: 'Users', category: 'Corporate' },
@@ -81,7 +81,7 @@ const ServicesSection = () => {
                     overlayContent={
                     <div className="flex flex-col items-center justify-center h-full">
                         <h3 className="text-xl md:text-2xl font-bold mb-3">{service.title}</h3>
-                        <p className="mb-6 max-w-xs text-sm md:text-base text-gray-300">
+                        <p className="mb-6 max-w-xs text-sm md:text-base text-primary-foreground">
                         {service.description}
                         </p>
                         <a href="#" className="inline-block text-primary font-bold mt-auto text-sm md:text-base transition-colors duration-300 hover:underline">
