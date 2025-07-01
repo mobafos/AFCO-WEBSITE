@@ -6,6 +6,7 @@ import ClientLogos from '@/components/ClientLogos';
 import Link from 'next/link';
 import SideInfoPanel from '@/components/SideInfoPanel';
 import AnimatedHeadline from '@/components/AnimatedHeadline';
+import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 
 export default function Home() {
   return (
@@ -114,6 +115,7 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <FloatingSocialMenu />
     </div>
   );
 }
