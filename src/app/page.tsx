@@ -7,6 +7,7 @@ import Link from 'next/link';
 import SideInfoPanel from '@/components/SideInfoPanel';
 import AnimatedHeadline from '@/components/AnimatedHeadline';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
+import ScrollToTopButton from '@/components/ScrollToTopButton';
 
 export default function Home() {
   return (
@@ -116,6 +117,7 @@ export default function Home() {
         </section>
       </main>
       <FloatingSocialMenu />
+      <ScrollToTopButton />
     </div>
   );
 }
