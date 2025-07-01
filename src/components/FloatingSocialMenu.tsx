@@ -97,7 +97,7 @@ const FloatingSocialMenu: React.FC = () => {
               rel="noopener noreferrer"
               aria-label={link.label}
               className={cn(
-                'flex h-12 w-12 items-center justify-center rounded-full bg-background text-foreground shadow-lg transition-all duration-300 ease-in-out hover:bg-primary hover:text-primary-foreground hover:scale-110',
+                'flex h-12 w-12 items-center justify-center rounded-full bg-background text-accent shadow-lg transition-all duration-300 ease-in-out hover:bg-primary hover:text-primary-foreground hover:scale-110',
                 'transform opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100'
               )}
               style={{ transitionDelay: `${index * 50}ms` }}
