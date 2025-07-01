@@ -1,9 +1,16 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import ServiceCard from './ServiceCard';
+import TiltedCard from './TiltedCard';
 import { Button } from './ui/button';
 import Link from 'next/link';
+import {
+  BookOpen, Calculator, FileSignature, Landmark, Lightbulb, Presentation, Scale, ShieldCheck, Users
+} from 'lucide-react';
+
+const icons = {
+  Landmark, Scale, Calculator, Users, Presentation, Lightbulb, BookOpen, ShieldCheck, FileSignature,
+};
 
 const services = [
   { title: 'Taxation Services', description: 'Comprehensive solutions for direct and indirect taxes, ensuring compliance and efficiency.', icon: 'Landmark', category: 'Tax' },
@@ -64,15 +71,31 @@ const ServicesSection = () => {
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 [perspective:1000px]">
-          {filteredServices.map((service, index) => (
-            <ServiceCard
-              key={service.title}
-              icon={service.icon as any}
-              title={service.title}
-              description={service.description}
-              animationDelay={index * 100}
-            />
-          ))}
+          {filteredServices.map((service) => {
+             const Icon = icons[service.icon as keyof typeof icons];
+             return (
+                <TiltedCard
+                    key={service.title}
+                    overlayContent={
+                    <div className="flex flex-col items-center justify-center h-full">
+                        <h3 className="text-xl md:text-2xl font-bold mb-3">{service.title}</h3>
+                        <p className="mb-6 max-w-xs text-sm md:text-base text-gray-300">
+                        {service.description}
+                        </p>
+                        <a href="#" className="inline-block text-primary font-bold mt-auto text-sm md:text-base transition-colors duration-300 hover:underline">
+                        Learn More &gt;
+                        </a>
+                    </div>
+                    }
+                >
+                    {Icon && (
+                    <div className="bg-muted rounded-full p-6">
+                        <Icon className="w-16 h-16 text-primary" />
+                    </div>
+                    )}
+                </TiltedCard>
+             )
+          })}
         </div>
 
         {/* View All Services Button */}

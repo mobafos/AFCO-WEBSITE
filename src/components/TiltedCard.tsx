@@ -1,0 +1,90 @@
+'use client';
+
+import type { FC, MouseEvent, ReactNode } from 'react';
+import React, { useRef, useState } from 'react';
+import { cn } from '@/lib/utils';
+
+interface TiltedCardProps {
+  children?: ReactNode;
+  overlayContent?: ReactNode;
+  containerHeight?: string;
+  containerWidth?: string;
+  rotateAmplitude?: number;
+  scaleOnHover?: number;
+  displayOverlayContent?: boolean;
+  className?: string;
+}
+
+const TiltedCard: FC<TiltedCardProps> = ({
+  children,
+  overlayContent,
+  containerHeight = '280px',
+  containerWidth = '100%',
+  rotateAmplitude = 10,
+  scaleOnHover = 1.05,
+  displayOverlayContent = true,
+  className,
+}) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [rotate, setRotate] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    
+    const xRotate = -rotateAmplitude * ((mouseY - height / 2) / height);
+    const yRotate = rotateAmplitude * ((mouseX - width / 2) / width);
+
+    setRotate({ x: xRotate, y: yRotate });
+  };
+
+  const handleMouseEnter = () => setIsHovered(true);
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    setRotate({ x: 0, y: 0 });
+  };
+
+  const scale = isHovered ? scaleOnHover : 1;
+  const transform = `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg) scale(${scale})`;
+
+  return (
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        height: containerHeight,
+        width: containerWidth,
+        transform: transform,
+      }}
+      className={cn(
+        'group relative rounded-lg shadow-lg',
+        'transition-transform duration-300 ease-out transform-preserve-3d',
+        'bg-card border border-border hover:shadow-2xl hover:shadow-primary/30',
+        className
+      )}
+    >
+      <div className="absolute inset-0 flex items-center justify-center p-6 transition-opacity duration-300 group-hover:opacity-0">
+        {children}
+      </div>
+      {displayOverlayContent && (
+        <div
+          className={cn(
+            'absolute inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 text-white',
+            'opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg'
+          )}
+        >
+          {overlayContent}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default TiltedCard;
