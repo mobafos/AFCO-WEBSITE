@@ -71,7 +71,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon: iconName, title, descri
     <div 
       ref={ref}
       className={cn(
-        "group sh02 bg-card p-8 md:p-10 rounded-lg border border-border shadow-md text-center flex flex-col items-center hover:shadow-[0_0_25px_hsl(var(--primary)/0.4)] hover:scale-105 hover:-translate-y-2 transition-all duration-300",
+        "group sh02 bg-card p-8 md:p-10 rounded-lg border border-border shadow-md text-center flex flex-col items-center hover:bg-primary hover:shadow-[0_0_25px_hsl(var(--primary)/0.4)] hover:scale-105 hover:-translate-y-2 transition-all duration-300",
         "opacity-0",
         isVisible && "animate-fade-in-up"
       )}
@@ -82,11 +82,11 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon: iconName, title, descri
             <Icon className="w-10 h-10 text-primary transition-all duration-300 ease-in-out group-hover:text-accent-foreground group-hover:scale-110" />
         </div>
       </div>
-      <h3 className="text-xl md:text-2xl font-bold text-foreground mb-3">{title}</h3>
-      <p className="text-muted-foreground mb-6 max-w-xs text-sm md:text-base">
+      <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-primary-foreground mb-3">{title}</h3>
+      <p className="text-muted-foreground group-hover:text-primary-foreground mb-6 max-w-xs text-sm md:text-base">
         {description}
       </p>
-      <a href="#" className="inline-block text-muted-foreground font-bold group-hover:text-primary mt-auto text-sm md:text-base transition-all duration-300 group-hover:scale-105">
+      <a href="#" className="inline-block text-muted-foreground font-bold group-hover:text-primary-foreground mt-auto text-sm md:text-base transition-all duration-300 group-hover:scale-105">
         Learn More &gt;
       </a>
     </div>
