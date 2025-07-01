@@ -75,7 +75,7 @@ const Navbar = () => {
 
         {/* Right Side: CTA Button and Mobile Menu */}
         <div className="flex-1 flex items-center justify-end">
-            <Link href="#contact" className="hidden lg:inline-flex">
+            <Link href="#contact" className={cn("hidden lg:inline-flex", isScrolled && "mr-8")}>
               <Button
                 size={isScrolled ? "default" : "lg"}
                 variant="default"
