@@ -67,12 +67,13 @@ const ServicesSection = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 [perspective:1000px]">
+        <div className="flex flex-wrap justify-center gap-8 md:gap-12 [perspective:1000px]">
           {filteredServices.map((service) => {
              const Icon = icons[service.icon as keyof typeof icons];
              return (
                 <TiltedCard
                     key={service.title}
+                    containerWidth="350px"
                     imageSrc={(service as any).imageSrc}
                     overlayContent={
                     <div className="flex flex-col items-center justify-center h-full">
