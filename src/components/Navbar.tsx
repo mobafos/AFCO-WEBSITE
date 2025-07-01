@@ -33,10 +33,15 @@ const Navbar = () => {
 
   return (
     <header className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
-      isScrolled ? "bg-background shadow-md" : "bg-transparent"
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out",
+      isScrolled ? "pt-2" : "pt-0"
     )}>
-      <div className="container mx-auto px-6 md:px-8 lg:px-16 flex justify-between items-center">
+      <div className={cn(
+          "container mx-auto flex items-center justify-between transition-all duration-300 ease-in-out",
+          isScrolled
+            ? "bg-background/80 backdrop-blur-md shadow-xl rounded-full px-4"
+            : "bg-transparent px-6 md:px-8 lg:px-16"
+      )}>
         {/* Left Side: Logo */}
         <div>
           <Link href="/" className="cursor-pointer">
