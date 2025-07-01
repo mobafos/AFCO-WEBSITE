@@ -22,7 +22,7 @@ const LOGO_URLS = [
 ];
 
 const LOGOS = LOGO_URLS.map((url, index) => (
-    <Image key={index} src={url} alt={`Client logo ${index + 1}`} width={200} height={80} className="object-contain" />
+    <Image key={index} src={url} alt={`Client logo ${index + 1}`} width={240} height={100} className="object-contain" />
 ));
 
 
@@ -35,9 +35,9 @@ const ClientLogos: React.FC = () => {
         Trusted by leading companies
       </h2>
       <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
-        <div className="flex animate-scroll-x">
+        <div className="flex animate-scroll-x hover:[animation-play-state:paused]">
           {extendedLogos.map((logo, index) => (
-            <div key={index} className="flex-shrink-0 mx-8 flex items-center justify-center h-24 text-gray-400 hover:text-white transition-colors">
+            <div key={index} className="flex-shrink-0 mx-8 flex items-center justify-center h-32 text-gray-400 hover:text-white transition-colors">
               {logo}
             </div>
           ))}
