@@ -36,7 +36,7 @@ const Navbar = () => {
       "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
       isScrolled ? "bg-background shadow-md" : "bg-transparent"
     )}>
-      <div className="container mx-auto px-6 md:px-8 lg:px-16 py-2 flex justify-between items-center">
+      <div className="container mx-auto px-6 md:px-8 lg:px-16 flex justify-between items-center">
         {/* Left Side: Logo */}
         <div>
           <Link href="/" className="cursor-pointer">
