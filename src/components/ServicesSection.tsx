@@ -32,7 +32,7 @@ const ServicesSection = () => {
   const filters = ['All', 'Tax', 'Legal', 'Corporate'];
 
   return (
-    <section id="services" className="bg-secondary py-20 sm:py-28 relative overflow-hidden">
+    <section id="services" className="bg-white py-20 sm:py-28 relative overflow-hidden">
       {/* Background Watermark */}
       <div className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none" aria-hidden="true">
         <svg width="100%" height="100%" className="text-foreground">
