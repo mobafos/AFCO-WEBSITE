@@ -115,7 +115,10 @@ const FloatingSocialMenu: React.FC = () => {
         {/* Trigger Button */}
         <button
           aria-label="Toggle social menu"
-          className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-300 ease-in-out"
+          className={cn(
+            'sh02 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-all duration-300 ease-in-out',
+            'group-hover:scale-105 group-hover:shadow-[0_0_20px_5px_hsl(var(--primary)/0.5)]'
+          )}
         >
           <ShareIcon />
         </button>
