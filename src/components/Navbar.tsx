@@ -43,8 +43,8 @@ const Navbar = () => {
             <Image
               src={isScrolled ? "https://i.postimg.cc/9Qhjf3zC/Untitled-design-1.png" : "https://i.ibb.co/VYXPZ921/Untitled-design.png"}
               alt="AFCO Logo"
-              width={70}
-              height={70}
+              width={90}
+              height={90}
               priority
               className="transition-all duration-300"
             />
@@ -97,8 +97,8 @@ const Navbar = () => {
                        <Image
                         src="https://i.postimg.cc/9Qhjf3zC/Untitled-design-1.png"
                         alt="AFCO Logo"
-                        width={70}
-                        height={70}
+                        width={90}
+                        height={90}
                       />
                     </Link>
                   </SheetClose>
