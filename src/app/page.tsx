@@ -1,13 +1,13 @@
 import Navbar from '@/components/Navbar';
 import StatItem from '@/components/StatItem';
 import { Button } from '@/components/ui/button';
-import ServiceCard from '@/components/ServiceCard';
 import ClientLogos from '@/components/ClientLogos';
 import Link from 'next/link';
 import SideInfoPanel from '@/components/SideInfoPanel';
 import AnimatedHeadline from '@/components/AnimatedHeadline';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
+import ServicesSection from '@/components/ServicesSection';
 
 export default function Home() {
   return (
@@ -88,33 +88,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="services" className="bg-secondary py-20 sm:py-28">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
-              <ServiceCard
-                icon="Settings"
-                number="01"
-                title="Professional Services"
-                description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque nisl eros, elementum sapient."
-                animationDelay={0}
-              />
-              <ServiceCard
-                icon="Award"
-                number="02"
-                title="Top Legal Experts"
-                description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque nisl eros, elementum sapient."
-                animationDelay={200}
-              />
-              <ServiceCard
-                icon="TrendingUp"
-                number="03"
-                title="Competitive Pricing"
-                description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque nisl eros, elementum sapient."
-                animationDelay={400}
-              />
-            </div>
-          </div>
-        </section>
+        <ServicesSection />
+        
       </main>
       <FloatingSocialMenu />
       <ScrollToTopButton />
