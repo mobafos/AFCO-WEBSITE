@@ -40,7 +40,7 @@ export default function Home() {
           <div className="relative w-full p-6 sm:p-12 lg:pt-32 lg:pb-20 lg:px-16 flex flex-col justify-center items-center">
             <div className="max-w-5xl mx-auto text-center">
               {/* Top Label / Slogan */}
-              <p className="font-body uppercase text-primary font-light tracking-widest text-base md:text-lg mb-8 md:mb-10 pt-20 lg:pt-0 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+              <p className="font-body uppercase text-primary font-light tracking-widest text-base md:text-lg mb-8 md:mb-10 pt-36 lg:pt-0 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
                 SINCE 1998
               </p>
 
