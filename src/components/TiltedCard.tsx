@@ -9,6 +9,7 @@ interface TiltedCardProps {
   children?: ReactNode;
   overlayContent?: ReactNode;
   imageSrc?: string;
+  imageObjectPosition?: string;
   containerHeight?: string;
   containerWidth?: string;
   rotateAmplitude?: number;
@@ -21,6 +22,7 @@ const TiltedCard: FC<TiltedCardProps> = ({
   children,
   overlayContent,
   imageSrc,
+  imageObjectPosition,
   containerHeight = '280px',
   containerWidth = '100%',
   rotateAmplitude = 10,
@@ -81,6 +83,7 @@ const TiltedCard: FC<TiltedCardProps> = ({
             alt=""
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-110"
+            objectPosition={imageObjectPosition}
             data-ai-hint="taxation legal"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/20" />
