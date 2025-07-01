@@ -3,7 +3,6 @@
 import React, { useState, useMemo } from 'react';
 import ServiceCard from './ServiceCard';
 import { Button } from './ui/button';
-import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
 const services = [
@@ -64,7 +63,7 @@ const ServicesSection = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 [perspective:1000px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
           {filteredServices.map((service, index) => (
             <ServiceCard
               key={service.title}

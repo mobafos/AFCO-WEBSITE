@@ -1,12 +1,10 @@
 'use client';
 
-import type { LucideProps } from 'lucide-react';
-import { 
-  Landmark, Scale, Calculator, Users, Presentation, Lightbulb, 
-  BookOpen, ShieldCheck, FileSignature 
+import {
+  BookOpen, Calculator, FileSignature, Landmark, Lightbulb, Presentation, Scale, ShieldCheck, Users
 } from 'lucide-react';
 import type React from 'react';
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 // Custom hook to detect when an element is visible on screen
@@ -39,16 +37,9 @@ const useIntersectionObserver = (
   return isIntersecting;
 };
 
+
 const icons = {
-  Landmark,
-  Scale,
-  Calculator,
-  Users,
-  Presentation,
-  Lightbulb,
-  BookOpen,
-  ShieldCheck,
-  FileSignature,
+  Landmark, Scale, Calculator, Users, Presentation, Lightbulb, BookOpen, ShieldCheck, FileSignature,
 };
 
 interface ServiceCardProps {
@@ -59,35 +50,66 @@ interface ServiceCardProps {
 }
 
 const ServiceCard: React.FC<ServiceCardProps> = ({ icon: iconName, title, description, animationDelay = 0 }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const isVisible = useIntersectionObserver(ref, { threshold: 0.1 });
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isVisible = useIntersectionObserver(cardRef, { threshold: 0.1 });
+  
+  const [isHovered, setIsHovered] = useState(false);
+  const [rotate, setRotate] = useState({ x: 0, y: 0 });
+
   const Icon = icons[iconName];
+  if (!Icon) return null;
 
-  if (!Icon) {
-    return null;
-  }
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    
+    const xRotate = -12 * ((mouseY - height / 2) / height);
+    const yRotate = 12 * ((mouseX - width / 2) / width);
 
+    setRotate({ x: xRotate, y: yRotate });
+  };
+
+  const handleMouseEnter = () => setIsHovered(true);
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    setRotate({ x: 0, y: 0 });
+  };
+
+  const scale = isHovered ? 1.05 : 1;
+  const transform = `perspective(1000px) rotateX(${rotate.x}deg) rotateY(${rotate.y}deg) scale(${scale})`;
+  
   return (
-    <div 
-      ref={ref}
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: transform,
+        animationDelay: `${animationDelay}ms`,
+      }}
       className={cn(
-        "group sh02 bg-card p-8 md:p-10 rounded-lg border border-border shadow-md text-center flex flex-col items-center hover:bg-primary hover:shadow-[0_0_25px_hsl(var(--primary)/0.4)] transition-all duration-300 transform [transform-style:preserve-3d]",
+        "group bg-card p-8 md:p-10 rounded-lg border border-border shadow-md text-center flex flex-col items-center",
+        "transition-all duration-300 ease-out",
+        "hover:shadow-2xl hover:shadow-primary/30",
         "opacity-0",
-        isVisible && "animate-fade-in-up",
-        "hover:[transform:translateY(-8px)_scale(1.1)_rotateY(15deg)]"
+        isVisible && "animate-fade-in-up"
       )}
-      style={{ animationDelay: `${animationDelay}ms` }}
     >
       <div className="relative mb-6 md:mb-8">
         <div className="bg-muted rounded-full p-6 transition-all duration-300 ease-in-out group-hover:bg-accent">
-            <Icon className="w-10 h-10 text-primary transition-all duration-300 ease-in-out group-hover:text-accent-foreground group-hover:scale-110" />
+          <Icon className="w-10 h-10 text-primary transition-all duration-300 ease-in-out group-hover:text-accent-foreground group-hover:scale-110" />
         </div>
       </div>
-      <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-primary-foreground mb-3">{title}</h3>
-      <p className="text-muted-foreground group-hover:text-primary-foreground mb-6 max-w-xs text-sm md:text-base">
+      <h3 className="text-xl md:text-2xl font-bold text-foreground mb-3">{title}</h3>
+      <p className="text-muted-foreground mb-6 max-w-xs text-sm md:text-base">
         {description}
       </p>
-      <a href="#" className="inline-block text-muted-foreground font-bold group-hover:text-primary-foreground mt-auto text-sm md:text-base transition-all duration-300 group-hover:scale-105">
+      <a href="#" className="inline-block text-primary font-bold mt-auto text-sm md:text-base transition-colors duration-300 group-hover:underline">
         Learn More &gt;
       </a>
     </div>
