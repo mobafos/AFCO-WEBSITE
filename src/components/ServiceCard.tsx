@@ -86,7 +86,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon: iconName, title, descri
       <p className="text-muted-foreground mb-6 max-w-xs text-sm md:text-base">
         {description}
       </p>
-      <a href="#" className="text-primary font-bold hover:underline mt-auto text-sm md:text-base">
+      <a href="#" className="inline-block text-primary font-bold hover:underline mt-auto text-sm md:text-base transition-transform duration-300 group-hover:scale-105">
         Learn More &gt;
       </a>
     </div>
