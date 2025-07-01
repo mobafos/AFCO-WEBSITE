@@ -71,10 +71,10 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon: iconName, title, descri
     <div 
       ref={ref}
       className={cn(
-        "group sh02 bg-card p-8 md:p-10 rounded-lg border border-border shadow-md text-center flex flex-col items-center hover:bg-primary hover:shadow-[0_0_25px_hsl(var(--primary)/0.4)] transition-all duration-300",
+        "group sh02 bg-card p-8 md:p-10 rounded-lg border border-border shadow-md text-center flex flex-col items-center hover:bg-primary hover:shadow-[0_0_25px_hsl(var(--primary)/0.4)] transition-all duration-300 transform transform-preserve-3d",
         "opacity-0",
         isVisible && "animate-fade-in-up",
-        "[transform-style:preserve-3d] hover:[transform:translateY(-8px)_scale(1.1)_rotateY(15deg)]"
+        "hover:[transform:translateY(-8px)_scale(1.1)_rotateY(15deg)]"
       )}
       style={{ animationDelay: `${animationDelay}ms` }}
     >
