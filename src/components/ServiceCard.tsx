@@ -78,15 +78,15 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon: iconName, title, descri
       style={{ animationDelay: `${animationDelay}ms` }}
     >
       <div className="relative mb-6 md:mb-8">
-        <div className="bg-muted rounded-full p-6 transition-all duration-300 ease-in-out group-hover:bg-primary">
-            <Icon className="w-10 h-10 text-primary transition-all duration-300 ease-in-out group-hover:text-primary-foreground group-hover:scale-110" />
+        <div className="bg-muted rounded-full p-6 transition-all duration-300 ease-in-out group-hover:bg-accent">
+            <Icon className="w-10 h-10 text-primary transition-all duration-300 ease-in-out group-hover:text-accent-foreground group-hover:scale-110" />
         </div>
       </div>
       <h3 className="text-xl md:text-2xl font-bold text-foreground mb-3">{title}</h3>
       <p className="text-muted-foreground mb-6 max-w-xs text-sm md:text-base">
         {description}
       </p>
-      <a href="#" className="inline-block text-primary font-bold hover:underline mt-auto text-sm md:text-base transition-transform duration-300 group-hover:scale-105">
+      <a href="#" className="inline-block text-muted-foreground font-bold group-hover:text-primary mt-auto text-sm md:text-base transition-all duration-300 group-hover:scale-105">
         Learn More &gt;
       </a>
     </div>
