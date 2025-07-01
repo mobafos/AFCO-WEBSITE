@@ -30,7 +30,7 @@ const SideInfoPanel = () => {
         'hidden md:flex', // Hidden on mobile
         'bg-black/70 backdrop-blur-md text-primary-foreground',
         'w-12 hover:w-64', // Initial and hover width
-        'h-auto py-8', // Auto height with padding
+        'h-auto py-12', // Auto height with padding
         'rounded-r-lg shadow-lg shadow-[0_0_25px_hsl(var(--primary)/0.4)]',
         'transition-all duration-300 ease-in-out',
         'overflow-hidden'
