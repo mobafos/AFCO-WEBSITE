@@ -44,7 +44,7 @@ const Navbar = () => {
       )}>
         {/* Left Side: Logo */}
         <div className="flex-1 flex justify-start">
-            <Link href="/" className="cursor-pointer">
+            <Link href="/" className={cn("cursor-pointer", isScrolled && 'ml-2')}>
               <Image
                 src={isScrolled ? "https://i.postimg.cc/9Qhjf3zC/Untitled-design-1.png" : "https://i.ibb.co/VYXPZ921/Untitled-design.png"}
                 alt="AFCO Logo"
