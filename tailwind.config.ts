@@ -125,7 +125,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'scroll-x': 'scroll-x 80s linear infinite',
+        'scroll-x': 'scroll-x 30s linear infinite',
         'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
         'attention-pulse': 'attention-pulse 20s ease-in-out infinite',
       },
