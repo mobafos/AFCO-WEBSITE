@@ -135,7 +135,7 @@ const Navbar = () => {
                     {/* Content Container */}
                     <div className="relative flex h-full w-full">
                       {/* Brand Zone */}
-                      <div className="w-28 flex-shrink-0 bg-dark-navy/95 rounded-l-2xl flex flex-col items-center justify-between p-4 text-white overflow-hidden">
+                      <div className="w-24 flex-shrink-0 bg-gradient-to-b from-lime-green to-teal-green rounded-l-2xl flex flex-col items-center justify-between p-4 text-white overflow-hidden">
                         <div className="flex flex-col items-center text-center">
                           <SheetClose asChild>
                             <Link href="/">
