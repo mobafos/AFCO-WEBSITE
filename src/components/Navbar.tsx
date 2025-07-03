@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet';
 import { Menu, Home, Briefcase, Users, Info, Newspaper, Mail, Scale, Linkedin, Facebook, Instagram, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
@@ -119,6 +119,7 @@ const Navbar = () => {
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="w-full max-w-sm p-0 bg-transparent border-0">
+                  <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
                   <div className="relative flex h-full w-full">
                     {/* Glassmorphism Background */}
                     <div className="absolute inset-0 bg-white/80 backdrop-blur-md rounded-r-2xl shadow-2xl"></div>
