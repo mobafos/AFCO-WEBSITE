@@ -32,18 +32,8 @@ const ServicesSection = () => {
   const filters = ['All', 'Tax', 'Legal', 'Corporate'];
 
   return (
-    <section id="services" className="bg-white py-20 sm:py-28 relative overflow-hidden">
-      {/* Background Watermark */}
-      <div className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none" aria-hidden="true">
-        <svg width="100%" height="100%" className="text-foreground">
-            <pattern id="pattern-circles" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse">
-                <circle id="pattern-circle" cx="20" cy="20" r="1.5" fill="currentColor"></circle>
-            </pattern>
-            <rect id="rect" x="0" y="0" width="100%" height="100%" fill="url(#pattern-circles)"></rect>
-        </svg>
-      </div>
-
-      <div className="container mx-auto px-4 relative z-10">
+    <section id="services" className="bg-white py-20 sm:py-28 overflow-hidden">
+      <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-headline font-bold text-foreground">Our Core Services</h2>
