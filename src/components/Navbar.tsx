@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet';
-import { Menu, Home, Briefcase, Users, Info, Newspaper, Mail, Scale, Linkedin, Facebook, Instagram, X } from 'lucide-react';
+import { Menu, Home, Briefcase, Users, Info, Newspaper, Mail, Linkedin, Facebook, Instagram, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -141,7 +141,14 @@ const Navbar = () => {
                           </SheetClose>
                           <p className="mt-2 text-xs font-light tracking-wider opacity-80">Advice That Matters</p>
                         </div>
-                        <Scale className="absolute bottom-1/4 left-0 h-48 w-48 text-white/5 -translate-x-1/4" />
+                        <Image
+                          src="https://i.ibb.co/VYXPZ921/Untitled-design.png"
+                          alt=""
+                          width={192}
+                          height={192}
+                          className="absolute bottom-1/4 left-0 h-48 w-48 opacity-5 -translate-x-1/4"
+                          aria-hidden="true"
+                        />
                         <div className="text-center text-xs text-gray-400">
                             <p>&copy; {new Date().getFullYear()} AFCO LLP</p>
                         </div>
