@@ -177,7 +177,6 @@ const Navbar = () => {
                                     <Link href="#contact">
                                         <Button className="btn-pulse-rounded w-full h-14 bg-primary text-primary-foreground font-bold text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:bg-primary hover:shadow-[0_0_20px_5px_hsl(var(--primary)/0.5)] relative">
                                             <span>Book A Consultation</span>
-                                            <span className="absolute top-2 right-3 text-xs bg-white/20 px-2 py-0.5 rounded-full">✅ Available</span>
                                         </Button>
                                     </Link>
                                 </SheetClose>
