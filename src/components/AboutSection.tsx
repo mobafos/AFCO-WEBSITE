@@ -81,7 +81,7 @@ const AnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { value: nu
 
   return (
     <div ref={ref} className="text-center transition-transform duration-300 hover:scale-110">
-      <p className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary">
+      <p className="text-2xl sm:text-4xl md:text-5xl font-bold text-primary">
         {count}{suffix}
       </p>
       <p className="text-sm font-medium text-muted-foreground mt-1">{label}</p>
@@ -185,8 +185,8 @@ const AboutSection = () => {
               <CardHeader>
                 <CardTitle className="text-xl font-headline font-bold text-foreground text-center">By the Numbers</CardTitle>
               </CardHeader>
-              <CardContent className="p-4 sm:p-6">
-                <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
+              <CardContent className="p-2 sm:p-6">
+                <div className="grid grid-cols-3 gap-1 sm:gap-4 text-center">
                    <AnimatedStatItem value={25} suffix="+" label="Years in Service" />
                    <AnimatedStatItem value={500} suffix="+" label="Successful Cases" />
                    <AnimatedStatItem value={3000} suffix="+" label="Valued Clients" />
