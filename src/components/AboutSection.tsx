@@ -185,8 +185,8 @@ const AboutSection = () => {
               <CardHeader>
                 <CardTitle className="text-xl font-headline font-bold text-foreground text-center">By the Numbers</CardTitle>
               </CardHeader>
-              <CardContent className="p-6">
-                <div className="grid grid-cols-3 gap-4 text-center">
+              <CardContent className="p-4 sm:p-6">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
                    <AnimatedStatItem value={25} suffix="+" label="Years in Service" />
                    <AnimatedStatItem value={500} suffix="+" label="Successful Cases" />
                    <AnimatedStatItem value={3000} suffix="+" label="Valued Clients" />
