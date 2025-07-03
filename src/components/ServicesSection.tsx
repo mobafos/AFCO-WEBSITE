@@ -36,8 +36,11 @@ const ServicesSection = () => {
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-headline font-bold text-foreground">Our Core Services</h2>
-          <p className="text-muted-foreground mt-4 text-lg max-w-3xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-headline font-bold">
+            <span className="text-accent">Our </span>
+            <span className="text-primary">Core Services</span>
+          </h2>
+          <p className="text-foreground mt-4 text-lg max-w-3xl mx-auto">
             We provide a comprehensive range of professional services to meet the diverse needs of our clients across key business areas.
           </p>
         </div>
