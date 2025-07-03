@@ -146,7 +146,7 @@ const Navbar = () => {
                       </div>
 
                       {/* Nav Zone */}
-                      <div className="flex-grow flex flex-col p-4 sm:p-6">
+                      <div className="flex-grow flex flex-col p-4 sm:p-6 overflow-y-auto">
                         <div className="flex justify-end mb-4 sm:mb-8">
                             <SheetClose asChild>
                                 <Button variant="ghost" size="icon" className="group/close h-10 w-10 rounded-full hover:bg-black/10">
