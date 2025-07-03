@@ -107,15 +107,6 @@ const ServicesSection = () => {
              )
           })}
         </div>
-
-        {/* View All Services Button */}
-        <div className="text-center mt-16">
-          <Button asChild size="lg" className="btn-pulse-rounded group sh02 bg-primary text-primary-foreground hover:bg-white hover:text-primary font-bold text-lg py-4 px-8 rounded-md shadow-lg transition-colors">
-             <Link href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-                <span className="inline-block transition-transform duration-300 group-hover:scale-110">Download Company Profile</span>
-             </Link>
-          </Button>
-        </div>
       </div>
     </section>
   );
