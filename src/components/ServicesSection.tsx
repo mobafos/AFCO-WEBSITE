@@ -32,7 +32,18 @@ const ServicesSection = () => {
   const filters = ['All', 'Tax', 'Legal', 'Corporate'];
 
   return (
-    <section id="services" className="bg-white py-20 sm:py-28 overflow-hidden">
+    <section 
+      id="services" 
+      className="relative bg-white py-20 sm:py-28 overflow-hidden"
+      style={{
+        backgroundImage: `
+          radial-gradient(ellipse at top, hsl(var(--primary) / 0.1), transparent 70%),
+          radial-gradient(ellipse at bottom, hsl(var(--primary) / 0.1), transparent 70%),
+          radial-gradient(ellipse at left, hsl(var(--primary) / 0.1), transparent 70%),
+          radial-gradient(ellipse at right, hsl(var(--primary) / 0.1), transparent 70%)
+        `,
+      }}
+    >
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
