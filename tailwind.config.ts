@@ -129,6 +129,16 @@ export default {
             transform: 'rotate(360deg)',
           },
         },
+        'drawer-item-slide-in': {
+          '0%': {
+            opacity: '0',
+            transform: 'translateX(-20px)',
+          },
+          '100%': {
+            opacity: '1',
+            transform: 'translateX(0)',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -137,6 +147,7 @@ export default {
         'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
         'attention-pulse': 'attention-pulse 20s ease-in-out infinite',
         'spin-once': 'spin-once 0.6s ease-out',
+        'drawer-item-slide-in': 'drawer-item-slide-in 0.5s ease-out forwards',
       },
       letterSpacing: {
         '2px': '2px',
