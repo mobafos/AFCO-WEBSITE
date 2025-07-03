@@ -38,10 +38,10 @@ const ServicesSection = () => {
       className="relative bg-white py-20 sm:py-28 overflow-hidden"
       style={{
         backgroundImage: `
-          radial-gradient(ellipse at top, hsl(var(--primary) / 0.1), transparent 70%),
-          radial-gradient(ellipse at bottom, hsl(var(--primary) / 0.1), transparent 70%),
-          radial-gradient(ellipse at left, hsl(var(--primary) / 0.1), transparent 70%),
-          radial-gradient(ellipse at right, hsl(var(--primary) / 0.1), transparent 70%)
+          radial-gradient(ellipse at top, hsl(var(--primary) / 0.05), transparent 60%),
+          radial-gradient(ellipse at bottom, hsl(var(--primary) / 0.05), transparent 60%),
+          radial-gradient(ellipse at left, hsl(var(--primary) / 0.05), transparent 60%),
+          radial-gradient(ellipse at right, hsl(var(--primary) / 0.05), transparent 60%)
         `,
       }}
     >
