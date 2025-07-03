@@ -121,9 +121,6 @@ const AboutSection = () => {
       )}>
         {/* Section Header */}
         <div className="text-center mb-16">
-           <p className="font-body uppercase text-primary font-light tracking-widest text-base md:text-lg mb-4">
-            Since 1998
-          </p>
           <h2 className="text-5xl md:text-6xl font-headline font-bold">
             <span className="text-accent">Trusted Advisors. </span>
             <span className="text-primary">Proven Legacy.</span>
