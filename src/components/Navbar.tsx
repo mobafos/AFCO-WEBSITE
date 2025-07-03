@@ -139,16 +139,7 @@ const Navbar = () => {
                               />
                             </Link>
                           </SheetClose>
-                          <p className="mt-2 text-xs font-light tracking-wider opacity-80">Advice That Matters</p>
                         </div>
-                        <Image
-                          src="https://i.ibb.co/VYXPZ921/Untitled-design.png"
-                          alt=""
-                          width={192}
-                          height={192}
-                          className="absolute bottom-1/4 left-0 h-48 w-48 opacity-5 -translate-x-1/4"
-                          aria-hidden="true"
-                        />
                         <div className="text-center text-xs text-gray-400">
                             <p>&copy; {new Date().getFullYear()} AFCO LLP</p>
                         </div>
