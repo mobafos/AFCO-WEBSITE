@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Hammer } from 'lucide-react';
+import { Gavel } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Tooltip,
@@ -53,7 +53,7 @@ const ScrollToTopButton: React.FC = () => {
               isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
             )}
           >
-            <Hammer
+            <Gavel
               className={cn(
                 'h-7 w-7',
                 isSpinning && 'animate-spin-once'
