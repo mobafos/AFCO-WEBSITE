@@ -8,6 +8,7 @@ import {
   BookOpen, Calculator, FileSignature, Lightbulb, Presentation, Receipt, Scale, ShieldCheck, Users
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import Particles from './Particles';
 
 const icons = {
   Receipt, Scale, Calculator, Users, Presentation, Lightbulb, BookOpen, ShieldCheck, FileSignature,
@@ -44,7 +45,17 @@ const ServicesSection = () => {
         `,
       }}
     >
-      <div className="container mx-auto px-4">
+      <Particles
+        particleColors={['#ffffff', '#ffffff']}
+        particleCount={200}
+        particleSpread={10}
+        speed={0.1}
+        particleBaseSize={100}
+        moveParticlesOnHover={true}
+        alphaParticles={false}
+        disableRotation={false}
+      />
+      <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="text-5xl md:text-6xl font-headline font-bold">
