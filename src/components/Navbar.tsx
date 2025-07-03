@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet';
-import { Menu, Home, Briefcase, Users, Info, Newspaper, Mail, Linkedin, Facebook, Instagram, X } from 'lucide-react';
+import { Menu, Home, Briefcase, Users, Info, Newspaper, Mail, Linkedin, Facebook, Instagram } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -17,6 +17,11 @@ const XSocialIcon = () => (
         <title>X</title>
         <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.153h7.57l5.465 6.926L18.901 1.153zM16.91 20.64h2.036L6.61 3.24H4.42l12.49 17.4z"/>
     </svg>
+);
+const XIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+  </svg>
 );
 
 
@@ -150,7 +155,7 @@ const Navbar = () => {
                         <div className="flex justify-end mb-4 sm:mb-8">
                             <SheetClose asChild>
                                 <Button variant="ghost" size="icon" className="group/close h-10 w-10 rounded-full hover:bg-black/10">
-                                    <X className="h-6 w-6 text-foreground transition-transform duration-300 group-hover/close:rotate-180" />
+                                    <XIcon />
                                     <span className="sr-only">Close</span>
                                 </Button>
                             </SheetClose>
@@ -175,7 +180,7 @@ const Navbar = () => {
                             <div className="opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${100 + navLinks.length * 50}ms` }}>
                                 <SheetClose asChild>
                                     <Link href="#contact">
-                                        <Button className="btn-pulse-rounded w-full h-12 sm:h-14 bg-primary text-primary-foreground font-bold text-base sm:text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:bg-primary hover:shadow-[0_0_20px_5px_hsl(var(--primary)/0.5)] relative">
+                                        <Button className="btn-pulse-rounded w-full h-auto py-3 leading-tight whitespace-normal text-center bg-primary text-primary-foreground font-bold text-base sm:text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:bg-primary hover:shadow-[0_0_20px_5px_hsl(var(--primary)/0.5)] relative">
                                             <span>Book A Consultation</span>
                                         </Button>
                                     </Link>
