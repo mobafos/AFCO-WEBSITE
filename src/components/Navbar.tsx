@@ -46,7 +46,7 @@ const Navbar = () => {
     { href: '#', label: 'Home', icon: Home },
     { href: '#services', label: 'Services', icon: Briefcase },
     { href: '#', label: 'Team', icon: Users },
-    { href: '#', label: 'About', icon: Info },
+    { href: '#about', label: 'About', icon: Info },
     { href: '#', label: 'News', icon: Newspaper },
     { href: '#contact', label: 'Contact', icon: Mail },
   ];

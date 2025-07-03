@@ -8,6 +8,7 @@ import AnimatedHeadline from '@/components/AnimatedHeadline';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import ServicesSection from '@/components/ServicesSection';
+import AboutSection from '@/components/AboutSection';
 
 export default function Home() {
   return (
@@ -88,6 +89,7 @@ export default function Home() {
           </div>
         </section>
         <ServicesSection />
+        <AboutSection />
       </main>
       <FloatingSocialMenu />
       <ScrollToTopButton />
