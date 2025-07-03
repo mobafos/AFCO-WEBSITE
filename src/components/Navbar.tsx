@@ -136,7 +136,7 @@ const Navbar = () => {
                     <div className="relative flex h-full w-full">
                       {/* Brand Zone */}
                       <div className="w-24 flex-shrink-0 bg-gradient-to-b from-lime-green to-teal-green rounded-l-2xl flex flex-col items-center justify-between p-4 text-white overflow-hidden">
-                        <div className="flex flex-col items-center text-center">
+                        <div className="flex flex-col items-center text-center opacity-0 animate-logo-pop-in" style={{ animationDelay: '100ms' }}>
                           <SheetClose asChild>
                             <Link href="/">
                               <Image
@@ -167,7 +167,7 @@ const Navbar = () => {
                         <nav className="flex-grow">
                           <ul className="flex flex-col space-y-2">
                             {navLinks.map((link, index) => (
-                              <li key={link.label} className="opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${100 + index * 50}ms` }}>
+                              <li key={link.label} className="opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${200 + index * 50}ms` }}>
                                 <SheetClose asChild>
                                    <Link href={link.href} className="flex items-center gap-3 p-2 sm:p-3 rounded-lg text-base sm:text-lg font-medium text-foreground transition-all duration-200 hover:bg-primary/10 hover:text-primary hover:pl-5">
                                     <link.icon className="h-5 w-5" />
@@ -180,7 +180,7 @@ const Navbar = () => {
                         </nav>
 
                         <div className="mt-auto flex flex-col gap-4">
-                            <div className="opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${100 + navLinks.length * 50}ms` }}>
+                            <div className="opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${200 + navLinks.length * 50}ms` }}>
                                 <SheetClose asChild>
                                     <Link href="#contact">
                                         <Button className="btn-pulse-rounded w-full h-auto py-3 leading-tight whitespace-normal text-center bg-primary text-primary-foreground font-bold text-base sm:text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:bg-primary hover:shadow-[0_0_20px_5px_hsl(var(--primary)/0.5)] relative">
@@ -190,7 +190,7 @@ const Navbar = () => {
                                 </SheetClose>
                             </div>
 
-                            <div className="pt-4 border-t border-gray-200 opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${150 + navLinks.length * 50}ms` }}>
+                            <div className="pt-4 border-t border-gray-200 opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${250 + navLinks.length * 50}ms` }}>
                                 <div className="flex justify-center items-center gap-3 sm:gap-4 mb-2 sm:mb-3">
                                   {socialLinks.map((link) => (
                                       <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-primary transition-colors">

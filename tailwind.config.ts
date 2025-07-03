@@ -139,6 +139,16 @@ export default {
             transform: 'translateX(0)',
           },
         },
+        'logo-pop-in': {
+          '0%': {
+            opacity: '0',
+            transform: 'scale(0.5)',
+          },
+          '100%': {
+            opacity: '1',
+            transform: 'scale(1)',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -148,6 +158,7 @@ export default {
         'attention-pulse': 'attention-pulse 20s ease-in-out infinite',
         'spin-once': 'spin-once 0.6s ease-out',
         'drawer-item-slide-in': 'drawer-item-slide-in 0.5s ease-out forwards',
+        'logo-pop-in': 'logo-pop-in 0.6s ease-out forwards',
       },
       letterSpacing: {
         '2px': '2px',
