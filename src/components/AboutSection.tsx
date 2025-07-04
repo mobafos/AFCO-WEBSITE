@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import Masonry from './Masonry';
 
 // Custom hook to detect when an element is visible on screen
 const useIntersectionObserver = (
@@ -116,65 +115,6 @@ const whyChooseUsPoints = [
   { icon: ShieldCheck, title: 'Ethical & Confidential', description: 'Upholding the highest standards of integrity and client privacy.' },
 ];
 
-const masonryItems = [
-    {
-      id: "1",
-      img: "https://placehold.co/600x900.png",
-      url: "#",
-      height: 900,
-      hint: "office building",
-    },
-    {
-      id: "2",
-      img: "https://placehold.co/600x750.png",
-      url: "#",
-      height: 750,
-      hint: "meeting room",
-    },
-    {
-      id: "3",
-      img: "https://placehold.co/600x800.png",
-      url: "#",
-      height: 800,
-      hint: "law books",
-    },
-    {
-      id: "4",
-      img: "https://placehold.co/600x600.png",
-      url: "#",
-      height: 600,
-      hint: "handshake business",
-    },
-    {
-      id: "5",
-      img: "https://placehold.co/600x1000.png",
-      url: "#",
-      height: 1000,
-      hint: "courtroom gavel",
-    },
-    {
-      id: "6",
-      img: "https://placehold.co/600x850.png",
-      url: "#",
-      height: 850,
-      hint: "modern office",
-    },
-    {
-      id: "7",
-      img: "https://placehold.co/600x700.png",
-      url: "#",
-      height: 700,
-      hint: "corporate city",
-    },
-    {
-      id: "8",
-      img: "https://placehold.co/600x950.png",
-      url: "#",
-      height: 950,
-      hint: "legal documents",
-    },
-];
-
 const AboutSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const isVisible = useIntersectionObserver(sectionRef, { threshold: 0.1 });
@@ -200,7 +140,7 @@ const AboutSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
           {/* Left Column (Main Content) */}
           <div className="lg:col-span-3 space-y-12">
             <div>
@@ -262,19 +202,6 @@ const AboutSection = () => {
                </CardContent>
             </Card>
           </div>
-        </div>
-
-        <div className="mt-20">
-          <h3 className="text-center text-4xl md:text-5xl font-headline font-bold text-primary mb-12">
-            Client Testimonials
-          </h3>
-          <Masonry
-            items={masonryItems}
-            scaleOnHover={true}
-            blurToFocus={true}
-            colorShiftOnHover={true}
-            hoverScale={1.05}
-          />
         </div>
       </div>
     </section>
