@@ -84,11 +84,11 @@ const TestimonialsSection = () => {
   return (
     <section 
         id="testimonials" 
-        className="relative bg-white text-dark-navy py-20 sm:py-28 overflow-hidden"
+        className="relative bg-dark-navy text-white py-20 sm:py-28 overflow-hidden"
         style={{
             backgroundImage: `
-                radial-gradient(circle at top left, hsl(var(--primary) / 0.05) 0%, transparent 30%),
-                radial-gradient(circle at bottom right, hsl(var(--accent) / 0.05) 0%, transparent 30%)
+                radial-gradient(circle at top left, hsl(var(--primary) / 0.1) 0%, transparent 30%),
+                radial-gradient(circle at bottom right, hsl(var(--accent) / 0.1) 0%, transparent 30%)
             `
         }}
     >
@@ -98,7 +98,7 @@ const TestimonialsSection = () => {
             <span className="text-primary">Trusted by </span>
             <span className="text-accent">Innovators</span>
           </h2>
-          <p className="text-gray-600 mt-4 text-xl max-w-3xl mx-auto">
+          <p className="text-gray-300 mt-4 text-xl max-w-3xl mx-auto">
             Hear what our clients have to say about their partnership with AFCO.
           </p>
         </div>
@@ -154,7 +154,7 @@ const TestimonialsSection = () => {
             variant="outline"
             size="icon"
             onClick={handlePrev}
-            className="rounded-full h-14 w-14 bg-white/80 backdrop-blur-sm shadow-md hover:bg-gray-100 border-gray-200"
+            className="rounded-full h-14 w-14 bg-white/10 text-white border-white/20 hover:bg-white/20"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="h-6 w-6" />
@@ -167,7 +167,7 @@ const TestimonialsSection = () => {
                 onClick={() => setActiveIndex(index)}
                 className={cn(
                   'h-3 w-3 rounded-full transition-all duration-300',
-                  activeIndex === index ? 'w-8 bg-primary' : 'bg-gray-300 hover:bg-gray-400'
+                  activeIndex === index ? 'w-8 bg-primary' : 'bg-white/40 hover:bg-white/60'
                 )}
                 aria-label={`Go to testimonial ${index + 1}`}
               />
@@ -178,7 +178,7 @@ const TestimonialsSection = () => {
             variant="outline"
             size="icon"
             onClick={handleNext}
-            className="rounded-full h-14 w-14 bg-white/80 backdrop-blur-sm shadow-md hover:bg-gray-100 border-gray-200"
+            className="rounded-full h-14 w-14 bg-white/10 text-white border-white/20 hover:bg-white/20"
             aria-label="Next testimonial"
           >
             <ChevronRight className="h-6 w-6" />
