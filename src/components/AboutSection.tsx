@@ -84,8 +84,8 @@ const CircularAnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { v
       <div className="absolute inset-[-2px] rounded-full bg-primary/20 blur-xl opacity-70 group-hover:opacity-100 group-hover:blur-2xl transition-all duration-500 animate-pulse" style={{ animationDuration: '4s' }}></div>
       {/* Double border circle */}
       <div className="relative flex items-center justify-center w-full h-full rounded-full bg-dark-navy p-1">
-        <div className="flex flex-col items-center justify-center w-full h-full rounded-full border border-white/10 bg-dark-navy">
-          <p className="text-4xl sm:text-5xl font-bold text-white">
+        <div className="flex flex-col items-center justify-center w-full h-full rounded-full border-2 border-primary/30 bg-dark-navy">
+          <p className="text-4xl font-bold text-white">
             {count}{suffix}
           </p>
           <p className="text-[10px] font-medium text-white tracking-wider uppercase mt-1">{label}</p>
