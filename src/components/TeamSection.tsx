@@ -101,7 +101,7 @@ const TeamSection = () => {
                                         height={140}
                                         className={cn(
                                             'rounded-full object-cover border-4 border-white/10 shadow-xl mb-4 transition-all duration-500',
-                                            partner.isLate ? 'filter grayscale' : 'filter grayscale group-hover:grayscale-0'
+                                            'filter grayscale group-hover:grayscale-0'
                                         )}
                                         data-ai-hint="professional portrait"
                                     />
