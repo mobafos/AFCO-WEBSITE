@@ -31,18 +31,18 @@ const partners = [
 ];
 
 const teamMembers = [
-  { name: 'Mohsin Ali Syed', title: 'Manager Tax & Admin', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Sheraz Akram', title: 'Tax & Accounts Specialist', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Hafiz Irfan Shabber Kayani', title: 'Legal Associate', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Rizwan Shabber Kayani', title: 'Legal & Regulatory Advisor', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Ch. Saad Bin Shafique', title: 'Legal Associate', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Aazam Khan', title: 'Associate', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Hamdoon Ibrahim Joiya', title: 'Legal Associate', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Mohsin Ali Syed', title: 'Manager Tax & Admin', photoUrl: 'https://i.ibb.co/wFHcpVFj/10.jpg' },
+  { name: 'Sheraz Akram', title: 'Tax & Accounts Specialist', photoUrl: 'https://i.ibb.co/Q7rqrt5h/8.jpg' },
+  { name: 'Hafiz Irfan Shabber Kayani', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/Pv86QCcK/5.jpg' },
+  { name: 'Rizwan Shabber Kayani', title: 'Legal & Regulatory Advisor', photoUrl: 'https://i.ibb.co/SHvhnsd/9.jpg' },
+  { name: 'Ch. Saad Bin Shafique', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/jvDV32n6/4.jpg' },
+  { name: 'Aazam Khan', title: 'Associate', photoUrl: 'https://i.ibb.co/1YR1Mz8s/2.jpg' },
+  { name: 'Hamdoon Ibrahim Joiya', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/XrMtYQQB/3.jpg' },
   { name: 'Zulqarnain Abbasi', title: 'Tax & Corporate Division Associate', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Ms. Sadeem Abbasi', title: 'Communication Executive', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Muhammad Imtiaz Khan', title: 'Accounts Manager', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Mujahid Abbas Gondal', title: 'Tax and Corporate Intern', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Back Office Team', title: 'Administrative & Operational Team', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Ms. Sadeem Abbasi', title: 'Communication Executive', photoUrl: 'https://i.ibb.co/tw09W93k/11.jpg' },
+  { name: 'Muhammad Imtiaz Khan', title: 'Accounts Manager', photoUrl: 'https://i.ibb.co/fwmDm0B/7.jpg' },
+  { name: 'Mujahid Abbas Gondal', title: 'Tax and Corporate Intern', photoUrl: 'https://i.ibb.co/bj4HLYh8/6.jpg' },
+  { name: 'Back Office Team', title: 'Administrative & Operational Team', photoUrl: 'https://i.ibb.co/0yTzSgpL/12.jpg' },
 ];
 
 const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
@@ -95,7 +95,7 @@ const TeamSection = () => {
                                 )}>
                                     <Image
                                         src={partner.photoUrl}
-                                        alt={`Photo of ${partner.name}`}
+                                        alt={`${partner.name} - ${partner.title}`}
                                         width={140}
                                         height={140}
                                         className={cn(
@@ -137,7 +137,7 @@ const TeamSection = () => {
                             <div className="relative w-40 h-40 sm:w-48 sm:h-48">
                                 <Image
                                     src={member.photoUrl}
-                                    alt={`Photo of ${member.name}`}
+                                    alt={`${member.name} - ${member.title}`}
                                     width={200}
                                     height={200}
                                     className="rounded-xl object-cover shadow-lg transition-all duration-300 group-hover:shadow-primary/40 group-hover:shadow-2xl group-hover:scale-110"
