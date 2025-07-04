@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Briefcase, Crown, Star } from 'lucide-react';
@@ -38,7 +39,7 @@ const teamMembers = [
   { name: 'Ch. Saad Bin Shafique', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/jvDV32n6/4.jpg' },
   { name: 'Aazam Khan', title: 'Associate', photoUrl: 'https://i.ibb.co/1YR1Mz8s/2.jpg' },
   { name: 'Hamdoon Ibrahim Joiya', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/XrMtYQQB/3.jpg' },
-  { name: 'Zulqarnain Abbasi', title: 'Tax & Corporate Division Associate', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Zulqarnain Abbasi', title: 'Tax & Corporate Division Associate', photoUrl: 'https://i.ibb.co/S4S1gTyk/1.jpg' },
   { name: 'Ms. Sadeem Abbasi', title: 'Communication Executive', photoUrl: 'https://i.ibb.co/tw09W93k/11.jpg' },
   { name: 'Muhammad Imtiaz Khan', title: 'Accounts Manager', photoUrl: 'https://i.ibb.co/fwmDm0B/7.jpg' },
   { name: 'Mujahid Abbas Gondal', title: 'Tax and Corporate Intern', photoUrl: 'https://i.ibb.co/bj4HLYh8/6.jpg' },
