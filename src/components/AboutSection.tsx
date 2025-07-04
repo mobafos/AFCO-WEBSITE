@@ -91,16 +91,18 @@ const AnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { value: nu
 
 
 const affiliations = [
+  { name: 'Prime Advisory Network (UK)' },
   { name: 'SECP' },
   { name: 'Pakistan Bar Council' },
-  { name: 'Prime Advisory Network (UK)' },
-  { name: 'Chartered Accountants & Legal Firms Network' },
+  { name: 'RITBA' },
+  { name: 'High Court Bar Association' },
+  { name: 'Local Bar Associations' },
 ];
 
 const whyChooseUsPoints = [
-  { icon: BrainCircuit, title: '25+ Years of Experience', description: 'Proven expertise and trusted guidance since our founding in 1998.' },
+  { icon: BrainCircuit, title: 'Decades of Experience', description: 'Proven expertise and trusted guidance since our founding in 1998.' },
   { icon: BookCopy, title: 'Integrated Legal + Tax', description: 'Seamless in-house advisory for comprehensive and strategic solutions.' },
-  { icon: Landmark, title: 'Trusted by Institutions', description: 'The preferred choice for leading public and private sector organizations.' },
+  { icon: Landmark, title: 'Nationwide Trust', description: 'The preferred choice for leading public and private sector organizations.' },
   { icon: Users, title: '3000+ Clients Served', description: 'A diverse portfolio of satisfied clients from startups to multinationals.' },
   { icon: ShieldCheck, title: 'Ethical & Confidential', description: 'Upholding the highest standards of integrity and client privacy.' },
 ];
@@ -126,7 +128,7 @@ const AboutSection = () => {
             <span className="text-primary">Proven Legacy.</span>
           </h2>
           <p className="text-foreground mt-4 text-xl max-w-3xl mx-auto">
-            Empowering businesses with legal, tax, and corporate clarity.
+            Empowering businesses with legal, tax, and corporate clarity since 1998.
           </p>
         </div>
 
@@ -146,7 +148,7 @@ const AboutSection = () => {
                 {whyChooseUsPoints.map((point) => (
                    <div key={point.title} className="flex items-start gap-4">
                      <div className="flex-shrink-0 mt-1">
-                        <point.icon className="h-8 w-8 text-primary" />
+                        <point.icon className="h-8 w-8 text-accent" />
                      </div>
                      <div>
                        <h4 className="font-bold text-lg text-foreground">{point.title}</h4>
@@ -189,7 +191,7 @@ const AboutSection = () => {
                 <div className="grid grid-cols-3 gap-4 text-center">
                    <AnimatedStatItem value={25} suffix="+" label="Years in Service" />
                    <AnimatedStatItem value={500} suffix="+" label="Successful Cases" />
-                   <AnimatedStatItem value={3000} suffix="+" label="Valued Clients" />
+                   <AnimatedStatItem value={3000} suffix="+" label="Clients Served" />
                 </div>
               </CardContent>
             </Card>
