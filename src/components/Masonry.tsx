@@ -48,6 +48,10 @@ const Masonry: React.FC<MasonryProps> = ({
               style={{'--hover-scale': hoverScale} as React.CSSProperties}
             />
             <div className="absolute inset-0 bg-black/20 opacity-100 group-hover:opacity-0 transition-opacity duration-300" />
+            <div
+              className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-dark-navy to-transparent pointer-events-none"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       ))}
