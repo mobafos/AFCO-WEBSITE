@@ -9,7 +9,6 @@ const partners = [
     title: 'Founder & Principal Partner',
     photoUrl: 'https://i.ibb.co/4ZkHG2sB/1.jpg',
     description: 'A legacy of trust, built on integrity and excellence.',
-    isLate: true,
   },
   {
     name: 'Asif Fareed',
@@ -64,8 +63,9 @@ const TeamSection = () => {
         <div className="container mx-auto px-4 z-10">
             {/* Section Header */}
             <div className="text-center mb-16 sm:mb-20">
-                <h2 className="text-5xl md:text-6xl font-headline font-bold text-white">
-                    Meet Our <span className="text-primary">Team</span>
+                <h2 className="text-5xl md:text-6xl font-headline font-bold">
+                    <span className="text-primary">Meet Our </span>
+                    <span className="text-accent">Team</span>
                 </h2>
                 <p className="text-gray-300 mt-4 text-xl max-w-3xl mx-auto">
                     The architects of our success and the guardians of our legacy.
@@ -101,8 +101,8 @@ const TeamSection = () => {
                                         height={140}
                                         className={cn(
                                             'rounded-full object-cover border-4 border-white/10 shadow-xl mb-4 transition-all duration-500',
-                                            'filter grayscale group-hover:grayscale-0',
-                                            partner.isLate && 'grayscale'
+                                            'filter group-hover:grayscale-0',
+                                            partner.name.includes('(Late)') ? 'grayscale' : 'grayscale group-hover:grayscale-0'
                                         )}
                                         data-ai-hint="professional portrait"
                                     />
