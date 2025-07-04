@@ -35,7 +35,7 @@ const ServicesSection = () => {
   return (
     <section 
       id="services" 
-      className="relative bg-white py-20 sm:py-28 overflow-hidden"
+      className="relative bg-dark-navy py-20 sm:py-28 overflow-hidden"
       style={{
         backgroundImage: `
           radial-gradient(ellipse at top, hsl(var(--primary) / 0.05), transparent 60%),
@@ -62,7 +62,7 @@ const ServicesSection = () => {
             <span className="text-accent">Our </span>
             <span className="text-primary">Core Services</span>
           </h2>
-          <p className="text-foreground mt-4 text-xl max-w-3xl mx-auto">
+          <p className="text-gray-300 mt-4 text-xl max-w-3xl mx-auto">
             We provide a comprehensive range of professional services to meet the diverse needs of our clients across key business areas.
           </p>
         </div>
@@ -74,7 +74,10 @@ const ServicesSection = () => {
               key={filter}
               onClick={() => setActiveFilter(filter)}
               variant={activeFilter === filter ? 'default' : 'outline'}
-              className="rounded-full transition-all duration-300"
+              className={cn(
+                "rounded-full transition-all duration-300",
+                activeFilter !== filter && 'border-gray-600 text-gray-300 hover:bg-primary/10 hover:border-primary hover:text-primary'
+              )}
             >
               {filter}
             </Button>
