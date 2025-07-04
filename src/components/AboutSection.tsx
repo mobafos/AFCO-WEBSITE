@@ -158,7 +158,7 @@ const AboutSection = () => {
             </div>
             
              <div className="pt-4">
-               <Button asChild size="lg" className="btn-ripple group sh02 bg-primary text-primary-foreground hover:bg-dark-navy hover:text-primary font-bold text-lg py-4 px-8 rounded-md shadow-lg transition-colors">
+               <Button asChild size="lg" className="btn-ripple group sh02 bg-primary text-primary-foreground hover:bg-dark-navy hover:text-primary font-bold text-lg py-4 px-8 rounded-md shadow-lg transition-colors whitespace-normal h-auto">
                  <Link href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                   <FileText className="mr-2 h-5 w-5" />
                    View Our Company Profile
@@ -185,8 +185,8 @@ const AboutSection = () => {
               <CardHeader>
                 <CardTitle className="text-xl font-headline font-bold text-foreground text-center">By the Numbers</CardTitle>
               </CardHeader>
-              <CardContent className="p-2 sm:p-6">
-                <div className="grid grid-cols-3 gap-1 sm:gap-4 text-center">
+              <CardContent className="p-2 sm:p-4">
+                <div className="grid grid-cols-3 gap-1 sm:gap-2 text-center">
                    <AnimatedStatItem value={25} suffix="+" label="Years in Service" />
                    <AnimatedStatItem value={500} suffix="+" label="Successful Cases" />
                    <AnimatedStatItem value={3000} suffix="+" label="Valued Clients" />
