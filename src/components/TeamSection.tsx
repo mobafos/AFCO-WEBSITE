@@ -1,33 +1,32 @@
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
-import { Card, CardContent } from '@/components/ui/card';
-import { Separator } from './ui/separator';
+import { Briefcase, Crown, Star } from 'lucide-react';
 
 const partners = [
   {
     name: 'Muhammad Farid Khan (Late)',
     title: 'Founding Partner',
-    photoUrl: 'https://placehold.co/400x400.png',
-    description: 'Visionary founder who established the firm’s legacy of trust and excellence.',
+    photoUrl: 'https://i.ibb.co/ZRhqsMGz/TEST-CLIENT.jpg',
+    description: 'A legacy of trust, built on integrity and excellence.',
     isLate: true,
   },
   {
     name: 'Asif Fareed',
     title: 'Senior Partner',
-    photoUrl: 'https://placehold.co/400x400.png',
-    description: 'Expert in multi-disciplinary tax and corporate advisory.',
+    photoUrl: 'https://i.ibb.co/ZRhqsMGz/TEST-CLIENT.jpg',
+    description: 'Driving success through multi-disciplinary expertise.',
   },
   {
     name: 'Shazia Fareed',
     title: 'Partner',
-    photoUrl: 'https://placehold.co/400x400.png',
-    description: 'Leads our corporate compliance and legal advisory divisions.',
+    photoUrl: 'https://i.ibb.co/ZRhqsMGz/TEST-CLIENT.jpg',
+    description: 'Leading with precision in corporate and legal compliance.',
   },
   {
     name: 'Atif Fareed',
     title: 'Partner',
-    photoUrl: 'https://placehold.co/400x400.png',
-    description: 'Specializes in financial consulting and client management.',
+    photoUrl: 'https://i.ibb.co/ZRhqsMGz/TEST-CLIENT.jpg',
+    description: 'Fostering client growth with strategic financial consulting.',
   },
 ];
 
@@ -46,87 +45,118 @@ const teamMembers = [
   { name: 'Hira Faisal', title: 'Administrative Head', photoUrl: 'https://placehold.co/300x300.png' },
 ];
 
+const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
+  'Founding Partner': { icon: Crown, text: 'Founder' },
+  'Senior Partner': { icon: Star, text: 'Senior Partner' },
+  'Partner': { icon: Briefcase, text: 'Partner' },
+};
+
 const TeamSection = () => {
   return (
-    <section id="team" className="bg-gray-50 py-20 sm:py-28">
-      <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-5xl md:text-6xl font-headline font-bold text-dark-navy">
-            Our <span className="text-primary">Team</span>
-          </h2>
-          <p className="text-muted-foreground mt-4 text-xl max-w-3xl mx-auto">
-            Meet the dedicated professionals driving our success.
-          </p>
+    <section id="team" className="relative bg-background text-foreground py-20 sm:py-28 overflow-hidden">
+        {/* Abstract background shapes */}
+        <div className="absolute inset-0 -z-10 opacity-5" aria-hidden="true">
+            <div className="absolute top-0 left-0 w-96 h-96 bg-primary/20 rounded-full filter blur-3xl"></div>
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/20 rounded-full filter blur-3xl"></div>
         </div>
 
-        {/* Partner Showcase */}
-        <div className="mb-20">
-          <h3 className="text-3xl font-headline font-bold text-accent text-center mb-12">
-            Our Leadership
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
-            {partners.map((partner) => (
-              <Card key={partner.name} className="group overflow-hidden rounded-xl border-2 border-transparent transition-all duration-300 hover:border-primary hover:shadow-2xl hover:scale-[1.02]">
-                <CardContent className="p-6 flex flex-col sm:flex-row items-center gap-6">
-                  <div className="flex-shrink-0 relative">
-                    <Image
-                      src={partner.photoUrl}
-                      alt={`Photo of ${partner.name}`}
-                      width={120}
-                      height={120}
-                      className={cn(
-                        'rounded-full object-cover border-4 border-white shadow-lg',
-                        partner.isLate && 'filter grayscale'
-                      )}
-                      data-ai-hint="professional portrait"
-                    />
-                     <span className="absolute bottom-1 right-1 bg-primary text-primary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
-                      Partner
-                    </span>
-                  </div>
-                  <div className="text-center sm:text-left">
-                    <h4 className="text-2xl font-headline font-bold text-dark-navy">{partner.name}</h4>
-                    <p className="text-primary font-semibold">{partner.title}</p>
-                    <p className="text-muted-foreground mt-2 text-sm">{partner.description}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-        
-        <Separator className="my-16 bg-gray-200" />
+        <div className="container mx-auto px-4 z-10">
+            {/* Section Header */}
+            <div className="text-center mb-16 sm:mb-20">
+                <h2 className="text-5xl md:text-6xl font-headline font-bold text-dark-navy">
+                    Meet Our <span className="text-primary">Team</span>
+                </h2>
+                <p className="text-muted-foreground mt-4 text-xl max-w-3xl mx-auto">
+                    The architects of our success and the guardians of our legacy.
+                </p>
+            </div>
+            
+            {/* Tier 1: Leadership Showcase */}
+            <div className="relative mb-24 md:mb-32">
+                <h3 className="text-3xl md:text-4xl font-headline font-bold text-accent text-center mb-12">
+                    Our Leadership
+                </h3>
+                {/* Connecting Line - decorative */}
+                <div className="absolute top-1/2 left-0 w-full h-0.5 bg-gray-200 hidden md:block" />
 
-        {/* Team Member Gallery */}
-        <div>
-           <h3 className="text-3xl font-headline font-bold text-accent text-center mb-12">
-            Core Team Members
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-            {teamMembers.map((member, index) => (
-              <div key={index} className="group relative flex flex-col items-center text-center transition-all duration-300 hover:scale-105">
-                 <div className="relative w-48 h-48">
-                    <Image
-                        src={member.photoUrl}
-                        alt={`Photo of ${member.name}`}
-                        width={200}
-                        height={200}
-                        className="rounded-xl object-cover shadow-lg transition-all duration-300 group-hover:shadow-primary/40 group-hover:shadow-xl"
-                        data-ai-hint="professional portrait"
-                    />
-                    <div className="absolute inset-0 rounded-xl ring-4 ring-transparent transition-all duration-300 group-hover:ring-primary/50"></div>
-                 </div>
-                <div className="mt-4">
-                  <h5 className="text-lg font-bold font-headline text-dark-navy">{member.name}</h5>
-                  <p className="text-sm text-muted-foreground">{member.title}</p>
+                <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    {partners.map((partner, index) => {
+                        const BadgeIcon = badgeMap[partner.title]?.icon || Briefcase;
+                        return (
+                            <div 
+                                key={partner.name}
+                                className="group relative opacity-0 animate-fade-in-up"
+                                style={{ animationDelay: `${index * 200}ms` }}
+                            >
+                                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-accent rounded-xl blur opacity-0 group-hover:opacity-75 transition duration-500"></div>
+                                <div className={cn(
+                                    "relative h-full flex flex-col items-center text-center p-6 rounded-xl bg-white/60 backdrop-blur-lg shadow-lg border border-gray-200 transition-all duration-300",
+                                    "hover:scale-105"
+                                )}>
+                                    <Image
+                                        src={partner.photoUrl}
+                                        alt={`Photo of ${partner.name}`}
+                                        width={140}
+                                        height={140}
+                                        className={cn(
+                                            'rounded-full object-cover border-4 border-white shadow-xl mb-4 transition-all duration-500',
+                                            partner.isLate ? 'filter grayscale' : 'filter grayscale group-hover:grayscale-0'
+                                        )}
+                                        data-ai-hint="professional portrait"
+                                    />
+                                    <h4 className="text-2xl font-headline font-bold text-dark-navy">{partner.name}</h4>
+                                    <p className="font-semibold text-primary mb-3">{partner.title}</p>
+                                    
+                                    <div className="absolute top-4 right-4">
+                                        <span className="flex items-center gap-1.5 bg-primary/10 text-primary font-bold text-xs px-2.5 py-1 rounded-full border border-primary/20">
+                                            <BadgeIcon className="h-3.5 w-3.5" />
+                                            <span>{badgeMap[partner.title]?.text}</span>
+                                        </span>
+                                    </div>
+                                    
+                                    <p className="text-muted-foreground mt-2 text-sm italic">"{partner.description}"</p>
+                                </div>
+                            </div>
+                        )
+                    })}
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
+            </div>
 
-      </div>
+            {/* Tier 2: Core Team Gallery */}
+            <div>
+               <h3 className="text-3xl md:text-4xl font-headline font-bold text-accent text-center mb-12">
+                    Our Core Team
+               </h3>
+               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+                    {teamMembers.map((member, index) => (
+                        <div
+                            key={index}
+                            className="group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up"
+                            style={{ animationDelay: `${200 + index * 75}ms` }}
+                        >
+                            <div className="relative w-40 h-40 sm:w-48 sm:h-48">
+                                <Image
+                                    src={member.photoUrl}
+                                    alt={`Photo of ${member.name}`}
+                                    width={200}
+                                    height={200}
+                                    className="rounded-xl object-cover shadow-lg transition-all duration-300 group-hover:shadow-primary/40 group-hover:shadow-2xl group-hover:scale-110"
+                                    data-ai-hint="professional portrait team"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl transition-opacity duration-300 opacity-0 group-hover:opacity-100" />
+                                <div className="absolute bottom-4 left-0 right-0 text-center text-white opacity-0 transition-all duration-300 transform translate-y-4 group-hover:opacity-100 group-hover:translate-y-0">
+                                    <p className="text-sm font-bold">Meet {member.name.split(' ')[0]}</p>
+                                </div>
+                            </div>
+                            <div className="mt-4">
+                                <h5 className="text-lg font-bold font-headline text-dark-navy">{member.name}</h5>
+                                <p className="text-sm text-primary">{member.title}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
     </section>
   );
 };
