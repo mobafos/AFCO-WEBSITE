@@ -32,18 +32,18 @@ const partners = [
 ];
 
 const teamMembers = [
-  { name: 'Mohsin Ali Syed', title: 'Manager Tax & Admin', photoUrl: 'https://i.ibb.co/wFHcpVFj/10.jpg' },
-  { name: 'Sheraz Akram', title: 'Tax & Accounts Specialist', photoUrl: 'https://i.ibb.co/Q7rqrt5h/8.jpg' },
-  { name: 'Hafiz Irfan Shabber Kayani', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/Pv86QCcK/5.jpg' },
-  { name: 'Rizwan Shabber Kayani', title: 'Legal & Regulatory Advisor', photoUrl: 'https://i.ibb.co/SHvhnsd/9.jpg' },
-  { name: 'Ch. Saad Bin Shafique', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/jvDV32n6/4.jpg' },
-  { name: 'Aazam Khan', title: 'Associate', photoUrl: 'https://i.ibb.co/1YR1Mz8s/2.jpg' },
-  { name: 'Hamdoon Ibrahim Joiya', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/XrMtYQQB/3.jpg' },
-  { name: 'Zulqarnain Abbasi', title: 'Tax & Corporate Division Associate', photoUrl: 'https://i.ibb.co/S4S1gTyk/1.jpg' },
-  { name: 'Ms. Sadeem Abbasi', title: 'Communication Executive', photoUrl: 'https://i.ibb.co/tw09W93k/11.jpg' },
-  { name: 'Muhammad Imtiaz Khan', title: 'Accounts Manager', photoUrl: 'https://i.ibb.co/fwmDm0B/7.jpg' },
-  { name: 'Mujahid Abbas Gondal', title: 'Tax and Corporate Intern', photoUrl: 'https://i.ibb.co/bj4HLYh8/6.jpg' },
-  { name: 'Back Office Team', title: 'Administrative & Operational Team', photoUrl: 'https://i.ibb.co/0yTzSgpL/12.jpg' },
+  { name: 'Mohsin Ali Syed', title: 'Manager Tax & Admin', photoUrl: 'https://i.ibb.co/wFHcpVFj/10.jpg', shortName: 'Mohsin' },
+  { name: 'Sheraz Akram', title: 'Tax & Accounts Specialist', photoUrl: 'https://i.ibb.co/Q7rqrt5h/8.jpg', shortName: 'Sheraz' },
+  { name: 'Hafiz Irfan Shabber Kayani', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/Pv86QCcK/5.jpg', shortName: 'Irfan' },
+  { name: 'Rizwan Shabber Kayani', title: 'Legal & Regulatory Advisor', photoUrl: 'https://i.ibb.co/SHvhnsd/9.jpg', shortName: 'Rizwan' },
+  { name: 'Ch. Saad Bin Shafique', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/jvDV32n6/4.jpg', shortName: 'Saad' },
+  { name: 'Aazam Khan', title: 'Associate', photoUrl: 'https://i.ibb.co/1YR1Mz8s/2.jpg', shortName: 'Aazam' },
+  { name: 'Hamdoon Ibrahim Joiya', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/XrMtYQQB/3.jpg', shortName: 'Hamdoon' },
+  { name: 'Zulqarnain Abbasi', title: 'Tax & Corporate Division Associate', photoUrl: 'https://i.ibb.co/S4S1gTyk/1.jpg', shortName: 'Zulqarnain' },
+  { name: 'Ms. Sadeem Abbasi', title: 'Communication Executive', photoUrl: 'https://i.ibb.co/tw09W93k/11.jpg', shortName: 'Sadeem' },
+  { name: 'Muhammad Imtiaz Khan', title: 'Accounts Manager', photoUrl: 'https://i.ibb.co/fwmDm0B/7.jpg', shortName: 'Imtiaz' },
+  { name: 'Mujahid Abbas Gondal', title: 'Tax and Corporate Intern', photoUrl: 'https://i.ibb.co/bj4HLYh8/6.jpg', shortName: 'Mujahid' },
+  { name: 'Back Office Team', title: 'Administrative & Operational Team', photoUrl: 'https://i.ibb.co/0yTzSgpL/12.jpg', shortName: 'Back Office Team' },
 ];
 
 const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
@@ -146,7 +146,7 @@ const TeamSection = () => {
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl transition-opacity duration-300 opacity-0 group-hover:opacity-100" />
                                 <div className="absolute bottom-4 left-0 right-0 text-center text-white opacity-0 transition-all duration-300 transform translate-y-4 group-hover:opacity-100 group-hover:translate-y-0">
-                                    <p className="text-sm font-bold">Meet {member.name.split(' ')[0]}</p>
+                                    <p className="text-sm font-bold">Meet {member.shortName}</p>
                                 </div>
                             </div>
                             <div className="mt-4">
