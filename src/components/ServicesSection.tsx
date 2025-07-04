@@ -73,10 +73,10 @@ const ServicesSection = () => {
             <Button
               key={filter}
               onClick={() => setActiveFilter(filter)}
-              variant={activeFilter === filter ? 'default' : 'outline'}
+              variant={activeFilter === filter ? 'default' : 'secondary'}
               className={cn(
                 "rounded-full transition-all duration-300",
-                activeFilter !== filter && 'border-gray-600 text-gray-300 hover:bg-primary/10 hover:border-primary hover:text-primary'
+                activeFilter !== filter && 'bg-accent text-accent-foreground hover:bg-accent/90'
               )}
             >
               {filter}
