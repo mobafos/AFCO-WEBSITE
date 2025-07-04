@@ -114,7 +114,7 @@ const AboutSection = () => {
     <section 
       id="about" 
       ref={sectionRef}
-      className="bg-background py-20 sm:py-28 bg-gradient-to-b from-background to-primary/5"
+      className="bg-dark-navy py-20 sm:py-28"
     >
       <div className={cn(
         "container mx-auto px-4 transition-opacity duration-1000 ease-in",
@@ -126,7 +126,7 @@ const AboutSection = () => {
             <span className="text-accent">Trusted Advisors. </span>
             <span className="text-primary">Proven Legacy.</span>
           </h2>
-          <p className="text-foreground mt-4 text-xl max-w-3xl mx-auto">
+          <p className="text-gray-300 mt-4 text-xl max-w-3xl mx-auto">
             Empowering businesses with legal, tax, and corporate clarity since 1998.
           </p>
         </div>
@@ -135,14 +135,14 @@ const AboutSection = () => {
           {/* Left Column (Main Content) */}
           <div className="lg:col-span-3 space-y-12">
             <div>
-              <h3 className="text-3xl font-headline font-bold text-foreground mb-4">Who We Are</h3>
-              <p className="text-foreground leading-relaxed">
+              <h3 className="text-3xl font-headline font-bold text-white mb-4">Who We Are</h3>
+              <p className="text-gray-300 leading-relaxed">
                 Established in 1998, Asif Farid & Company LLP (AFCO) has grown into one of Pakistan's most respected advisory firms. Our mission is to empower businesses and professionals by delivering <strong>expert, ethical, and forward-thinking solutions</strong>. We stand for <strong>integrity, diligence, and an unwavering commitment</strong> to our clients' success, navigating complex challenges with clarity and precision.
               </p>
             </div>
               
             <div>
-              <h3 className="text-3xl font-headline font-bold text-foreground mb-6">Why Choose AFCO?</h3>
+              <h3 className="text-3xl font-headline font-bold text-white mb-6">Why Choose AFCO?</h3>
               <div className="grid sm:grid-cols-2 gap-x-6 gap-y-8">
                 {whyChooseUsPoints.map((point) => (
                    <div key={point.title} className="flex items-start gap-4">
@@ -150,8 +150,8 @@ const AboutSection = () => {
                         <point.icon className="h-8 w-8 text-accent" />
                      </div>
                      <div>
-                       <h4 className="font-bold text-lg text-foreground">{point.title}</h4>
-                       <p className="text-foreground text-sm">{point.description}</p>
+                       <h4 className="font-bold text-lg text-white">{point.title}</h4>
+                       <p className="text-gray-300 text-sm">{point.description}</p>
                      </div>
                    </div>
                 ))}
@@ -159,7 +159,7 @@ const AboutSection = () => {
             </div>
             
              <div className="pt-4">
-               <Button asChild size="lg" className="btn-ripple group sh02 bg-primary text-primary-foreground hover:bg-dark-navy hover:text-primary font-bold text-lg py-4 px-8 rounded-md shadow-lg transition-colors whitespace-normal h-auto">
+               <Button asChild size="lg" className="btn-ripple group sh02 bg-primary text-primary-foreground hover:bg-white hover:text-primary font-bold text-lg py-4 px-8 rounded-md shadow-lg transition-colors whitespace-normal h-auto">
                  <Link href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                   <FileText className="mr-2 h-5 w-5" />
                    View Our Company Profile
@@ -170,9 +170,9 @@ const AboutSection = () => {
 
           {/* Right Column (Stats & Affiliations) */}
           <div className="lg:col-span-2 flex flex-col gap-8">
-            <Card className="shadow-lg flex-grow flex flex-col">
+            <Card className="shadow-lg flex-grow flex flex-col bg-white/5 border-primary/20">
               <CardHeader>
-                <CardTitle className="text-xl font-headline font-bold text-foreground text-center">By the Numbers</CardTitle>
+                <CardTitle className="text-xl font-headline font-bold text-white text-center">By the Numbers</CardTitle>
               </CardHeader>
               <CardContent className="p-6 pt-4 flex-grow flex items-center">
                 <div className="grid grid-cols-3 gap-4 text-center w-full">
@@ -183,17 +183,17 @@ const AboutSection = () => {
               </CardContent>
             </Card>
 
-            <Card className="shadow-lg flex-grow flex flex-col">
+            <Card className="shadow-lg flex-grow flex flex-col bg-white/5 border-primary/20">
                <CardHeader>
-                  <CardTitle className="text-xl font-headline font-bold text-foreground">Our Affiliations</CardTitle>
+                  <CardTitle className="text-xl font-headline font-bold text-white">Our Affiliations</CardTitle>
                 </CardHeader>
                <CardContent className="p-6 pt-0 flex-grow flex flex-col justify-center">
                  <div className="flex flex-wrap gap-2">
                     {affiliations.map(aff => (
-                        <span key={aff.name} className="bg-muted text-foreground text-xs font-semibold px-3 py-1 rounded-full">{aff.name}</span>
+                        <span key={aff.name} className="bg-muted/80 text-foreground text-xs font-semibold px-3 py-1 rounded-full">{aff.name}</span>
                     ))}
                  </div>
-                 <p className="text-sm text-foreground mt-4">
+                 <p className="text-sm text-gray-300 mt-4">
                     Our extensive network ensures we provide world-class insights with local expertise.
                  </p>
                </CardContent>
