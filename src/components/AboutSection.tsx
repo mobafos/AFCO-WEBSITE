@@ -156,10 +156,10 @@ const AboutSection = () => {
                 {whyChooseUsPoints.map((point) => (
                    <div key={point.title} className="flex items-start gap-4">
                      <div className="flex-shrink-0 mt-1">
-                        <point.icon className="h-8 w-8 text-accent" />
+                        <point.icon className="h-8 w-8 text-primary" />
                      </div>
                      <div>
-                       <h4 className="font-bold text-lg text-white">{point.title}</h4>
+                       <h4 className="font-bold text-lg text-accent">{point.title}</h4>
                        <p className="text-gray-300 text-sm">{point.description}</p>
                      </div>
                    </div>
