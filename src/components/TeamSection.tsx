@@ -53,9 +53,9 @@ const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
 
 const TeamSection = () => {
   return (
-    <section id="team" className="relative bg-background text-foreground py-20 sm:py-28 overflow-hidden">
+    <section id="team" className="relative bg-dark-navy text-white py-20 sm:py-28 overflow-hidden">
         {/* Abstract background shapes */}
-        <div className="absolute inset-0 -z-10 opacity-5" aria-hidden="true">
+        <div className="absolute inset-0 -z-10 opacity-10" aria-hidden="true">
             <div className="absolute top-0 left-0 w-96 h-96 bg-primary/20 rounded-full filter blur-3xl"></div>
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/20 rounded-full filter blur-3xl"></div>
         </div>
@@ -63,10 +63,10 @@ const TeamSection = () => {
         <div className="container mx-auto px-4 z-10">
             {/* Section Header */}
             <div className="text-center mb-16 sm:mb-20">
-                <h2 className="text-5xl md:text-6xl font-headline font-bold text-dark-navy">
+                <h2 className="text-5xl md:text-6xl font-headline font-bold text-white">
                     Meet Our <span className="text-primary">Team</span>
                 </h2>
-                <p className="text-muted-foreground mt-4 text-xl max-w-3xl mx-auto">
+                <p className="text-gray-300 mt-4 text-xl max-w-3xl mx-auto">
                     The architects of our success and the guardians of our legacy.
                 </p>
             </div>
@@ -77,7 +77,7 @@ const TeamSection = () => {
                     Our Leadership
                 </h3>
                 {/* Connecting Line - decorative */}
-                <div className="absolute top-1/2 left-0 w-full h-0.5 bg-gray-200 hidden md:block" />
+                <div className="absolute top-1/2 left-0 w-full h-0.5 bg-white/20 hidden md:block" />
 
                 <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {partners.map((partner, index) => {
@@ -90,7 +90,7 @@ const TeamSection = () => {
                             >
                                 <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-accent rounded-xl blur opacity-0 group-hover:opacity-75 transition duration-500"></div>
                                 <div className={cn(
-                                    "relative h-full flex flex-col items-center text-center p-6 rounded-xl bg-white/60 backdrop-blur-lg shadow-lg border border-gray-200 transition-all duration-300",
+                                    "relative h-full flex flex-col items-center text-center p-6 rounded-xl bg-white/5 backdrop-blur-lg shadow-lg border border-primary/20 transition-all duration-300",
                                     "hover:scale-105"
                                 )}>
                                     <Image
@@ -99,12 +99,12 @@ const TeamSection = () => {
                                         width={140}
                                         height={140}
                                         className={cn(
-                                            'rounded-full object-cover border-4 border-white shadow-xl mb-4 transition-all duration-500',
+                                            'rounded-full object-cover border-4 border-white/10 shadow-xl mb-4 transition-all duration-500',
                                             partner.isLate ? 'filter grayscale' : 'filter grayscale group-hover:grayscale-0'
                                         )}
                                         data-ai-hint="professional portrait"
                                     />
-                                    <h4 className="text-2xl font-headline font-bold text-dark-navy">{partner.name}</h4>
+                                    <h4 className="text-2xl font-headline font-bold text-white">{partner.name}</h4>
                                     <p className="font-semibold text-primary mb-3">{partner.title}</p>
                                     
                                     <div className="absolute top-4 right-4">
@@ -114,7 +114,7 @@ const TeamSection = () => {
                                         </span>
                                     </div>
                                     
-                                    <p className="text-muted-foreground mt-2 text-sm italic">"{partner.description}"</p>
+                                    <p className="text-gray-300 mt-2 text-sm italic">"{partner.description}"</p>
                                 </div>
                             </div>
                         )
@@ -149,7 +149,7 @@ const TeamSection = () => {
                                 </div>
                             </div>
                             <div className="mt-4">
-                                <h5 className="text-lg font-bold font-headline text-dark-navy">{member.name}</h5>
+                                <h5 className="text-lg font-bold font-headline text-white">{member.name}</h5>
                                 <p className="text-sm text-primary">{member.title}</p>
                             </div>
                         </div>
