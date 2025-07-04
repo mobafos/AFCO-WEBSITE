@@ -81,10 +81,10 @@ const AnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { value: nu
 
   return (
     <div ref={ref} className="text-center transition-transform duration-300 hover:scale-110">
-      <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
+      <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary">
         {count}{suffix}
       </p>
-      <p className="text-sm font-medium text-foreground mt-1">{label}</p>
+      <p className="text-sm font-medium text-accent mt-1">{label}</p>
     </div>
   );
 };
