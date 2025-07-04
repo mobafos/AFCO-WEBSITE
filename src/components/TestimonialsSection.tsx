@@ -105,7 +105,7 @@ const TestimonialsSection = () => {
 
         <div
           ref={containerRef}
-          className="relative w-full h-[26rem] [perspective:1000px]"
+          className="relative w-full h-[32rem] sm:h-[28rem] md:h-[26rem] [perspective:1000px]"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={handleTouchStart}
@@ -131,17 +131,17 @@ const TestimonialsSection = () => {
                 }}
               >
                 <div className={cn(
-                    'w-full h-full max-w-xl mx-auto bg-white rounded-2xl shadow-2xl p-8 flex flex-col',
+                    'w-full h-full max-w-xl mx-auto bg-white rounded-2xl shadow-2xl p-6 sm:p-8 flex flex-col',
                     'transition-all duration-300 border-2',
                     offset === 0 ? 'border-primary' : 'border-transparent'
                 )}>
-                    <Quote className="w-12 h-12 text-primary/20 shrink-0" />
-                    <blockquote className="mt-4 font-body text-lg text-gray-700 leading-relaxed flex-grow">
+                    <Quote className="w-10 h-10 sm:w-12 sm:h-12 text-primary/20 shrink-0" />
+                    <blockquote className="mt-4 font-body text-base md:text-lg text-gray-700 leading-relaxed flex-grow overflow-y-auto hide-scrollbar">
                         “{testimonial.quote}”
                     </blockquote>
                     <footer className="mt-6 text-right">
-                        <p className="font-headline font-bold text-lg text-foreground">{testimonial.author}</p>
-                        {testimonial.role && <p className="font-body text-base text-muted-foreground italic">{testimonial.role}</p>}
+                        <p className="font-headline font-bold text-base md:text-lg text-foreground">{testimonial.author}</p>
+                        {testimonial.role && <p className="font-body text-sm md:text-base text-muted-foreground italic">{testimonial.role}</p>}
                     </footer>
                 </div>
               </div>
