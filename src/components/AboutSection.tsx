@@ -85,10 +85,10 @@ const CircularAnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { v
       {/* Double border circle */}
       <div className="relative flex items-center justify-center w-full h-full rounded-full bg-dark-navy p-1">
         <div className="flex flex-col items-center justify-center w-full h-full rounded-full border border-white/10 bg-dark-navy">
-          <p className="text-4xl sm:text-5xl font-bold text-primary">
+          <p className="text-4xl sm:text-5xl font-bold text-white">
             {count}{suffix}
           </p>
-          <p className="text-[10px] font-medium text-accent tracking-wider uppercase mt-1">{label}</p>
+          <p className="text-[10px] font-medium text-white tracking-wider uppercase mt-1">{label}</p>
         </div>
       </div>
     </div>
