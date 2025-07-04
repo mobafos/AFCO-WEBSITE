@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
-import TestimonialCard from './TestimonialCard';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Button } from '@/components/ui/button';
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const allTestimonials = [
@@ -9,128 +10,181 @@ const allTestimonials = [
     quote: 'Asif Farid & Co. LLP has been an invaluable partner to Ahmed Medical Complex, providing expert tax, legal, and corporate advisory services. Their team\'s dedication, professionalism, and timely delivery consistently exceed expectations. We highly recommend their services to any organization seeking high-quality, dependable guidance.',
     author: 'Faqir Hussain Sethi',
     role: 'Chairman, Ahmed Medical Complex',
-    isPinned: true,
   },
   {
     quote: 'As a startup, navigating the complexities of corporate and tax regulations can be daunting. AFCO has been an invaluable partner in our journey. Their expertise, proactive approach, and personalized service have been instrumental in our growth and compliance. We highly recommend AFCO to any business seeking reliable and knowledgeable advisors.',
     author: 'Sidra Ali Shah',
     role: 'Director & CEO, Get Books',
-    isPinned: true,
-  },
-  {
-    quote: 'Asif Farid & Company LLP is one of the best tax services providing company.',
-    author: 'Raja Gul Zuhrab',
-    isPinned: false,
-  },
-  {
-    quote: 'With over 8 years of experience with Asif Farid & Company LLP in tax management, they are providing the best services ever.',
-    author: 'Sattar Sajid',
-    isPinned: false,
   },
   {
     quote: 'Asif Farid & Company LLP is one of the best tax services providing company. Tax filing always seems daunting but the staff here makes the whole process really smooth. Special thanks to Sadeem Abbasi for handling queries and technical issues in the most efficient way.',
     author: 'Serha Arshed',
-    isPinned: false,
+    role: 'Client',
   },
   {
-    quote: 'Alhamdolilah satisfied & Outstanding services.',
-    author: 'Bilal Zaman',
-    isPinned: false,
-  },
-  {
-    quote: 'We found Asif Farid & Co. as excellent in all issues of taxes.',
-    author: 'Khaleel Ahmed Ch',
-    isPinned: false,
+    quote: 'With over 8 years of experience with Asif Farid & Company LLP in tax management, they are providing the best services ever.',
+    author: 'Sattar Sajid',
+    role: 'Client',
   },
   {
     quote: 'Very Professional and Cooperative Firm.',
     author: 'Syed Amjad Ali Shah',
-    isPinned: false,
+    role: 'Client',
   },
   {
-    quote: 'I availed their services for one of my very complicated cases and they handled it very professionally. They are affordable and helpful. They gave me a big discount as well.',
-    author: 'Faisal Jarral',
-    isPinned: false,
-  },
-  {
-    quote: 'Asif Farid & Company is a highly experienced and expertly dedicated company. For the past five years, my business tax routines have been smooth and tension-free thanks to their work.',
-    author: 'Awais',
-    isPinned: false,
+    quote: 'Alhamdolilah satisfied & Outstanding services.',
+    author: 'Bilal Zaman',
+    role: 'Client',
   },
 ];
 
 const TestimonialsSection = () => {
-  const pinnedTestimonials = useMemo(() => allTestimonials.filter(t => t.isPinned), []);
-  const dynamicTestimonials = useMemo(() => allTestimonials.filter(t => !t.isPinned), []);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef(0);
 
-  const [visibleDynamic, setVisibleDynamic] = useState<(typeof allTestimonials[0])[]>([]);
-  const [fadingOutIndex, setFadingOutIndex] = useState<number | null>(null);
+  const handleNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % allTestimonials.length);
+  }, []);
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + allTestimonials.length) % allTestimonials.length);
+  };
 
   useEffect(() => {
-    const shuffled = [...dynamicTestimonials].sort(() => 0.5 - Math.random());
-    setVisibleDynamic(shuffled.slice(0, 8));
-  }, [dynamicTestimonials]);
+    if (isPaused) return;
+    const timer = setInterval(handleNext, 5000);
+    return () => clearInterval(timer);
+  }, [handleNext, isPaused]);
+  
+  // Swipe handlers
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
 
-  useEffect(() => {
-    if (visibleDynamic.length === 0) return;
-
-    const intervalId = setInterval(() => {
-      const testimonialsToChooseFrom = dynamicTestimonials.filter(
-        t => !visibleDynamic.some(vt => vt.quote === t.quote)
-      );
-
-      if (testimonialsToChooseFrom.length === 0) return;
-
-      const indexToReplace = Math.floor(Math.random() * visibleDynamic.length);
-      const newTestimonial = testimonialsToChooseFrom[
-        Math.floor(Math.random() * testimonialsToChooseFrom.length)
-      ];
-
-      setFadingOutIndex(indexToReplace);
-
-      setTimeout(() => {
-        setVisibleDynamic(currentVisible => {
-          const newVisible = [...currentVisible];
-          newVisible[indexToReplace] = newTestimonial;
-          return newVisible;
-        });
-        setFadingOutIndex(null);
-      }, 500);
-
-    }, 5000);
-
-    return () => clearInterval(intervalId);
-  }, [visibleDynamic, dynamicTestimonials]);
-
-  const displayedTestimonials = [...pinnedTestimonials, ...visibleDynamic];
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === 0) return;
+    const touchEndX = e.touches[0].clientX;
+    const diff = touchStartX.current - touchEndX;
+    
+    // Swipe left
+    if (diff > 50) {
+      handleNext();
+      touchStartX.current = 0; // Reset after one swipe
+    }
+    
+    // Swipe right
+    if (diff < -50) {
+      handlePrev();
+      touchStartX.current = 0; // Reset after one swipe
+    }
+  };
 
   return (
-    <section id="testimonials" className="relative bg-dark-navy py-20 sm:py-28">
+    <section 
+        id="testimonials" 
+        className="relative bg-white text-dark-navy py-20 sm:py-28 overflow-hidden"
+        style={{
+            backgroundImage: `
+                radial-gradient(circle at top left, hsl(var(--primary) / 0.05) 0%, transparent 30%),
+                radial-gradient(circle at bottom right, hsl(var(--accent) / 0.05) 0%, transparent 30%)
+            `
+        }}
+    >
       <div className="container mx-auto px-4">
-        <h2 className="text-center text-5xl md:text-6xl font-headline font-bold mb-16">
-          <span className="text-primary">Client </span>
-          <span className="text-accent">Testimonials</span>
-        </h2>
-        <div className="columns-1 md:columns-2 xl:columns-3 gap-6 space-y-6">
-          {displayedTestimonials.map((testimonial, index) => {
-            const isPinned = testimonial.isPinned;
-            const dynamicIndex = isPinned ? -1 : visibleDynamic.findIndex(vt => vt.quote === testimonial.quote);
+        <div className="text-center mb-16">
+          <h2 className="text-5xl md:text-6xl font-headline font-bold">
+            <span className="text-primary">Trusted by </span>
+            <span className="text-accent">Innovators</span>
+          </h2>
+          <p className="text-gray-600 mt-4 text-xl max-w-3xl mx-auto">
+            Hear what our clients have to say about their partnership with AFCO.
+          </p>
+        </div>
 
+        <div
+          ref={containerRef}
+          className="relative w-full h-[26rem] [perspective:1000px]"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+        >
+          {allTestimonials.map((testimonial, index) => {
+            const offset = index - activeIndex;
+            const isVisible = Math.abs(offset) <= 2; // Only render a few cards for performance
+            
             return (
-              <TestimonialCard
-                key={`${testimonial.author}-${index}`}
-                quote={testimonial.quote}
-                author={testimonial.author}
-                role={testimonial.role}
-                isFadingOut={!isPinned && fadingOutIndex === dynamicIndex}
-                className="opacity-0 animate-fade-in-up"
-                style={{ animationDelay: `${Math.min(index * 100, 1000)}ms` }}
-              />
+              <div
+                key={index}
+                className="absolute top-0 left-0 w-full h-full transition-all duration-500 ease-in-out"
+                style={{
+                  transform: `
+                    rotateY(${offset * -25}deg) 
+                    translateX(${offset * 25}%) 
+                    scale(${1 - Math.abs(offset) * 0.2})
+                  `,
+                  zIndex: allTestimonials.length - Math.abs(offset),
+                  opacity: isVisible ? (Math.abs(offset) > 1 ? 0 : 1) : 0,
+                  pointerEvents: isVisible ? 'auto' : 'none',
+                }}
+              >
+                <div className={cn(
+                    'w-full h-full max-w-xl mx-auto bg-white rounded-2xl shadow-2xl p-8 flex flex-col',
+                    'transition-all duration-300 border-2',
+                    offset === 0 ? 'border-primary' : 'border-transparent'
+                )}>
+                    <Quote className="w-12 h-12 text-primary/20 shrink-0" />
+                    <blockquote className="mt-4 font-body text-lg text-gray-700 leading-relaxed flex-grow">
+                        “{testimonial.quote}”
+                    </blockquote>
+                    <footer className="mt-6 text-right">
+                        <p className="font-headline font-bold text-lg text-foreground">{testimonial.author}</p>
+                        {testimonial.role && <p className="font-body text-base text-muted-foreground italic">{testimonial.role}</p>}
+                    </footer>
+                </div>
+              </div>
             );
           })}
         </div>
+
+        <div className="flex justify-center items-center mt-12 gap-6">
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={handlePrev}
+            className="rounded-full h-14 w-14 bg-white/80 backdrop-blur-sm shadow-md hover:bg-gray-100 border-gray-200"
+            aria-label="Previous testimonial"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </Button>
+
+          <div className="flex items-center gap-2">
+            {allTestimonials.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setActiveIndex(index)}
+                className={cn(
+                  'h-3 w-3 rounded-full transition-all duration-300',
+                  activeIndex === index ? 'w-8 bg-primary' : 'bg-gray-300 hover:bg-gray-400'
+                )}
+                aria-label={`Go to testimonial ${index + 1}`}
+              />
+            ))}
+          </div>
+
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={handleNext}
+            className="rounded-full h-14 w-14 bg-white/80 backdrop-blur-sm shadow-md hover:bg-gray-100 border-gray-200"
+            aria-label="Next testimonial"
+          >
+            <ChevronRight className="h-6 w-6" />
+          </Button>
+        </div>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-dark-navy to-transparent pointer-events-none" />
     </section>
   );
 };
