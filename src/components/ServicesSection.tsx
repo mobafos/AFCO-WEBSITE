@@ -75,8 +75,10 @@ const ServicesSection = () => {
               onClick={() => setActiveFilter(filter)}
               variant={activeFilter === filter ? 'default' : 'secondary'}
               className={cn(
-                "rounded-full transition-all duration-300",
-                activeFilter !== filter && 'bg-accent text-accent-foreground hover:bg-accent/90'
+                "rounded-full transition-all duration-300 sh02 hover:scale-110",
+                activeFilter === filter 
+                  ? 'hover:shadow-[0_0_15px_hsl(var(--primary)/0.4)]' 
+                  : 'bg-accent text-accent-foreground hover:bg-accent/90 hover:shadow-[0_0_15px_hsl(var(--accent)/0.4)]'
               )}
             >
               {filter}
