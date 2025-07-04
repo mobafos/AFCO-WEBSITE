@@ -7,58 +7,46 @@ import { cn } from '@/lib/utils';
 
 const milestones = [
   {
-    year: '1993',
-    title: 'The Vision Begins',
-    description: 'Conceptual foundation of the firm is laid with a vision of legal transparency and service to businesses.',
-    color: 'bg-accent', // Teal Green
+    year: '1998',
+    title: 'A Legacy Begins',
+    description: '“Asif Farid” blends his and his son’s names, marking the start of a legacy.',
+    color: 'bg-primary', // Lime Green
   },
   {
-    year: '1998',
-    title: 'Founding Year',
-    description: 'Established with a commitment to integrity and excellence in legal and tax advisory services.',
-    color: 'bg-primary', // Lime Green
+    year: '2002',
+    title: 'Strengthening the Foundation',
+    description: 'Asif Fareed joined the firm, bringing strong multi-disciplinary qualifications and practical expertise. His addition fortified the firm’s professional foundation and future leadership.',
+    color: 'bg-accent', // Teal Green
   },
   {
     year: '2004',
-    title: 'Expansion Phase',
-    description: 'Broadened services to include corporate advisory and compliance consulting.',
+    title: 'Strategic Restructuring',
+    description: 'AFCO was restructured as an Association of Persons (AOP) with three key partners. This marked the firm’s first formal transformation and strategic expansion.',
     color: 'bg-dark-navy border-2 border-primary/50', // Navy with border
   },
   {
-    year: '2010',
-    title: 'Team Growth',
-    description: 'AFCO scales by onboarding a diverse team of tax consultants, legal experts, and corporate advisors.',
-    color: 'bg-accent', // Teal Green
-  },
-  {
-    year: '2014',
-    title: 'Institutional Trust',
-    description: 'Recognized by major public institutions and regulatory bodies; built lasting partnerships.',
+    year: '2013',
+    title: 'New Headquarters',
+    description: 'AFCO relocated to a prominent office in G-8 Markaz, Islamabad. The move enhanced visibility and solidified the firm’s growing national presence.',
     color: 'bg-primary', // Lime Green
   },
   {
-    year: '2018',
-    title: 'National Recognition',
-    description: 'Crossed 2000+ clients; gained reputation as a top-tier legal and tax advisory firm in Pakistan.',
-    color: 'bg-dark-navy border-2 border-primary/50', // Navy with border
+    year: '2019',
+    title: 'Expanding Expertise',
+    description: 'The firm launched training services in taxation, bookkeeping, and e-filing across Pakistan. AFCO empowered thousands of professionals and SMEs with compliance knowledge.',
+    color: 'bg-accent', // Teal Green
   },
   {
     year: '2020',
-    title: 'Digital Transformation',
-    description: 'Adapted to modern challenges while maintaining our core values and client-first approach.',
-    color: 'bg-accent', // Teal Green
-  },
-  {
-    year: '2023',
-    title: 'Strategic Realignment',
-    description: 'Enhanced focus on internal systems, e-governance, and tech-assisted compliance strategies.',
-    color: 'bg-primary', // Lime Green
+    title: 'LLP Transformation',
+    description: 'AFCO was registered as a Limited Liability Partnership (LLP) with SECP. New partners were formally added, marking a milestone in structure and governance.',
+    color: 'bg-dark-navy border-2 border-primary/50', // Navy with border
   },
   {
     year: '2025',
-    title: 'Future-Ready Leadership',
-    description: 'AFCO stands as a trusted leader in tax, legal, and corporate advisory with 3000+ clients served.',
-    color: 'bg-dark-navy border-2 border-primary/50', // Navy with border
+    title: 'Leadership Today',
+    description: 'Today, AFCO is one of Pakistan’s fastest-growing firms with 3000+ clients. It is recognized for excellence, innovation, and hundreds of successful cases.',
+    color: 'bg-primary', // Lime Green
   },
 ];
 
@@ -83,7 +71,7 @@ const TimelineSection = () => {
               <span className="text-white">Through Time</span>
             </h2>
             <p className="text-gray-300 mt-4 text-lg max-w-2xl">
-              Key milestones that have shaped our legacy of trust and excellence since 1993.
+              Key milestones that have shaped our legacy of trust and excellence.
             </p>
           </div>
           <div className="flex space-x-4">
