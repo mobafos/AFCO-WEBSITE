@@ -44,8 +44,8 @@ const useIntersectionObserver = (
   return isIntersecting;
 };
 
-// Animated stat item for the "By the Numbers" card
-const AnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { value: number; suffix: string; label: string; duration?: number }) => {
+// Component for the circular, glowing, animated stat
+const CircularAnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { value: number; suffix: string; label: string; duration?: number }) => {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const isVisible = useIntersectionObserver(ref, { threshold: 0.5 });
@@ -79,11 +79,18 @@ const AnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { value: nu
   }, [isVisible, value, duration]);
 
   return (
-    <div ref={ref} className="text-center transition-transform duration-300 hover:scale-110">
-      <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary">
-        {count}{suffix}
-      </p>
-      <p className="text-sm font-medium text-accent mt-1">{label}</p>
+    <div ref={ref} className="relative flex flex-col items-center justify-center w-40 h-40 sm:w-44 sm:h-44 group">
+      {/* Glow effect */}
+      <div className="absolute inset-[-2px] rounded-full bg-primary/20 blur-xl opacity-70 group-hover:opacity-100 group-hover:blur-2xl transition-all duration-500 animate-pulse" style={{ animationDuration: '4s' }}></div>
+      {/* Double border circle */}
+      <div className="relative flex items-center justify-center w-full h-full rounded-full bg-dark-navy p-1">
+        <div className="flex flex-col items-center justify-center w-full h-full rounded-full border border-white/10 bg-dark-navy">
+          <p className="text-4xl sm:text-5xl font-bold text-primary">
+            {count}{suffix}
+          </p>
+          <p className="text-[10px] font-medium text-accent tracking-wider uppercase mt-1">{label}</p>
+        </div>
+      </div>
     </div>
   );
 };
@@ -169,19 +176,13 @@ const AboutSection = () => {
           </div>
 
           {/* Right Column (Stats & Affiliations) */}
-          <div className="lg:col-span-2 flex flex-col gap-8">
-            <Card className="shadow-lg flex-grow flex flex-col bg-white/5 border-primary/20">
-              <CardHeader>
-                <CardTitle className="text-xl font-headline font-bold text-white text-center">By the Numbers</CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 pt-4 flex-grow flex items-center">
-                <div className="grid grid-cols-3 gap-4 text-center w-full">
-                   <AnimatedStatItem value={25} suffix="+" label="Years in Service" />
-                   <AnimatedStatItem value={500} suffix="+" label="Successful Cases" />
-                   <AnimatedStatItem value={3000} suffix="+" label="Clients Served" />
-                </div>
-              </CardContent>
-            </Card>
+          <div className="lg:col-span-2 flex flex-col gap-12">
+            {/* NEW "By the Numbers" section */}
+            <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-x-4 gap-y-8 lg:gap-x-2 lg:gap-y-10 lg:justify-around">
+              <CircularAnimatedStatItem value={25} suffix="+" label="Years of Trust" />
+              <CircularAnimatedStatItem value={3000} suffix="+" label="Clients Served" />
+              <CircularAnimatedStatItem value={500} suffix="+" label="Case Wins" />
+            </div>
 
             <Card className="shadow-lg flex-grow flex flex-col bg-white/5 border-primary/20">
                <CardHeader>
