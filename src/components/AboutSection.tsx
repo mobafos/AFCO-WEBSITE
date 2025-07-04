@@ -97,12 +97,14 @@ const CircularAnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { v
 
 
 const affiliations = [
-  { name: 'Prime Advisory Network (UK)' },
-  { name: 'SECP' },
-  { name: 'Pakistan Bar Council' },
+  { name: 'Prime Advisory Network Ltd. (UK)' },
   { name: 'RITBA' },
-  { name: 'High Court Bar Association' },
-  { name: 'Local Bar Associations' },
+  { name: 'Islamabad Bar Council & Bar Association' },
+  { name: 'IHCBA' },
+  { name: 'Punjab Bar Council' },
+  { name: 'Rawalpindi Bar & High Court Bar Associations' },
+  { name: 'SECP' },
+  { name: 'RCCI' },
 ];
 
 const whyChooseUsPoints = [
