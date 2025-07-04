@@ -56,7 +56,8 @@ const TimelineSection = () => {
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
-      const scrollAmount = direction === 'left' ? -374 : 374; // card width (350) + gap (24)
+      const containerWidth = scrollContainerRef.current.offsetWidth;
+      const scrollAmount = direction === 'left' ? -containerWidth : containerWidth;
       scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
   };
@@ -104,7 +105,7 @@ const TimelineSection = () => {
             <div
               key={index}
               className={cn(
-                'flex-shrink-0 w-[350px] snap-center rounded-lg p-8 flex flex-col justify-between min-h-[300px] transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-primary/30',
+                'flex-shrink-0 w-[90vw] md:w-[350px] snap-center rounded-lg p-8 flex flex-col justify-between min-h-[300px] transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-primary/30',
                 milestone.color
               )}
             >
