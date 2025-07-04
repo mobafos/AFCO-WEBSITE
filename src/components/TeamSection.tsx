@@ -74,8 +74,9 @@ const TeamSection = () => {
             
             {/* Tier 1: Leadership Showcase */}
             <div className="relative mb-24 md:mb-32">
-                <h3 className="text-3xl md:text-4xl font-headline font-bold text-accent text-center mb-12">
-                    Our Leadership
+                <h3 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">
+                    <span className="text-accent">Our </span>
+                    <span className="text-primary">Leadership</span>
                 </h3>
                 {/* Connecting Line - decorative */}
                 <div className="absolute top-1/2 left-0 w-full h-0.5 bg-white/20 hidden md:block" />
@@ -101,8 +102,7 @@ const TeamSection = () => {
                                         height={140}
                                         className={cn(
                                             'rounded-full object-cover border-4 border-white/10 shadow-xl mb-4 transition-all duration-500',
-                                            'filter group-hover:grayscale-0',
-                                            partner.name.includes('(Late)') ? 'grayscale' : 'grayscale group-hover:grayscale-0'
+                                            'filter grayscale group-hover:grayscale-0'
                                         )}
                                         data-ai-hint="professional portrait"
                                     />
@@ -126,8 +126,9 @@ const TeamSection = () => {
 
             {/* Tier 2: Core Team Gallery */}
             <div>
-               <h3 className="text-3xl md:text-4xl font-headline font-bold text-accent text-center mb-12">
-                    Our Core Team
+               <h3 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">
+                    <span className="text-accent">Our Core </span>
+                    <span className="text-primary">Team</span>
                </h3>
                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
                     {teamMembers.map((member, index) => (
