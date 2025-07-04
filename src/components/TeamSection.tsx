@@ -4,7 +4,7 @@ import { Briefcase, Crown, Star } from 'lucide-react';
 
 const partners = [
   {
-    name: 'Muhammad Farid Khan (Late)',
+    name: 'M. Farid Khan (Late)',
     title: 'Founding Partner',
     photoUrl: 'https://i.ibb.co/ZRhqsMGz/TEST-CLIENT.jpg',
     description: 'A legacy of trust, built on integrity and excellence.',
