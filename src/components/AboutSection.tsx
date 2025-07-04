@@ -81,10 +81,10 @@ const AnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { value: nu
 
   return (
     <div ref={ref} className="text-center transition-transform duration-300 hover:scale-110">
-      <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary">
+      <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
         {count}{suffix}
       </p>
-      <p className="text-sm font-medium text-muted-foreground mt-1">{label}</p>
+      <p className="text-sm font-medium text-foreground mt-1">{label}</p>
     </div>
   );
 };
@@ -135,7 +135,7 @@ const AboutSection = () => {
           <div className="lg:col-span-3 space-y-12">
             <div>
               <h3 className="text-3xl font-headline font-bold text-foreground mb-4">Who We Are</h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-foreground leading-relaxed">
                 Established in 1998, Asif Farid & Company LLP (AFCO) has grown into one of Pakistan's most respected advisory firms. Our mission is to empower businesses and professionals by delivering <strong>expert, ethical, and forward-thinking solutions</strong>. We stand for <strong>integrity, diligence, and an unwavering commitment</strong> to our clients' success, navigating complex challenges with clarity and precision.
               </p>
             </div>
@@ -150,7 +150,7 @@ const AboutSection = () => {
                      </div>
                      <div>
                        <h4 className="font-bold text-lg text-foreground">{point.title}</h4>
-                       <p className="text-muted-foreground text-sm">{point.description}</p>
+                       <p className="text-foreground text-sm">{point.description}</p>
                      </div>
                    </div>
                 ))}
@@ -175,7 +175,7 @@ const AboutSection = () => {
                 <blockquote className="text-lg font-medium text-foreground italic">
                   “It is the relationship that matters, not the money.”
                 </blockquote>
-                <p className="text-muted-foreground mt-4 text-sm">
+                <p className="text-foreground mt-4 text-sm">
                   — Muhammad Farid Khan (Late), Founding Partner
                 </p>
               </CardContent>
@@ -185,8 +185,8 @@ const AboutSection = () => {
               <CardHeader>
                 <CardTitle className="text-xl font-headline font-bold text-foreground text-center">By the Numbers</CardTitle>
               </CardHeader>
-              <CardContent className="p-4">
-                <div className="grid grid-cols-3 gap-2 text-center">
+              <CardContent className="p-6 pt-4">
+                <div className="grid grid-cols-3 gap-4 text-center">
                    <AnimatedStatItem value={25} suffix="+" label="Years in Service" />
                    <AnimatedStatItem value={500} suffix="+" label="Successful Cases" />
                    <AnimatedStatItem value={3000} suffix="+" label="Valued Clients" />
@@ -201,10 +201,10 @@ const AboutSection = () => {
                <CardContent className="p-6 pt-0">
                  <div className="flex flex-wrap gap-2">
                     {affiliations.map(aff => (
-                        <span key={aff.name} className="bg-muted text-muted-foreground text-xs font-semibold px-3 py-1 rounded-full">{aff.name}</span>
+                        <span key={aff.name} className="bg-muted text-foreground text-xs font-semibold px-3 py-1 rounded-full">{aff.name}</span>
                     ))}
                  </div>
-                 <p className="text-sm text-muted-foreground mt-4">
+                 <p className="text-sm text-foreground mt-4">
                     Our extensive network ensures we provide world-class insights with local expertise.
                  </p>
                </CardContent>
