@@ -74,6 +74,9 @@ export default {
         'placeholder-text': '#7A7A7A',
         'medium-gray': '#5D5F6D',
         'dark-gray-nav': '#2E2E2E',
+        'footer-bg': 'hsl(var(--footer-bg-hsl))',
+        'footer-accent-teal': 'hsl(var(--footer-accent-teal-hsl))',
+        'footer-accent-lime': 'hsl(var(--footer-accent-lime-hsl))',
       },
       borderRadius: {
         lg: 'var(--radius)',

@@ -75,7 +75,7 @@ const TeamSection = () => {
             {/* Tier 1: Leadership Showcase */}
             <div className="relative mb-24 md:mb-32">
                 <h3 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">
-                    <span className="text-accent">Our </span>
+                    <span className="text-white">Our </span>
                     <span className="text-primary">Leadership</span>
                 </h3>
                 {/* Connecting Line - decorative */}
@@ -127,7 +127,7 @@ const TeamSection = () => {
             {/* Tier 2: Core Team Gallery */}
             <div>
                <h3 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">
-                    <span className="text-accent">Our Core </span>
+                    <span className="text-white">Our Core </span>
                     <span className="text-primary">Team</span>
                </h3>
                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">

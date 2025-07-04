@@ -12,6 +12,7 @@ import AboutSection from '@/components/AboutSection';
 import TimelineSection from '@/components/TimelineSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import TeamSection from '@/components/TeamSection';
+import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
@@ -96,6 +97,7 @@ export default function Home() {
         <AboutSection />
         <TestimonialsSection />
         <TeamSection />
+        <Footer />
       </main>
       <FloatingSocialMenu />
       <ScrollToTopButton />
