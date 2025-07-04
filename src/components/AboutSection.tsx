@@ -200,17 +200,7 @@ const AboutSection = () => {
           </p>
         </div>
 
-        <div className="mb-20">
-            <Masonry 
-                items={masonryItems} 
-                scaleOnHover={true}
-                blurToFocus={true}
-                colorShiftOnHover={true}
-                hoverScale={1.05}
-            />
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start mb-20">
           {/* Left Column (Main Content) */}
           <div className="lg:col-span-3 space-y-12">
             <div>
@@ -272,6 +262,16 @@ const AboutSection = () => {
                </CardContent>
             </Card>
           </div>
+        </div>
+
+        <div>
+            <Masonry 
+                items={masonryItems} 
+                scaleOnHover={true}
+                blurToFocus={true}
+                colorShiftOnHover={true}
+                hoverScale={1.05}
+            />
         </div>
       </div>
     </section>
