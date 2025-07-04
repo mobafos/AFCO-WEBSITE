@@ -90,8 +90,8 @@ export default function Home() {
           </div>
         </section>
         <ServicesSection />
-        <AboutSection />
         <TimelineSection />
+        <AboutSection />
       </main>
       <FloatingSocialMenu />
       <ScrollToTopButton />
