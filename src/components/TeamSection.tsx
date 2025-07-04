@@ -102,7 +102,7 @@ const TeamSection = () => {
                                         className={cn(
                                             'rounded-full object-cover border-4 border-white/10 shadow-xl mb-4 transition-all duration-500',
                                             'filter grayscale group-hover:grayscale-0',
-                                            partner.isLate && 'grayscale group-hover:grayscale-0'
+                                            partner.isLate && 'grayscale'
                                         )}
                                         data-ai-hint="professional portrait"
                                     />
@@ -147,7 +147,7 @@ const TeamSection = () => {
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl transition-opacity duration-300 opacity-0 group-hover:opacity-100" />
                                 <div className="absolute bottom-4 left-0 right-0 text-center text-white opacity-0 transition-all duration-300 transform translate-y-4 group-hover:opacity-100 group-hover:translate-y-0">
-                                    <p className="text-sm font-bold">Meet {member.shortName}</p>
+                                    <p className="inline-block bg-gradient-to-r from-primary to-accent px-3 py-1 text-sm font-bold text-primary-foreground rounded-md shadow-lg">Meet {member.shortName}</p>
                                 </div>
                             </div>
                             <div className="mt-4">
