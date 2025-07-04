@@ -101,21 +101,22 @@ const TeamSection = () => {
                                         height={140}
                                         className={cn(
                                             'rounded-full object-cover border-4 border-white/10 shadow-xl mb-4 transition-all duration-500',
-                                            'filter grayscale group-hover:grayscale-0'
+                                            'filter grayscale group-hover:grayscale-0',
+                                            partner.isLate && 'grayscale group-hover:grayscale-0'
                                         )}
                                         data-ai-hint="professional portrait"
                                     />
                                     <h4 className="text-2xl font-headline font-bold text-white">{partner.name}</h4>
                                     <p className="font-semibold text-primary mb-3">{partner.title}</p>
                                     
-                                    <div className="absolute top-4 right-4">
+                                    <div className="mb-4">
                                         <span className="flex items-center gap-1.5 bg-primary/10 text-primary font-bold text-xs px-2.5 py-1 rounded-full border border-primary/20">
                                             <BadgeIcon className="h-3.5 w-3.5" />
                                             <span>{badgeMap[partner.title]?.text}</span>
                                         </span>
                                     </div>
                                     
-                                    <p className="text-gray-300 mt-2 text-sm italic">"{partner.description}"</p>
+                                    <p className="text-gray-300 text-sm italic">"{partner.description}"</p>
                                 </div>
                             </div>
                         )
