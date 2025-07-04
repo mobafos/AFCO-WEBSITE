@@ -9,6 +9,7 @@ import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import ServicesSection from '@/components/ServicesSection';
 import AboutSection from '@/components/AboutSection';
+import TimelineSection from '@/components/TimelineSection';
 
 export default function Home() {
   return (
@@ -90,6 +91,7 @@ export default function Home() {
         </section>
         <ServicesSection />
         <AboutSection />
+        <TimelineSection />
       </main>
       <FloatingSocialMenu />
       <ScrollToTopButton />
