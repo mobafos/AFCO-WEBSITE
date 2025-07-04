@@ -6,26 +6,26 @@ const partners = [
   {
     name: 'M. Farid Khan (Late)',
     title: 'Founder & Principal Partner',
-    photoUrl: 'https://i.ibb.co/S4S1gTyk/1.jpg',
+    photoUrl: 'https://i.ibb.co/4ZkHG2sB/1.jpg',
     description: 'A legacy of trust, built on integrity and excellence.',
     isLate: true,
   },
   {
     name: 'Asif Fareed',
     title: 'Senior Managing Partner',
-    photoUrl: 'https://i.ibb.co/S4S1gTyk/1.jpg',
+    photoUrl: 'https://i.ibb.co/vxwYq9Nt/4.jpg',
     description: 'Driving success through multi-disciplinary expertise.',
   },
   {
     name: 'Atif Fareed',
     title: 'Partner',
-    photoUrl: 'https://i.ibb.co/S4S1gTyk/1.jpg',
+    photoUrl: 'https://i.ibb.co/SDh4jygF/2.jpg',
     description: 'Fostering client growth with strategic financial consulting.',
   },
   {
     name: 'Shazia Mushtaq',
     title: 'Partner',
-    photoUrl: 'https://i.ibb.co/S4S1gTyk/1.jpg',
+    photoUrl: 'https://i.ibb.co/Fbbt4x0w/3.jpg',
     description: 'Leading with precision in corporate and legal compliance.',
   },
 ];
