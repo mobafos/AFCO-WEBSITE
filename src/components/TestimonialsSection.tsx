@@ -66,9 +66,10 @@ const TestimonialsSection = () => {
   return (
     <section id="testimonials" className="bg-dark-navy py-20 sm:py-28">
       <div className="container mx-auto px-4">
-        <h3 className="text-center text-4xl md:text-5xl font-headline font-bold text-primary mb-12">
-          Client Testimonials
-        </h3>
+        <h2 className="text-center text-5xl md:text-6xl font-headline font-bold mb-12">
+            <span className="text-primary">Client </span>
+            <span className="text-accent">Testimonials</span>
+        </h2>
         <Masonry
           items={masonryItems}
           scaleOnHover={true}
