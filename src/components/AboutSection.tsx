@@ -264,14 +264,17 @@ const AboutSection = () => {
           </div>
         </div>
 
-        <div>
-            <Masonry 
-                items={masonryItems} 
-                scaleOnHover={true}
-                blurToFocus={true}
-                colorShiftOnHover={true}
-                hoverScale={1.05}
-            />
+        <div className="mt-20">
+          <h3 className="text-center text-4xl md:text-5xl font-headline font-bold text-primary mb-12">
+            Client Testimonials
+          </h3>
+          <Masonry
+            items={masonryItems}
+            scaleOnHover={true}
+            blurToFocus={true}
+            colorShiftOnHover={true}
+            hoverScale={1.05}
+          />
         </div>
       </div>
     </section>
