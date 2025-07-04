@@ -79,7 +79,7 @@ const CircularAnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { v
   }, [isVisible, value, duration]);
 
   return (
-    <div ref={ref} className="relative flex flex-col items-center justify-center w-40 h-40 sm:w-44 sm:h-44 group">
+    <div ref={ref} className="relative flex flex-col items-center justify-center w-40 h-40 sm:w-44 sm:h-44 group transition-transform duration-300 ease-in-out hover:scale-110">
       {/* Glow effect */}
       <div className="absolute inset-[-2px] rounded-full bg-primary/20 blur-xl opacity-70 group-hover:opacity-100 group-hover:blur-2xl transition-all duration-500 animate-pulse" style={{ animationDuration: '4s' }}></div>
       {/* Double border circle */}
