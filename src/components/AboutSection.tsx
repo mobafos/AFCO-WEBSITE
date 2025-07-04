@@ -144,14 +144,14 @@ const AboutSection = () => {
           {/* Left Column (Main Content) */}
           <div className="lg:col-span-3 space-y-12">
             <div>
-              <h3 className="text-3xl font-headline font-bold text-white mb-4">Who We Are</h3>
+              <h3 className="text-3xl font-headline font-bold text-primary mb-4">Who We Are</h3>
               <p className="text-gray-300 leading-relaxed">
                 Established in 1998, Asif Farid & Company LLP (AFCO) has grown into one of Pakistan's most respected advisory firms. Our mission is to empower businesses and professionals by delivering <strong>expert, ethical, and forward-thinking solutions</strong>. We stand for <strong>integrity, diligence, and an unwavering commitment</strong> to our clients' success, navigating complex challenges with clarity and precision.
               </p>
             </div>
               
             <div>
-              <h3 className="text-3xl font-headline font-bold text-white mb-6">Why Choose AFCO?</h3>
+              <h3 className="text-3xl font-headline font-bold text-primary mb-6">Why Choose AFCO?</h3>
               <div className="grid sm:grid-cols-2 gap-x-6 gap-y-8">
                 {whyChooseUsPoints.map((point) => (
                    <div key={point.title} className="flex items-start gap-4">
