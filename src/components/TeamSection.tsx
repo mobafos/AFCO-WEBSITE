@@ -5,22 +5,16 @@ import { Briefcase, Crown, Star } from 'lucide-react';
 const partners = [
   {
     name: 'M. Farid Khan (Late)',
-    title: 'Founding Partner',
+    title: 'Founder & Principal Partner',
     photoUrl: 'https://i.ibb.co/ZRhqsMGz/TEST-CLIENT.jpg',
     description: 'A legacy of trust, built on integrity and excellence.',
     isLate: true,
   },
   {
     name: 'Asif Fareed',
-    title: 'Senior Partner',
+    title: 'Senior Managing Partner',
     photoUrl: 'https://i.ibb.co/ZRhqsMGz/TEST-CLIENT.jpg',
     description: 'Driving success through multi-disciplinary expertise.',
-  },
-  {
-    name: 'Shazia Fareed',
-    title: 'Partner',
-    photoUrl: 'https://i.ibb.co/ZRhqsMGz/TEST-CLIENT.jpg',
-    description: 'Leading with precision in corporate and legal compliance.',
   },
   {
     name: 'Atif Fareed',
@@ -28,26 +22,32 @@ const partners = [
     photoUrl: 'https://i.ibb.co/ZRhqsMGz/TEST-CLIENT.jpg',
     description: 'Fostering client growth with strategic financial consulting.',
   },
+  {
+    name: 'Shazia Mushtaq',
+    title: 'Partner',
+    photoUrl: 'https://i.ibb.co/ZRhqsMGz/TEST-CLIENT.jpg',
+    description: 'Leading with precision in corporate and legal compliance.',
+  },
 ];
 
 const teamMembers = [
-  { name: 'Ali Ahmed', title: 'Senior Tax Consultant', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Fatima Raza', title: 'Legal Associate', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Usman Khan', title: 'Accounts Manager', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Ayesha Malik', title: 'HR Specialist', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Bilal Hassan', title: 'Corporate Advisor', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Sana Javed', title: 'Junior Accountant', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Imran Mirza', title: 'IT Administrator', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Nida Abbasi', title: 'Communication Executive', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Saad Iqbal', title: 'Tax Associate', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Zainab Ali', title: 'Legal Intern', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Fahad Mehmood', title: 'Client Relations Officer', photoUrl: 'https://placehold.co/300x300.png' },
-  { name: 'Hira Faisal', title: 'Administrative Head', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Mohsin Ali Syed', title: 'Manager Tax & Admin', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Sheraz Akram', title: 'Tax & Accounts Specialist', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Hafiz Irfan Shabber Kayani', title: 'Legal Associate', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Rizwan Shabber Kayani', title: 'Legal & Regulatory Advisor', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Ch. Saad Bin Shafique', title: 'Legal Associate', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Aazam Khan', title: 'Associate', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Hamdoon Ibrahim Joiya', title: 'Legal Associate', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Zulqarnain Abbasi', title: 'Tax & Corporate Division Associate', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Ms. Sadeem Abbasi', title: 'Communication Executive', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Muhammad Imtiaz Khan', title: 'Accounts Manager', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Mujahid Abbas Gondal', title: 'Tax and Corporate Intern', photoUrl: 'https://placehold.co/300x300.png' },
+  { name: 'Back Office Team', title: 'Administrative & Operational Team', photoUrl: 'https://placehold.co/300x300.png' },
 ];
 
 const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
-  'Founding Partner': { icon: Crown, text: 'Founder' },
-  'Senior Partner': { icon: Star, text: 'Senior Partner' },
+  'Founder & Principal Partner': { icon: Crown, text: 'Founder' },
+  'Senior Managing Partner': { icon: Star, text: 'Senior Partner' },
   'Partner': { icon: Briefcase, text: 'Partner' },
 };
 
