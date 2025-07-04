@@ -186,17 +186,17 @@ const AboutSection = () => {
               <CircularAnimatedStatItem value={500} suffix="+" label="Case Wins" />
             </div>
 
-            <Card className="shadow-lg flex-grow flex flex-col bg-white/5 border-primary/20">
+            <Card className="group shadow-lg flex-grow flex flex-col bg-white/5 border-primary/20 transition-all duration-300 hover:bg-primary hover:scale-105">
                <CardHeader>
-                  <CardTitle className="text-xl font-headline font-bold text-white">Our Affiliations</CardTitle>
+                  <CardTitle className="text-xl font-headline font-bold text-white transition-colors group-hover:text-primary-foreground">Our Affiliations</CardTitle>
                 </CardHeader>
                <CardContent className="p-6 pt-0 flex-grow flex flex-col justify-center">
                  <div className="flex flex-wrap gap-2">
                     {affiliations.map(aff => (
-                        <span key={aff.name} className="bg-muted/80 text-foreground text-xs font-semibold px-3 py-1 rounded-full">{aff.name}</span>
+                        <span key={aff.name} className="bg-muted/80 text-foreground text-xs font-semibold px-3 py-1 rounded-full transition-colors group-hover:bg-primary-foreground group-hover:text-primary">{aff.name}</span>
                     ))}
                  </div>
-                 <p className="text-sm text-gray-300 mt-4">
+                 <p className="text-sm text-gray-300 mt-4 transition-colors group-hover:text-primary-foreground">
                     Our extensive network ensures we provide world-class insights with local expertise.
                  </p>
                </CardContent>
