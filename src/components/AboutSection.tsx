@@ -10,7 +10,6 @@ import {
   Users,
   ShieldCheck,
   FileText,
-  Quote,
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -169,26 +168,14 @@ const AboutSection = () => {
              </div>
           </div>
 
-          {/* Right Column (Tribute, Stats & Affiliations) */}
-          <div className="lg:col-span-2 space-y-8">
-            <Card className="shadow-lg bg-muted/30 border-primary/20">
-              <CardContent className="p-6 text-center">
-                <Quote className="h-10 w-10 text-primary mx-auto mb-4" />
-                <blockquote className="text-lg font-medium text-foreground italic">
-                  “It is the relationship that matters, not the money.”
-                </blockquote>
-                <p className="text-foreground mt-4 text-sm">
-                  — Muhammad Farid Khan (Late), Founding Partner
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="shadow-lg">
+          {/* Right Column (Stats & Affiliations) */}
+          <div className="lg:col-span-2 flex flex-col gap-8">
+            <Card className="shadow-lg flex-grow flex flex-col">
               <CardHeader>
                 <CardTitle className="text-xl font-headline font-bold text-foreground text-center">By the Numbers</CardTitle>
               </CardHeader>
-              <CardContent className="p-6 pt-4">
-                <div className="grid grid-cols-3 gap-4 text-center">
+              <CardContent className="p-6 pt-4 flex-grow flex items-center">
+                <div className="grid grid-cols-3 gap-4 text-center w-full">
                    <AnimatedStatItem value={25} suffix="+" label="Years in Service" />
                    <AnimatedStatItem value={500} suffix="+" label="Successful Cases" />
                    <AnimatedStatItem value={3000} suffix="+" label="Clients Served" />
@@ -196,11 +183,11 @@ const AboutSection = () => {
               </CardContent>
             </Card>
 
-            <Card className="shadow-lg">
+            <Card className="shadow-lg flex-grow flex flex-col">
                <CardHeader>
                   <CardTitle className="text-xl font-headline font-bold text-foreground">Our Affiliations</CardTitle>
                 </CardHeader>
-               <CardContent className="p-6 pt-0">
+               <CardContent className="p-6 pt-0 flex-grow flex flex-col justify-center">
                  <div className="flex flex-wrap gap-2">
                     {affiliations.map(aff => (
                         <span key={aff.name} className="bg-muted text-foreground text-xs font-semibold px-3 py-1 rounded-full">{aff.name}</span>
