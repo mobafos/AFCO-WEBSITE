@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -111,7 +112,7 @@ const whyChooseUsPoints = [
   { icon: BrainCircuit, title: 'Decades of Experience', description: 'Proven expertise and trusted guidance since our founding in 1998.' },
   { icon: BookCopy, title: 'Integrated Legal + Tax', description: 'Seamless in-house advisory for comprehensive and strategic solutions.' },
   { icon: Landmark, title: 'Nationwide Trust', description: 'The preferred choice for leading public and private sector organizations.' },
-  { icon: Users, title: '3000+ Clients Served', description: 'A diverse portfolio of satisfied clients from startups to multinationals.' },
+  { icon: Users, title: '5000+ Clients Served', description: 'A diverse portfolio of satisfied clients from startups to multinationals.' },
   { icon: ShieldCheck, title: 'Ethical & Confidential', description: 'Upholding the highest standards of integrity and client privacy.' },
 ];
 
@@ -182,8 +183,8 @@ const AboutSection = () => {
             {/* NEW "By the Numbers" section */}
             <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-x-4 gap-y-8 lg:gap-x-2 lg:gap-y-10 lg:justify-around">
               <CircularAnimatedStatItem value={25} suffix="+" label="Years of Trust" />
-              <CircularAnimatedStatItem value={3000} suffix="+" label="Clients Served" />
-              <CircularAnimatedStatItem value={500} suffix="+" label="Case Wins" />
+              <CircularAnimatedStatItem value={5000} suffix="+" label="Clients Served" />
+              <CircularAnimatedStatItem value={1000} suffix="+" label="Case Wins" />
             </div>
 
             <Card className="group shadow-lg flex-grow flex flex-col bg-white/5 border-primary/20 transition-all duration-300 hover:bg-primary hover:scale-105">

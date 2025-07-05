@@ -1,3 +1,4 @@
+
 import Navbar from '@/components/Navbar';
 import StatItem from '@/components/StatItem';
 import { Button } from '@/components/ui/button';
@@ -79,9 +80,9 @@ export default function Home() {
               {/* Statistics Section */}
               <div className="w-full max-w-4xl mx-auto p-6 sm:p-8 opacity-0 animate-fade-in-up" style={{ animationDelay: '2.2s' }}>
                 <div className="flex flex-col space-y-8 sm:flex-row sm:space-y-0 justify-around items-center">
-                  <StatItem value={500} suffix="+" label="SUCCESSFUL CASES" />
+                  <StatItem value={1000} suffix="+" label="SUCCESSFUL CASES" />
                   <div className="h-12 w-px bg-white/30 hidden sm:block"></div>
-                  <StatItem value={3000} suffix="+" label="SATISFIED CLIENTS" />
+                  <StatItem value={5000} suffix="+" label="SATISFIED CLIENTS" />
                    <div className="h-12 w-px bg-white/30 hidden sm:block"></div>
                   <StatItem value={25} suffix="+" label="YEARS OF TRUST" />
                 </div>
