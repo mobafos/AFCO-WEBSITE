@@ -82,7 +82,7 @@ const Footer = () => {
               Asif Farid & Company LLP (AFCO) — Pakistan’s trusted legal, tax, and corporate advisors building clarity, compliance, and client confidence since 1998.
             </p>
             <em className="text-gray-400 block">“Advice That Matters”</em>
-            <Button asChild variant="outline" className="border-footer-accent-lime text-footer-accent-lime hover:bg-footer-accent-lime hover:text-dark-navy font-bold glow-on-hover">
+            <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold glow-on-hover">
                <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                  <FileText className="mr-2 h-4 w-4" />
                  View Company Profile
@@ -92,7 +92,7 @@ const Footer = () => {
           
           {/* Column 2: Explore */}
           <div className="space-y-4">
-            <h3 className="text-lg font-headline font-bold text-footer-accent-lime">Explore</h3>
+            <h3 className="text-lg font-headline font-bold text-primary">Explore</h3>
             <ul className="space-y-3">
               {exploreLinks.map(link => (
                 <li key={link.label}>
@@ -104,7 +104,7 @@ const Footer = () => {
           
           {/* Column 3: Services */}
           <div className="space-y-4">
-            <h3 className="text-lg font-headline font-bold text-footer-accent-lime">Services</h3>
+            <h3 className="text-lg font-headline font-bold text-primary">Services</h3>
             <ul className="space-y-3">
               {servicesLinks.map(link => (
                 <li key={link.label}>
@@ -116,7 +116,7 @@ const Footer = () => {
           
           {/* Column 4: Talk to Us */}
           <div className="space-y-4">
-            <h3 className="text-lg font-headline font-bold text-footer-accent-lime text-center md:text-left">Talk to Us</h3>
+            <h3 className="text-lg font-headline font-bold text-primary text-center md:text-left">Talk to Us</h3>
             <ContactForm />
           </div>
         </div>
@@ -132,7 +132,7 @@ const Footer = () => {
                         Asif Farid & Company LLP (AFCO) — Pakistan’s trusted legal, tax, and corporate advisors building clarity, compliance, and client confidence since 1998.
                     </p>
                     <em className="text-gray-400 block">“Advice That Matters”</em>
-                     <Button asChild variant="outline" className="border-footer-accent-lime text-footer-accent-lime hover:bg-footer-accent-lime hover:text-dark-navy font-bold glow-on-hover">
+                     <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold glow-on-hover">
                        <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                          <FileText className="mr-2 h-4 w-4" />
                          View Company Profile
@@ -142,7 +142,7 @@ const Footer = () => {
 
                 <Accordion type="single" collapsible className="w-full">
                     <AccordionItem value="explore">
-                        <AccordionTrigger className="text-lg font-headline font-bold text-footer-accent-lime">Explore</AccordionTrigger>
+                        <AccordionTrigger className="text-lg font-headline font-bold text-primary">Explore</AccordionTrigger>
                         <AccordionContent>
                              <ul className="space-y-3 pt-2">
                                 {exploreLinks.map(link => (
@@ -152,7 +152,7 @@ const Footer = () => {
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="services">
-                        <AccordionTrigger className="text-lg font-headline font-bold text-footer-accent-lime">Services</AccordionTrigger>
+                        <AccordionTrigger className="text-lg font-headline font-bold text-primary">Services</AccordionTrigger>
                         <AccordionContent>
                              <ul className="space-y-3 pt-2">
                                 {servicesLinks.map(link => (
@@ -162,7 +162,7 @@ const Footer = () => {
                         </AccordionContent>
                     </AccordionItem>
                      <AccordionItem value="contact">
-                        <AccordionTrigger className="text-lg font-headline font-bold text-footer-accent-lime">Contact Us</AccordionTrigger>
+                        <AccordionTrigger className="text-lg font-headline font-bold text-primary">Contact Us</AccordionTrigger>
                         <AccordionContent>
                             <div className="pt-4">
                                 <ContactForm />
@@ -190,16 +190,16 @@ const Footer = () => {
             </div>
             {/* Contact Details & Socials */}
             <div className="lg:col-span-2 text-center lg:text-left space-y-6">
-                 <h3 className="text-xl font-headline font-bold text-footer-accent-lime">Get In Touch</h3>
+                 <h3 className="text-xl font-headline font-bold text-primary">Get In Touch</h3>
                 <div className="space-y-3 text-gray-300">
                     <p className="flex items-start justify-center lg:justify-start gap-3">
-                        <MapPin className="h-5 w-5 text-footer-accent-lime mt-1 flex-shrink-0" />
+                        <MapPin className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
                         <span>Office No. 10, 2nd Floor, Awan Plaza, G - 8 Markaz, Islamabad - Pakistan.</span>
                     </p>
-                    <p className="flex items-center justify-center lg:justify-start gap-3"><Phone className="h-5 w-5 text-footer-accent-lime" /><span>+92-51-6124100</span></p>
-                    <p className="flex items-center justify-center lg:justify-start gap-3"><Mail className="h-5 w-5 text-footer-accent-lime" /><span>info@afcollp.com</span></p>
+                    <p className="flex items-center justify-center lg:justify-start gap-3"><Phone className="h-5 w-5 text-primary" /><span>+92-51-6124100</span></p>
+                    <p className="flex items-center justify-center lg:justify-start gap-3"><Mail className="h-5 w-5 text-primary" /><span>info@afcollp.com</span></p>
                     <div className="flex items-start justify-center lg:justify-start gap-3">
-                        <Clock className="h-5 w-5 text-footer-accent-lime mt-1 flex-shrink-0" />
+                        <Clock className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
                         <div>
                             <p>Monday to Friday: 09:00 AM to 06:00 PM</p>
                             <p>Saturday: 09:00 AM to 01:00 PM</p>
@@ -208,10 +208,10 @@ const Footer = () => {
                     </div>
                 </div>
                  <div className="pt-4">
-                    <h4 className="text-lg font-headline font-bold text-footer-accent-lime mb-4">Connect With Us</h4>
+                    <h4 className="text-lg font-headline font-bold text-primary mb-4">Connect With Us</h4>
                      <div className="flex justify-center lg:justify-start items-center gap-4">
                         {socialLinks.map(link => (
-                            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-footer-accent-lime hover:text-dark-navy transition-all duration-300 scale-100 hover:scale-110">
+                            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-all duration-300 scale-100 hover:scale-110">
                                 <link.icon />
                                 <span className="sr-only">{link.label}</span>
                             </a>
@@ -236,7 +236,7 @@ const Footer = () => {
             transition: box-shadow 0.3s ease-in-out;
         }
         .glow-on-hover:hover {
-            box-shadow: 0 0 15px 3px hsl(var(--footer-accent-lime-hsl) / 0.5);
+            box-shadow: 0 0 15px 3px hsl(var(--primary) / 0.5);
         }
       `}</style>
     </footer>
