@@ -76,7 +76,7 @@ const Footer = () => {
           {/* Column 1: Brand & Action */}
           <div className="space-y-6 lg:col-span-2">
             <Link href="/" className="inline-block">
-              <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={150} height={150} />
+              <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={180} height={180} />
             </Link>
             <p className="text-gray-300 leading-relaxed">
               Asif Farid & Company LLP (AFCO) — Pakistan’s trusted legal, tax, and corporate advisors building clarity, compliance, and client confidence since 1998.
@@ -126,7 +126,7 @@ const Footer = () => {
             <div className="space-y-8">
                 <div className="space-y-6 text-center">
                     <Link href="/" className="inline-block">
-                        <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={150} height={150} />
+                        <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={180} height={180} />
                     </Link>
                     <p className="text-gray-300 leading-relaxed">
                         Asif Farid & Company LLP (AFCO) — Pakistan’s trusted legal, tax, and corporate advisors building clarity, compliance, and client confidence since 1998.
@@ -208,7 +208,7 @@ const Footer = () => {
                     </div>
                 </div>
                  <div className="pt-4">
-                    <h4 className="text-lg font-headline font-bold text-primary">Connect With Us</h4>
+                    <h4 className="text-lg font-headline font-bold text-primary mb-4">Connect With Us</h4>
                      <div className="flex flex-wrap justify-center lg:justify-start items-center gap-4">
                         {socialLinks.map(link => (
                             <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-all duration-300 scale-100 hover:scale-110">
