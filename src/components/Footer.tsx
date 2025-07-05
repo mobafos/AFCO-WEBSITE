@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -77,7 +76,7 @@ const Footer = () => {
           {/* Column 1: Brand & Action */}
           <div className="space-y-6 lg:col-span-2">
             <Link href="/" className="inline-block">
-              <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={100} height={100} />
+              <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={150} height={150} />
             </Link>
             <p className="text-gray-300 leading-relaxed">
               Asif Farid & Company LLP (AFCO) — Pakistan’s trusted legal, tax, and corporate advisors building clarity, compliance, and client confidence since 1998.
@@ -127,7 +126,7 @@ const Footer = () => {
             <div className="space-y-8">
                 <div className="space-y-6 text-center">
                     <Link href="/" className="inline-block">
-                        <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={100} height={100} />
+                        <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={150} height={150} />
                     </Link>
                     <p className="text-gray-300 leading-relaxed">
                         Asif Farid & Company LLP (AFCO) — Pakistan’s trusted legal, tax, and corporate advisors building clarity, compliance, and client confidence since 1998.
