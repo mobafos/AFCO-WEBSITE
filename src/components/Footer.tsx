@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -72,7 +73,7 @@ const Footer = () => {
     <footer id="contact" className="bg-dark-navy text-white font-body relative overflow-hidden pt-16">
       <div className="container mx-auto px-6 pb-12">
         {/* Main Content Grid (Desktop) */}
-        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-12 text-sm">
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-5 gap-8 text-sm">
           {/* Column 1: Brand & Action */}
           <div className="space-y-6">
             <Link href="/" className="inline-block">
@@ -115,7 +116,7 @@ const Footer = () => {
           </div>
           
           {/* Column 4: Talk to Us */}
-          <div className="space-y-4">
+          <div className="space-y-4 lg:col-span-2">
             <h3 className="text-lg font-headline font-bold text-primary text-center md:text-left">Talk to Us</h3>
             <ContactForm />
           </div>
