@@ -210,7 +210,7 @@ const Footer = () => {
                 </div>
                  <div className="pt-4">
                     <h4 className="text-lg font-headline font-bold text-primary mb-4">Connect With Us</h4>
-                     <div className="flex justify-center lg:justify-start items-center gap-4">
+                     <div className="flex flex-wrap justify-center lg:justify-start items-center gap-4">
                         {socialLinks.map(link => (
                             <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-all duration-300 scale-100 hover:scale-110">
                                 <link.icon />
