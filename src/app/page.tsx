@@ -14,6 +14,7 @@ import TimelineSection from '@/components/TimelineSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import TeamSection from '@/components/TeamSection';
 import Footer from '@/components/Footer';
+import RollingGallery from '@/components/RollingGallery';
 
 export default function Home() {
   return (
@@ -98,6 +99,7 @@ export default function Home() {
         <AboutSection />
         <TestimonialsSection />
         <TeamSection />
+        <RollingGallery autoplay={true} pauseOnHover={true} />
         <Footer />
       </main>
       <FloatingSocialMenu />
