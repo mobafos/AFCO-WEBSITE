@@ -9,7 +9,7 @@ const milestones = [
   {
     year: '1998',
     title: 'A Legacy Begins',
-    description: '“Asif Farid” blends his and his son’s names, marking the start of a legacy.',
+    description: 'AFCO was founded by M. Farid Khan (Late), laying the groundwork for ethical legal and tax consultancy. The name "Asif Farid" combines his name with that of his elder son, symbolizing legacy and vision.',
     color: 'bg-primary', // Lime Green
   },
   {
@@ -45,7 +45,7 @@ const milestones = [
   {
     year: '2025',
     title: 'Leadership Today',
-    description: 'Today, AFCO is one of Pakistan’s fastest-growing firms with 3000+ clients. It is recognized for excellence, innovation, and hundreds of successful cases.',
+    description: 'Today, AFCO is one of Pakistan’s fastest-growing firms with 5000+ clients. It is recognized for excellence, innovation, and over 1000 successful cases.',
     color: 'bg-primary', // Lime Green
   },
 ];
