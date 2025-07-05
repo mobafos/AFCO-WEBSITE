@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet';
-import { Menu, Home, Briefcase, Users, Info, Newspaper, Mail, Linkedin, Facebook, Instagram } from 'lucide-react';
+import { Menu, Home, Briefcase, Users, Info, Mail, Linkedin, Facebook, Instagram } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -45,9 +45,8 @@ const Navbar = () => {
   const navLinks = [
     { href: '#', label: 'Home', icon: Home },
     { href: '#services', label: 'Services', icon: Briefcase },
-    { href: '#team', label: 'Team', icon: Users },
     { href: '#about', label: 'About', icon: Info },
-    { href: '#', label: 'News', icon: Newspaper },
+    { href: '#team', label: 'Team', icon: Users },
     { href: '#contact', label: 'Contact', icon: Mail },
   ];
 

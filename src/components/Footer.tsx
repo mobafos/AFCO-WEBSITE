@@ -41,9 +41,8 @@ const WhatsAppIcon = () => (
 const exploreLinks = [
   { href: '#', label: 'Home' },
   { href: '#services', label: 'Services' },
-  { href: '#team', label: 'Team' },
   { href: '#about', label: 'About' },
-  { href: '#', label: 'News' },
+  { href: '#team', label: 'Team' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -103,7 +102,7 @@ const Footer = () => {
           </div>
           
           {/* Column 3: Services */}
-          <div className="space-y-4 lg:col-span-1 lg:-ml-[75px]">
+          <div className="space-y-4 lg:col-span-2 lg:-ml-[75px]">
             <h3 className="text-lg font-headline font-bold text-primary">Services</h3>
             <ul className="space-y-3">
               {servicesLinks.map(link => (
@@ -115,7 +114,7 @@ const Footer = () => {
           </div>
           
           {/* Column 4: Talk to Us */}
-          <div className="space-y-4 lg:col-span-4">
+          <div className="space-y-4 lg:col-span-3">
             <h3 className="text-lg font-headline font-bold text-primary text-center md:text-left">Talk to Us</h3>
             <ContactForm />
           </div>
