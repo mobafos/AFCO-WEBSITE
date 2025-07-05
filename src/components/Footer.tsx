@@ -96,7 +96,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {exploreLinks.map(link => (
                 <li key={link.label}>
-                  <Link href={link.href} className="hover:text-footer-accent-lime transition-colors duration-300 animated-gradient-underline-footer">{link.label}</Link>
+                  <Link href={link.href} className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -108,7 +108,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {servicesLinks.map(link => (
                 <li key={link.label}>
-                  <Link href={link.href} className="hover:text-footer-accent-lime transition-colors duration-300 animated-gradient-underline-footer">{link.label}</Link>
+                  <Link href={link.href} className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -146,7 +146,7 @@ const Footer = () => {
                         <AccordionContent>
                              <ul className="space-y-3 pt-2">
                                 {exploreLinks.map(link => (
-                                    <li key={link.label}><Link href={link.href} className="hover:text-footer-accent-lime transition-colors duration-300 block py-1">{link.label}</Link></li>
+                                    <li key={link.label}><Link href={link.href} className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-110 hover:text-primary py-1">{link.label}</Link></li>
                                 ))}
                             </ul>
                         </AccordionContent>
@@ -156,7 +156,7 @@ const Footer = () => {
                         <AccordionContent>
                              <ul className="space-y-3 pt-2">
                                 {servicesLinks.map(link => (
-                                    <li key={link.label}><Link href={link.href} className="hover:text-footer-accent-lime transition-colors duration-300 block py-1">{link.label}</Link></li>
+                                    <li key={link.label}><Link href={link.href} className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-110 hover:text-primary py-1">{link.label}</Link></li>
                                 ))}
                             </ul>
                         </AccordionContent>
@@ -215,9 +215,9 @@ const Footer = () => {
         <div className="text-center mt-12 pt-8 border-t border-white/10 text-gray-400 text-sm">
           <p>&copy; {currentYear} Asif Farid & Company LLP. All Rights Reserved.</p>
           <p className="mt-2">
-            <Link href="#" className="hover:text-footer-accent-lime transition-colors">Privacy Policy</Link>
+            <Link href="#" className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-105 hover:text-primary">Privacy Policy</Link>
             <span className="mx-2">|</span>
-            <Link href="#" className="hover:text-footer-accent-lime transition-colors">Terms of Use</Link>
+            <Link href="#" className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-105 hover:text-primary">Terms of Use</Link>
           </p>
         </div>
       </div>
@@ -227,25 +227,6 @@ const Footer = () => {
         }
         .glow-on-hover:hover {
             box-shadow: 0 0 15px 3px hsl(var(--footer-accent-lime-hsl) / 0.5);
-        }
-        .animated-gradient-underline-footer {
-          position: relative;
-          padding-bottom: 2px;
-        }
-        .animated-gradient-underline-footer::after {
-          content: '';
-          position: absolute;
-          left: 0;
-          bottom: 0;
-          width: 100%;
-          height: 1px;
-          background: linear-gradient(90deg, hsl(var(--footer-accent-lime-hsl)), hsl(var(--footer-accent-teal-hsl)));
-          transform: scaleX(0);
-          transform-origin: left;
-          transition: transform 0.3s ease-out;
-        }
-        .animated-gradient-underline-footer:hover::after {
-          transform: scaleX(1);
         }
       `}</style>
     </footer>
