@@ -192,10 +192,20 @@ const Footer = () => {
             <div className="lg:col-span-2 text-center lg:text-left space-y-6">
                  <h3 className="text-xl font-headline font-bold text-footer-accent-teal">Get In Touch</h3>
                 <div className="space-y-3 text-gray-300">
-                    <p className="flex items-center justify-center lg:justify-start gap-3"><MapPin className="h-5 w-5 text-footer-accent-lime" /><span>G-8 Markaz, Islamabad, Pakistan</span></p>
+                    <p className="flex items-start justify-center lg:justify-start gap-3">
+                        <MapPin className="h-5 w-5 text-footer-accent-lime mt-1 flex-shrink-0" />
+                        <span>Office No. 10, 2nd Floor, Awan Plaza, G - 8 Markaz, Islamabad - Pakistan.</span>
+                    </p>
                     <p className="flex items-center justify-center lg:justify-start gap-3"><Phone className="h-5 w-5 text-footer-accent-lime" /><span>+92-51-6124100</span></p>
                     <p className="flex items-center justify-center lg:justify-start gap-3"><Mail className="h-5 w-5 text-footer-accent-lime" /><span>info@afcollp.com</span></p>
-                    <p className="flex items-center justify-center lg:justify-start gap-3"><Clock className="h-5 w-5 text-footer-accent-lime" /><span>Mon-Sat: 10 AM – 6 PM</span></p>
+                    <div className="flex items-start justify-center lg:justify-start gap-3">
+                        <Clock className="h-5 w-5 text-footer-accent-lime mt-1 flex-shrink-0" />
+                        <div>
+                            <p>Monday to Friday: 09:00 AM to 06:00 PM</p>
+                            <p>Saturday: 09:00 AM to 01:00 PM</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
                 </div>
                  <div className="pt-4">
                     <h4 className="text-lg font-headline font-bold text-footer-accent-teal mb-4">Connect With Us</h4>
