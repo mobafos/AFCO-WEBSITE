@@ -96,9 +96,9 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
                 ref={scrollerRef}
                 className="w-full overflow-x-auto hide-scrollbar [mask-image:linear-gradient(to_right,transparent,white_5%,white_95%,transparent)]"
             >
-                <div className="flex gap-8">
+                <div className="flex gap-4 sm:gap-8">
                     {duplicatedItems.map((item, index) => (
-                        <div key={`${item.id}-${index}`} className="flex-shrink-0 w-[300px] h-[400px] group">
+                        <div key={`${item.id}-${index}`} className="flex-shrink-0 w-[260px] h-[360px] sm:w-[300px] sm:h-[400px] group">
                            <Link href={item.url} target="_blank" rel="noopener noreferrer" className="block relative w-full h-full rounded-lg overflow-hidden shadow-lg">
                                 <Image
                                     src={item.img}
