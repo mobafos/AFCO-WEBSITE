@@ -89,7 +89,7 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
                     <span className="text-primary">Success</span>
                 </h2>
                 <p className="text-gray-300 mt-4 text-xl max-w-3xl mx-auto">
-                    A glimpse into our diverse portfolio and client achievements.
+                    Each image tells a story — explore key moments from our legal, tax, and corporate journey.
                 </p>
             </div>
             <div
