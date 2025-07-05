@@ -6,14 +6,14 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 const galleryItems = [
-  { id: '1', img: 'https://placehold.co/600x400.png', url: '#', hint: 'office building' },
-  { id: '2', img: 'https://placehold.co/400x600.png', url: '#', hint: 'legal books' },
-  { id: '3', img: 'https://placehold.co/500x350.png', url: '#', hint: 'team meeting' },
-  { id: '4', img: 'https://placehold.co/450x550.png', url: '#', hint: 'corporate handshake' },
-  { id: '5', img: 'https://placehold.co/600x450.png', url: '#', hint: 'tax documents' },
-  { id: '6', img: 'https://placehold.co/350x500.png', url: '#', hint: 'courtroom gavel' },
-  { id: '7', img: 'https://placehold.co/550x400.png', url: '#', hint: 'financial chart' },
-  { id: '8', img: 'https://placehold.co/400x500.png', url: '#', hint: 'business consultation' },
+  { id: '1', img: 'https://scontent.fisb12-1.fna.fbcdn.net/v/t39.30808-6/484845024_1038438771640404_236240695099399620_n.jpg', url: '#', hint: 'office meeting' },
+  { id: '2', img: 'https://scontent.fisb12-1.fna.fbcdn.net/v/t39.30808-6/484870326_1035183348632613_974962908880681514_n.jpg', url: '#', hint: 'group photo' },
+  { id: '3', img: 'https://scontent.fisb12-1.fna.fbcdn.net/v/t39.30808-6/484519559_1033784772105804_4705013213373777116_n.jpg', url: '#', hint: 'presentation event' },
+  { id: '4', img: 'https://scontent.fisb12-1.fna.fbcdn.net/v/t39.30808-6/484176192_1031996432284638_4030737682760964134_n.jpg', url: '#', hint: 'conference discussion' },
+  { id: '5', img: 'https://scontent.fisb12-1.fna.fbcdn.net/v/t39.30808-6/481193749_9451095261616905_7119903863436775956_n.jpg', url: '#', hint: 'team award' },
+  { id: '6', img: 'https://scontent.fisb12-1.fna.fbcdn.net/v/t39.30808-6/481898777_9506577302735367_5571073441225665194_n.jpg', url: '#', hint: 'office collaboration' },
+  { id: '7', img: 'https://scontent.fisb12-1.fna.fbcdn.net/v/t39.30808-6/484049576_1031996585617956_3383938361546897913_n.jpg', url: '#', hint: 'seminar speaker' },
+  { id: '8', img: 'https://scontent.fisb12-1.fna.fbcdn.net/v/t39.30808-6/485072791_1038440278306920_7693962305806040508_n.jpg', url: '#', hint: 'business handshake' },
 ];
 
 interface RollingGalleryProps {
@@ -84,7 +84,7 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
     <section className={cn('bg-dark-navy py-20 sm:py-28', className)}>
         <div className="container mx-auto px-4">
             <div className="text-center mb-16">
-                <h2 className="text-5xl md:text-6xl font-headline font-bold">
+                <h2 className="text-5xl md:text-6xl font-headline font-bold text-center break-words">
                     <span className="text-accent">Visual Highlights of </span>
                     <span className="text-primary">AFCO LLP</span>
                 </h2>
