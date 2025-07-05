@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -70,7 +69,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer id="contact" className="bg-footer-bg text-white font-body relative overflow-hidden pt-16">
+    <footer id="contact" className="bg-dark-navy text-white font-body relative overflow-hidden pt-16">
       <div className="container mx-auto px-6 pb-12">
         {/* Main Content Grid (Desktop) */}
         <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-12 text-sm">
@@ -83,7 +82,7 @@ const Footer = () => {
               Asif Farid & Company LLP (AFCO) — Pakistan’s trusted legal, tax, and corporate advisors building clarity, compliance, and client confidence since 1998.
             </p>
             <em className="text-gray-400 block">“Advice That Matters”</em>
-            <Button asChild variant="outline" className="border-footer-accent-lime text-footer-accent-lime hover:bg-footer-accent-lime hover:text-footer-bg font-bold glow-on-hover">
+            <Button asChild variant="outline" className="border-footer-accent-lime text-footer-accent-lime hover:bg-footer-accent-lime hover:text-dark-navy font-bold glow-on-hover">
                <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                  <FileText className="mr-2 h-4 w-4" />
                  View Company Profile
@@ -133,7 +132,7 @@ const Footer = () => {
                         Asif Farid & Company LLP (AFCO) — Pakistan’s trusted legal, tax, and corporate advisors building clarity, compliance, and client confidence since 1998.
                     </p>
                     <em className="text-gray-400 block">“Advice That Matters”</em>
-                     <Button asChild variant="outline" className="border-footer-accent-lime text-footer-accent-lime hover:bg-footer-accent-lime hover:text-footer-bg font-bold glow-on-hover">
+                     <Button asChild variant="outline" className="border-footer-accent-lime text-footer-accent-lime hover:bg-footer-accent-lime hover:text-dark-navy font-bold glow-on-hover">
                        <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                          <FileText className="mr-2 h-4 w-4" />
                          View Company Profile
@@ -202,7 +201,7 @@ const Footer = () => {
                     <h4 className="text-lg font-headline font-bold text-footer-accent-teal mb-4">Connect With Us</h4>
                      <div className="flex justify-center lg:justify-start items-center gap-4">
                         {socialLinks.map(link => (
-                            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-footer-accent-lime hover:text-footer-bg transition-all duration-300 scale-100 hover:scale-110">
+                            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-footer-accent-lime hover:text-dark-navy transition-all duration-300 scale-100 hover:scale-110">
                                 <link.icon />
                                 <span className="sr-only">{link.label}</span>
                             </a>

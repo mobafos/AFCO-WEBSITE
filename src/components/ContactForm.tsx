@@ -133,7 +133,7 @@ export function ContactForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full bg-footer-accent-lime text-footer-bg font-bold hover:bg-footer-accent-lime/90">
+        <Button type="submit" className="w-full bg-footer-accent-lime text-dark-navy font-bold hover:bg-footer-accent-lime/90">
           Send Message
           <Send className="ml-2 h-4 w-4" />
         </Button>
