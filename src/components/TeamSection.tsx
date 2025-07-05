@@ -14,19 +14,19 @@ const partners = [
     name: 'Asif Fareed',
     title: 'Senior Managing Partner',
     photoUrl: 'https://i.ibb.co/vxwYq9Nt/4.jpg',
-    description: 'Driving success through multi-disciplinary expertise.',
+    description: 'Senior Partner and expert in tax, legal, and corporate matters.',
   },
   {
     name: 'Atif Fareed',
     title: 'Partner',
     photoUrl: 'https://i.ibb.co/SDh4jygF/2.jpg',
-    description: 'Fostering client growth with strategic financial consulting.',
+    description: 'Finance-focused partner with strength in strategy and analysis.',
   },
   {
     name: 'Shazia Mushtaq',
     title: 'Partner',
     photoUrl: 'https://i.ibb.co/Fbbt4x0w/3.jpg',
-    description: 'Leading with precision in corporate and legal compliance.',
+    description: 'Partner supporting growth with an education and consulting background.',
   },
 ];
 
