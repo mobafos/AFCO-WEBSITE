@@ -92,7 +92,7 @@ const Footer = () => {
           
           {/* Column 2: Explore */}
           <div className="space-y-4">
-            <h3 className="text-lg font-headline font-bold text-footer-accent-teal">Explore</h3>
+            <h3 className="text-lg font-headline font-bold text-footer-accent-lime">Explore</h3>
             <ul className="space-y-3">
               {exploreLinks.map(link => (
                 <li key={link.label}>
@@ -104,7 +104,7 @@ const Footer = () => {
           
           {/* Column 3: Services */}
           <div className="space-y-4">
-            <h3 className="text-lg font-headline font-bold text-footer-accent-teal">Services</h3>
+            <h3 className="text-lg font-headline font-bold text-footer-accent-lime">Services</h3>
             <ul className="space-y-3">
               {servicesLinks.map(link => (
                 <li key={link.label}>
@@ -116,7 +116,7 @@ const Footer = () => {
           
           {/* Column 4: Talk to Us */}
           <div className="space-y-4">
-            <h3 className="text-lg font-headline font-bold text-footer-accent-teal text-center md:text-left">Talk to Us</h3>
+            <h3 className="text-lg font-headline font-bold text-footer-accent-lime text-center md:text-left">Talk to Us</h3>
             <ContactForm />
           </div>
         </div>
@@ -142,7 +142,7 @@ const Footer = () => {
 
                 <Accordion type="single" collapsible className="w-full">
                     <AccordionItem value="explore">
-                        <AccordionTrigger className="text-lg font-headline font-bold text-footer-accent-teal">Explore</AccordionTrigger>
+                        <AccordionTrigger className="text-lg font-headline font-bold text-footer-accent-lime">Explore</AccordionTrigger>
                         <AccordionContent>
                              <ul className="space-y-3 pt-2">
                                 {exploreLinks.map(link => (
@@ -152,7 +152,7 @@ const Footer = () => {
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="services">
-                        <AccordionTrigger className="text-lg font-headline font-bold text-footer-accent-teal">Services</AccordionTrigger>
+                        <AccordionTrigger className="text-lg font-headline font-bold text-footer-accent-lime">Services</AccordionTrigger>
                         <AccordionContent>
                              <ul className="space-y-3 pt-2">
                                 {servicesLinks.map(link => (
@@ -162,7 +162,7 @@ const Footer = () => {
                         </AccordionContent>
                     </AccordionItem>
                      <AccordionItem value="contact">
-                        <AccordionTrigger className="text-lg font-headline font-bold text-footer-accent-teal">Contact Us</AccordionTrigger>
+                        <AccordionTrigger className="text-lg font-headline font-bold text-footer-accent-lime">Contact Us</AccordionTrigger>
                         <AccordionContent>
                             <div className="pt-4">
                                 <ContactForm />
@@ -190,7 +190,7 @@ const Footer = () => {
             </div>
             {/* Contact Details & Socials */}
             <div className="lg:col-span-2 text-center lg:text-left space-y-6">
-                 <h3 className="text-xl font-headline font-bold text-footer-accent-teal">Get In Touch</h3>
+                 <h3 className="text-xl font-headline font-bold text-footer-accent-lime">Get In Touch</h3>
                 <div className="space-y-3 text-gray-300">
                     <p className="flex items-start justify-center lg:justify-start gap-3">
                         <MapPin className="h-5 w-5 text-footer-accent-lime mt-1 flex-shrink-0" />
@@ -208,7 +208,7 @@ const Footer = () => {
                     </div>
                 </div>
                  <div className="pt-4">
-                    <h4 className="text-lg font-headline font-bold text-footer-accent-teal mb-4">Connect With Us</h4>
+                    <h4 className="text-lg font-headline font-bold text-footer-accent-lime mb-4">Connect With Us</h4>
                      <div className="flex justify-center lg:justify-start items-center gap-4">
                         {socialLinks.map(link => (
                             <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-footer-accent-lime hover:text-dark-navy transition-all duration-300 scale-100 hover:scale-110">
