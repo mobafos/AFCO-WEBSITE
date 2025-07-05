@@ -8,7 +8,7 @@ const partners = [
     name: 'M. Farid Khan (Late)',
     title: 'Founder & Principal Partner',
     photoUrl: 'https://i.ibb.co/4ZkHG2sB/1.jpg',
-    description: 'A legacy of trust, built on integrity and excellence.',
+    description: 'Founder of AFCO, known for his integrity and visionary leadership.',
   },
   {
     name: 'Asif Fareed',
