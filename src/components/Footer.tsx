@@ -104,7 +104,7 @@ const Footer = () => {
           </div>
           
           {/* Column 3: Services */}
-          <div className="space-y-4 lg:-ml-[55px]">
+          <div className="space-y-4 lg:-ml-[65px]">
             <h3 className="text-lg font-headline font-bold text-primary">Services</h3>
             <ul className="space-y-3">
               {servicesLinks.map(link => (
