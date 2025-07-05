@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Linkedin, Facebook, Instagram } from 'lucide-react';
+import { Linkedin, Facebook, Instagram, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // Reusing icons from SideInfoPanel for consistency
@@ -33,6 +33,11 @@ const ShareIcon = () => (
 );
 
 const socialLinks = [
+  {
+    href: 'https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing',
+    icon: FileText,
+    label: 'Company Profile',
+  },
   {
     href: 'https://api.whatsapp.com/send/?phone=92516124100&text=Greetings%2C+and+thank+you+for+contacting+Asif+Farid+and+Company+LLP.+How+may+we+assist+you+today%3F%0A%0AKindly+share+your+inquiry+and+one+of+our+experts+will+respond+promptly+during+our+business+hours%2C+messages+received+in+off+hours+will+be+responded+on+next+working+day.+%0A%0AWe+are+committed+to+providing+you+with+exceptional+support.&type=phone_number&app_absent=0',
     icon: WhatsAppIcon,
