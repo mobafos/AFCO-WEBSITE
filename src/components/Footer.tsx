@@ -178,7 +178,7 @@ const Footer = () => {
             {/* Map */}
             <div className="lg:col-span-3">
                  <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3319.554031697274!2d73.05382937552554!3d33.69530497329384!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbf7a9094017b%3A0x6a0f1c3a64731853!2sAsif%20Farid%20%26%20Co.%20LLP!5e0!3m2!1sen!2s!4v1720619028889!5m2!1sen!2s"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3319.358424629918!2d73.0491761!3d33.6996732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfc9d1457283%3A0x7976c2572227f418!2sAsif%20Farid%20%26%20Company%20LLP%20(Tax%20Practitioners%2C%20Legal%20%26%20Corporate%20Advisors)!5e0!3m2!1sen!2s!4v1751719198275!5m2!1sen!2s"
                     width="100%" 
                     height="300" 
                     style={{ border: 0, borderRadius: '14px', boxShadow: '0px 0px 20px rgba(127, 255, 0, 0.15)' }} 
