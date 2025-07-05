@@ -85,8 +85,8 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
         <div className="container mx-auto px-4">
             <div className="text-center mb-16">
                 <h2 className="text-5xl md:text-6xl font-headline font-bold">
-                    <span className="text-accent">Showcasing Our </span>
-                    <span className="text-primary">Success</span>
+                    <span className="text-accent">Visual Highlights of </span>
+                    <span className="text-primary">AFCO LLP</span>
                 </h2>
                 <p className="text-gray-300 mt-4 text-xl max-w-3xl mx-auto">
                     Each image tells a story — explore key moments from our legal, tax, and corporate journey.
