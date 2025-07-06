@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useMemo } from 'react';
@@ -15,11 +16,11 @@ const icons = {
 };
 
 const services = [
-  { title: 'Taxation Services', description: 'We provide end-to-end solutions in direct and indirect taxation, from planning to compliance and representation.', icon: 'Receipt', category: 'Tax', imageSrc: 'https://images.pexels.com/photos/6863176/pexels-photo-6863176.jpeg' },
-  { title: 'Corporate & Legal Advisory', description: 'We handle company formation, SECP compliance, legal drafting, and corporate restructuring for all business types.', icon: 'Scale', category: 'Legal', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/5e4a527d-a347-42f3-a491-d4c91cd3e2ea/segments/2:4:1/Flux_Dev_Create_an_ultrarealistic_image_of_a_clean_modern_offi_1.jpg' },
-  { title: 'Financial & Accounting', description: 'We offer bookkeeping, reporting, financial planning, and control support to enable informed business decisions.', icon: 'Calculator', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/5ce4898a-f255-45b6-9082-58d437a5f56a/segments/2:4:1/Flux_Dev_Generate_an_ultrarealistic_image_of_a_highend_workspa_1.jpg', imageObjectPosition: 'left' },
-  { title: 'HR & Organizational Consulting', description: 'We conduct HR audits, design policies, implement MIS, and support staff development to enhance workforce efficiency.', icon: 'Users', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/8e9a5c90-d461-4bb2-88ab-b7bfe9b30234/segments/2:4:1/Flux_Dev_Create_a_hyperrealistic_image_of_a_modern_meeting_tab_1.jpg' },
-  { title: 'Capacity Building & Trainings', description: 'We lead nationwide trainings on taxation, e-filing, compliance, and business growth with top institutions.', icon: 'Presentation', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/05df61d1-492f-4609-b556-217b3e2fe255/segments/2:4:1/Flux_Dev_Create_an_ultrarealistic_image_of_an_interactive_trai_1.jpg' },
+  { title: 'Taxation Services', id: 'taxation-services', description: 'We provide end-to-end solutions in direct and indirect taxation, from planning to compliance and representation.', icon: 'Receipt', category: 'Tax', imageSrc: 'https://images.pexels.com/photos/6863176/pexels-photo-6863176.jpeg' },
+  { title: 'Corporate & Legal Advisory', id: 'corporate-advisory', description: 'We handle company formation, SECP compliance, legal drafting, and corporate restructuring for all business types.', icon: 'Scale', category: 'Legal', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/5e4a527d-a347-42f3-a491-d4c91cd3e2ea/segments/2:4:1/Flux_Dev_Create_an_ultrarealistic_image_of_a_clean_modern_offi_1.jpg' },
+  { title: 'Financial & Accounting', id: 'bookkeeping-accounting', description: 'We offer bookkeeping, reporting, financial planning, and control support to enable informed business decisions.', icon: 'Calculator', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/5ce4898a-f255-45b6-9082-58d437a5f56a/segments/2:4:1/Flux_Dev_Generate_an_ultrarealistic_image_of_a_highend_workspa_1.jpg', imageObjectPosition: 'left' },
+  { title: 'HR & Organizational Consulting', id: 'human-resource-consultancy', description: 'We conduct HR audits, design policies, implement MIS, and support staff development to enhance workforce efficiency.', icon: 'Users', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/8e9a5c90-d461-4bb2-88ab-b7bfe9b30234/segments/2:4:1/Flux_Dev_Create_a_hyperrealistic_image_of_a_modern_meeting_tab_1.jpg' },
+  { title: 'Capacity Building & Trainings', id: 'trainings-courses', description: 'We lead nationwide trainings on taxation, e-filing, compliance, and business growth with top institutions.', icon: 'Presentation', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/05df61d1-492f-4609-b556-217b3e2fe255/segments/2:4:1/Flux_Dev_Create_an_ultrarealistic_image_of_an_interactive_trai_1.jpg' },
 ];
 
 const ServicesSection = () => {
@@ -91,8 +92,8 @@ const ServicesSection = () => {
           {filteredServices.map((service) => {
              const Icon = icons[service.icon as keyof typeof icons];
              return (
+               <Link key={service.title} href={`/services#${service.id}`} className="block">
                 <TiltedCard
-                    key={service.title}
                     containerWidth="350px"
                     imageSrc={(service as any).imageSrc}
                     imageObjectPosition={(service as any).imageObjectPosition}
@@ -102,9 +103,9 @@ const ServicesSection = () => {
                         <p className="mb-6 max-w-xs text-sm md:text-base text-white">
                         {service.description}
                         </p>
-                        <a href="#" className="inline-block text-white font-bold mt-auto text-sm md:text-base transition-colors duration-300 hover:underline">
+                        <span className="inline-block text-white font-bold mt-auto text-sm md:text-base transition-colors duration-300 hover:underline">
                         Learn More &gt;
-                        </a>
+                        </span>
                     </div>
                     }
                 >
@@ -120,6 +121,7 @@ const ServicesSection = () => {
                       </div>
                     )}
                 </TiltedCard>
+              </Link>
              )
           })}
         </div>

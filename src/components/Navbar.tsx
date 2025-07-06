@@ -1,10 +1,11 @@
+
 'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet';
-import { Menu, Home, Briefcase, Users, Info, Mail, Linkedin, Facebook, Instagram } from 'lucide-react';
+import { Menu, Home, Briefcase, Users, Info, Mail, Linkedin, Facebook, Instagram, FileText } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -43,8 +44,8 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { href: '#', label: 'Home', icon: Home },
-    { href: '#services', label: 'Services', icon: Briefcase },
+    { href: '/', label: 'Home', icon: Home },
+    { href: '/services', label: 'Services', icon: Briefcase },
     { href: '#about', label: 'About', icon: Info },
     { href: '#team', label: 'Team', icon: Users },
     { href: '#contact', label: 'Contact', icon: Mail },
@@ -102,7 +103,25 @@ const Navbar = () => {
 
 
         {/* Right Side: CTA Button and Mobile Menu */}
-        <div className="flex-1 flex items-center justify-end">
+        <div className="flex-1 flex items-center justify-end gap-2">
+            <a
+              href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn("hidden lg:inline-flex", isScrolled && "mr-2")}
+            >
+              <Button
+                size={isScrolled ? 'default' : 'lg'}
+                variant="outline"
+                className={cn(
+                  'font-bold text-sm transition-all duration-300 ease-in-out border-primary text-primary',
+                  'hover:scale-110 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_15px_5px_hsl(var(--primary)/0.4)]'
+                )}
+              >
+                 <FileText className="mr-2 h-4 w-4" />
+                Company Profile
+              </Button>
+            </a>
             <Link href="#contact" className={cn("hidden lg:inline-flex", isScrolled && "mr-8")}>
               <Button
                 size={isScrolled ? "default" : "lg"}

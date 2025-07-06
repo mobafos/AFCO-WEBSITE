@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -39,19 +40,19 @@ const WhatsAppIcon = () => (
 
 
 const exploreLinks = [
-  { href: '#', label: 'Home' },
-  { href: '#services', label: 'Services' },
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
   { href: '#about', label: 'About' },
   { href: '#team', label: 'Team' },
   { href: '#contact', label: 'Contact' },
 ];
 
 const servicesLinks = [
-  { href: '#services', label: 'Taxation Services' },
-  { href: '#services', label: 'Corporate & Legal Advisory' },
-  { href: '#services', label: 'HR & Organizational Consulting' },
-  { href: '#services', label: 'Financial & Accounting' },
-  { href: '#services', label: 'Capacity Building & Trainings' },
+  { href: '/services#taxation-services', label: 'Taxation Services' },
+  { href: '/services#corporate-advisory', label: 'Corporate & Legal Advisory' },
+  { href: '/services#human-resource-consultancy', label: 'HR & Organizational Consulting' },
+  { href: '/services#financial-management-consultancy', label: 'Financial & Accounting' },
+  { href: '/services#trainings-courses', label: 'Capacity Building & Trainings' },
 ];
 
 const socialLinks = [
