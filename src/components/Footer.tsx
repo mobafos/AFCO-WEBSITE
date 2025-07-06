@@ -72,61 +72,64 @@ const Footer = () => {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 h-1.5 w-32 bg-primary rounded-b-lg shadow-[0_0_15px_3px_hsl(var(--primary)/0.4)]"></div>
       <div className="container mx-auto px-6 pb-12">
         {/* Main Content Grid (Desktop) */}
-        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-12 gap-8 text-base">
-          {/* Column 1: Brand & Action */}
-          <div className="space-y-6 lg:col-span-3">
-            <Link href="/" className="inline-block">
-              <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={180} height={180} />
-            </Link>
-            <p className="text-gray-300 leading-relaxed">
-              Asif Farid & Company LLP (AFCO) — Pakistan’s trusted legal, tax, and corporate advisors building clarity, compliance, and client confidence since 1998.
-            </p>
-            <em className="text-gray-400 block">“Advice That Matters”</em>
-            <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold glow-on-hover">
-               <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-                 <FileText className="mr-2 h-4 w-4" />
-                 View Company Profile
-               </a>
-            </Button>
+        <div className="hidden md:grid md:grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12 text-base">
+          {/* LEFT SIDE: Info and Links */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            {/* Column 1: Brand & Action */}
+            <div className="space-y-6">
+              <Link href="/" className="inline-block">
+                <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={180} height={180} />
+              </Link>
+              <p className="text-gray-300 leading-relaxed">
+                Asif Farid & Company LLP (AFCO) — Pakistan’s trusted legal, tax, and corporate advisors building clarity, compliance, and client confidence since 1998.
+              </p>
+              <em className="text-gray-400 block">“Advice That Matters”</em>
+              <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold glow-on-hover">
+                 <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                   <FileText className="mr-2 h-4 w-4" />
+                   View Company Profile
+                 </a>
+              </Button>
+            </div>
+            
+            {/* Combined Links Column */}
+            <div className="flex flex-col gap-y-8">
+                {/* Explore */}
+                <div className="space-y-4">
+                  <h3 className="text-xl font-headline font-bold text-primary">Explore</h3>
+                  <ul className="space-y-3">
+                    {exploreLinks.map(link => (
+                      <li key={link.label}>
+                        <Link href={link.href} className="animated-gradient-underline inline-block text-lg transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                
+                {/* Services */}
+                <div className="space-y-4">
+                  <h3 className="text-xl font-headline font-bold text-primary">Services</h3>
+                  <ul className="space-y-3">
+                    {servicesLinks.map(link => (
+                      <li key={link.label}>
+                        <Link href={link.href} className="animated-gradient-underline inline-block text-lg transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+            </div>
           </div>
           
-          {/* Combined Links Column */}
-          <div className="lg:col-span-3 flex flex-col sm:flex-row lg:gap-8">
-              {/* Explore */}
-              <div className="space-y-4 flex-1">
-                <h3 className="text-xl font-headline font-bold text-primary">Explore</h3>
-                <ul className="space-y-3">
-                  {exploreLinks.map(link => (
-                    <li key={link.label}>
-                      <Link href={link.href} className="animated-gradient-underline inline-block text-lg transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              
-              {/* Services */}
-              <div className="space-y-4 flex-1">
-                <h3 className="text-xl font-headline font-bold text-primary">Services</h3>
-                <ul className="space-y-3">
-                  {servicesLinks.map(link => (
-                    <li key={link.label}>
-                      <Link href={link.href} className="animated-gradient-underline inline-block text-lg transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-          </div>
-          
-          {/* Column 4: Talk to Us */}
-          <div className="space-y-4 lg:col-span-6">
-            <h3 className="text-lg font-headline font-bold text-primary text-center md:text-left">Talk to Us</h3>
+          {/* RIGHT SIDE: Talk to Us */}
+          <div className="space-y-4">
+            <h3 className="text-xl font-headline font-bold text-primary text-center lg:text-left">Talk to Us</h3>
             <ContactForm />
           </div>
         </div>
         
         {/* Accordion Layout (Mobile) */}
         <div className="md:hidden">
-            <div className="space-y-8">
+            <div className="space-y-12">
                 <div className="space-y-6 text-center">
                     <Link href="/" className="inline-block">
                         <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={180} height={180} />
@@ -164,15 +167,11 @@ const Footer = () => {
                             </ul>
                         </AccordionContent>
                     </AccordionItem>
-                     <AccordionItem value="contact">
-                        <AccordionTrigger className="text-lg font-headline font-bold text-primary">Contact Us</AccordionTrigger>
-                        <AccordionContent>
-                            <div className="pt-4">
-                                <ContactForm />
-                            </div>
-                        </AccordionContent>
-                    </AccordionItem>
                 </Accordion>
+                <div className="space-y-4">
+                  <h3 className="text-xl font-headline font-bold text-primary text-center">Talk to Us</h3>
+                  <ContactForm />
+                </div>
             </div>
         </div>
 
