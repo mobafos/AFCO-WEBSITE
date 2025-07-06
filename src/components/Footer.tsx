@@ -69,6 +69,7 @@ const Footer = () => {
 
   return (
     <footer id="contact" className="bg-dark-navy text-white font-body relative overflow-hidden pt-16">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 h-1.5 w-32 bg-primary rounded-b-lg shadow-[0_0_15px_3px_hsl(var(--primary)/0.4)]"></div>
       <div className="container mx-auto px-6 pb-12">
         {/* Main Content Grid (Desktop) */}
         <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-12 gap-8 text-base">
@@ -90,14 +91,14 @@ const Footer = () => {
           </div>
           
           {/* Combined Links Column */}
-          <div className="lg:col-span-3 flex flex-col sm:flex-row gap-8">
+          <div className="lg:col-span-3 flex flex-col sm:flex-row lg:gap-8">
               {/* Explore */}
               <div className="space-y-4 flex-1">
-                <h3 className="text-lg font-headline font-bold text-primary">Explore</h3>
-                <ul className="space-y-2">
+                <h3 className="text-xl font-headline font-bold text-primary">Explore</h3>
+                <ul className="space-y-3">
                   {exploreLinks.map(link => (
                     <li key={link.label}>
-                      <Link href={link.href} className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
+                      <Link href={link.href} className="animated-gradient-underline inline-block text-lg transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
                     </li>
                   ))}
                 </ul>
@@ -105,11 +106,11 @@ const Footer = () => {
               
               {/* Services */}
               <div className="space-y-4 flex-1">
-                <h3 className="text-lg font-headline font-bold text-primary">Services</h3>
-                <ul className="space-y-2">
+                <h3 className="text-xl font-headline font-bold text-primary">Services</h3>
+                <ul className="space-y-3">
                   {servicesLinks.map(link => (
                     <li key={link.label}>
-                      <Link href={link.href} className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
+                      <Link href={link.href} className="animated-gradient-underline inline-block text-lg transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
                     </li>
                   ))}
                 </ul>
