@@ -68,9 +68,8 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer id="contact" className="bg-dark-navy text-white font-body relative overflow-hidden pt-16">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 h-1.5 w-32 bg-primary rounded-b-lg shadow-[0_0_15px_3px_hsl(var(--primary)/0.4)]"></div>
-      <div className="container mx-auto px-6 pb-12">
+    <footer id="contact" className="bg-dark-navy text-white font-body relative overflow-hidden border-t border-white/10">
+      <div className="container mx-auto px-6 pt-16 pb-12">
         {/* Main Content Grid (Desktop) */}
         <div className="hidden md:grid md:grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12 text-base">
           {/* LEFT SIDE: Info and Links */}
