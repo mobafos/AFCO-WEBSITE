@@ -71,9 +71,9 @@ const Footer = () => {
     <footer id="contact" className="bg-dark-navy text-white font-body relative overflow-hidden pt-16">
       <div className="container mx-auto px-6 pb-12">
         {/* Main Content Grid (Desktop) */}
-        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-12 gap-8 text-sm">
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-12 gap-8 text-base">
           {/* Column 1: Brand & Action */}
-          <div className="space-y-6 lg:col-span-2">
+          <div className="space-y-6 lg:col-span-3">
             <Link href="/" className="inline-block">
               <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={180} height={180} />
             </Link>
@@ -89,28 +89,31 @@ const Footer = () => {
             </Button>
           </div>
           
-          {/* Column 2: Explore */}
-          <div className="space-y-4 lg:col-span-2">
-            <h3 className="text-lg font-headline font-bold text-primary">Explore</h3>
-            <ul className="space-y-3">
-              {exploreLinks.map(link => (
-                <li key={link.label}>
-                  <Link href={link.href} className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          
-          {/* Column 3: Services */}
-          <div className="space-y-4 lg:col-span-2">
-            <h3 className="text-lg font-headline font-bold text-primary">Services</h3>
-            <ul className="space-y-3">
-              {servicesLinks.map(link => (
-                <li key={link.label}>
-                  <Link href={link.href} className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
-                </li>
-              ))}
-            </ul>
+          {/* Combined Links Column */}
+          <div className="lg:col-span-3 flex flex-col sm:flex-row gap-8">
+              {/* Explore */}
+              <div className="space-y-4 flex-1">
+                <h3 className="text-lg font-headline font-bold text-primary">Explore</h3>
+                <ul className="space-y-2">
+                  {exploreLinks.map(link => (
+                    <li key={link.label}>
+                      <Link href={link.href} className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              
+              {/* Services */}
+              <div className="space-y-4 flex-1">
+                <h3 className="text-lg font-headline font-bold text-primary">Services</h3>
+                <ul className="space-y-2">
+                  {servicesLinks.map(link => (
+                    <li key={link.label}>
+                      <Link href={link.href} className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
           </div>
           
           {/* Column 4: Talk to Us */}
