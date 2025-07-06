@@ -71,9 +71,9 @@ const Footer = () => {
     <footer id="contact" className="bg-dark-navy text-white font-body relative overflow-hidden pt-16">
       <div className="container mx-auto px-6 pb-12">
         {/* Main Content Grid (Desktop) */}
-        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-8 gap-8 text-sm">
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-12 gap-8 text-sm">
           {/* Column 1: Brand & Action */}
-          <div className="space-y-6 lg:col-span-2">
+          <div className="space-y-6 lg:col-span-3">
             <Link href="/" className="inline-block">
               <Image src="https://i.ibb.co/VYXPZ921/Untitled-design.png" alt="AFCO Logo" width={180} height={180} />
             </Link>
@@ -90,7 +90,7 @@ const Footer = () => {
           </div>
           
           {/* Column 2: Explore */}
-          <div className="space-y-4 lg:col-span-1">
+          <div className="space-y-4 lg:col-span-2">
             <h3 className="text-lg font-headline font-bold text-primary">Explore</h3>
             <ul className="space-y-3">
               {exploreLinks.map(link => (
@@ -114,7 +114,7 @@ const Footer = () => {
           </div>
           
           {/* Column 4: Talk to Us */}
-          <div className="space-y-4 lg:col-span-3">
+          <div className="space-y-4 lg:col-span-5">
             <h3 className="text-lg font-headline font-bold text-primary text-center md:text-left">Talk to Us</h3>
             <ContactForm />
           </div>
