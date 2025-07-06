@@ -143,7 +143,7 @@ export function ContactForm() {
               <FormControl>
                 <Textarea
                   placeholder="Your Message"
-                  className="resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[160px]"
+                  className="resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[260px]"
                   {...field}
                 />
               </FormControl>
