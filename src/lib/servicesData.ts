@@ -54,11 +54,12 @@ export const servicesData: Service[] = [
     description: 'Our Corporate Advisory Services support the formation and management of Private/Public Companies, NGOs, Foundations, and Business Associations. We handle company liquidation, SECP compliance, legal and secretarial filings, and the registration/modification of charges, ensuring complete corporate structuring and regulatory support.',
     tagline: "Your trusted partner in corporate governance and compliance.",
     details: [
-        { title: 'Company Incorporation', description: 'Handling formation for Private, Public, NGO, and Foundations.' },
-        { title: 'SECP Compliance', description: 'Managing all regulatory filings and compliance with the SECP.' },
-        { title: 'Legal Advisory', description: 'Providing expert legal opinions and guidance.' },
-        { title: 'Secretarial Filings', description: 'Overseeing all necessary secretarial and corporate records.' },
-        { title: 'Liquidation & Winding Up', description: 'Guiding companies through dissolution processes.' },
+        { title: 'Company Formation & Structuring', description: 'Setting up Private/Public Companies, NGOs, Foundations (with/without shareholding), and Business Associations.' },
+        { title: 'Liquidation & Winding Up', description: 'Guiding all types of companies through liquidation and winding up, including all regulatory formalities.' },
+        { title: 'SECP Representation', description: 'Serving as authorized representatives before the Securities & Exchange Commission of Pakistan (SECP).' },
+        { title: 'Corporate & Secretarial Support', description: 'Providing technical advice, document drafting/vetting, and serving as Company Secretary or Legal Advisor.' },
+        { title: 'Statutory Filings', description: 'Preparation and submission of statutory forms and returns to the SECP as required by the Companies Ordinance.' },
+        { title: 'Charge & Document Filings', description: 'Drafting and filing documents for registration/modification of charges and other legal formalities.' },
     ],
     benefits: [
         "Establish your business on a solid legal foundation.",
