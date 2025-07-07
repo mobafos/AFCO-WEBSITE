@@ -19,7 +19,7 @@ export const teamData: TeamMember[] = [
   {
     name: 'Asif Fareed',
     title: 'Senior Managing Partner',
-    description: 'Advocate High Court & SECP-registered intermediary. Specializes in tax law, litigation, corporate training. CMA (Finalist), CA (Articles), MBA (Finance), LLB.',
+    description: 'Adv High Court and SECP-registered intermediary. He is an expert in tax planning, tax returns, compliance with tax notices, and litigation before IRO, CIR, CIR (Appeals), ATIR, and High Court. A certified corporate trainer in Income Tax, Sales Tax, and Withholding Tax, he holds CMA (Finalist), CA (Articles), MBA (Finance), and LLB degrees. He is also the Chairman of the Tax Bar Committee at IHCBA and former Secretary of RITBA.',
     photoUrl: 'https://i.ibb.co/vxwYq9Nt/4.jpg',
     category: 'leadership',
   },
