@@ -9,7 +9,7 @@ import StatItem from '../StatItem';
 const AboutHero = () => {
   const headline1 = "About Asif Farid & Company LLP (AFCO) – Pakistan’s Most Trusted Tax, Legal & Corporate Advisors".split(" ");
   const headline2 = "25+ Years of Trust, 5000+ Clients, and a Legacy Built Since 1998".split(" ");
-  const signatureText = "Founded by M. Farid Khan (Late), Built on relationships, not just revenue.".split("");
+  const signatureText = "Founded by M. Farid Khan (Late), Built on relationships, not just revenue.".split(" ");
 
   const FADE_UP_VARIANT = {
     hidden: { opacity: 0, y: 20 },
@@ -92,11 +92,11 @@ const AboutHero = () => {
           className="font-script text-2xl md:text-3xl text-gray-300 mb-12"
           initial="hidden"
           animate="visible"
-          transition={{ staggerChildren: 0.02, delayChildren: 1.2 }}
+          transition={{ staggerChildren: 0.05, delayChildren: 1.2 }}
         >
-          {signatureText.map((char, i) => (
-            <motion.span key={i} variants={FADE_UP_VARIANT} className="inline-block">
-              {char === " " ? " " : char}
+          {signatureText.map((word, i) => (
+            <motion.span key={i} variants={FADE_UP_VARIANT} className="inline-block mr-2">
+              {word}
             </motion.span>
           ))}
         </motion.p>
