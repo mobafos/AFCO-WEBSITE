@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useEffect, useRef, useCallback } from 'react';
@@ -49,12 +48,11 @@ const trainingServices = [
 ];
 
 const collaborations = [
-  { name: 'SMEDA', logo: 'https://i.postimg.cc/k4zJ5gTf/smeda-logo.png' },
-  { name: 'USAID', logo: 'https://i.postimg.cc/9MXdZ7dM/usaid-logo.png' },
-  { name: 'ICCI', logo: 'https://i.postimg.cc/W3dKfYhN/icci-logo.png' },
-  { name: 'RCCI', logo: 'https://i.postimg.cc/T3yQYtN8/rcci-logo.png' },
-  { name: 'CNFA', logo: 'https://i.postimg.cc/fyC7pCjM/cnfa-logo.png' },
-  { name: 'NBDP', logo: 'https://i.postimg.cc/j2t7bXYP/nbdp-logo.png' },
+  { name: 'Collaborator 1', logo: 'https://i.ibb.co/TpDcnFy/1.png' },
+  { name: 'Collaborator 2', logo: 'https://i.ibb.co/G3MbqBcM/2.png' },
+  { name: 'Collaborator 3', logo: 'https://i.ibb.co/TBQmbKgf/3.png' },
+  { name: 'Collaborator 4', logo: 'https://i.ibb.co/6cM8wp62/4.png' },
+  { name: 'Collaborator 5', logo: 'https://i.ibb.co/GQ77rX1B/5.png' },
 ];
 
 const CollaborationsCarousel = () => {
@@ -104,8 +102,8 @@ const CollaborationsCarousel = () => {
             <Image
               src={item.logo}
               alt={`${item.name} logo`}
-              width={150}
-              height={80}
+              width={200}
+              height={100}
               className="object-contain filter grayscale hover:grayscale-0 contrast-125 hover:contrast-100 transition-all duration-300"
               data-ai-hint="logo company"
             />
