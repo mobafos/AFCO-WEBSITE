@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { FileText, Users, FileCheck, CalendarDays, Briefcase } from 'lucide-react';
+import { FileText, Users, CalendarDays, Briefcase, Calculator, Scale, BarChart, CheckCircle2, ArrowDown, DollarSign } from 'lucide-react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -12,7 +12,6 @@ import ScrollToTopButton from '@/components/ScrollToTopButton';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import { servicesData } from '@/lib/servicesData';
 import TimelineCard from '@/components/TimelineCard';
-import Typewriter from '@/components/Typewriter';
 
 // Custom hook to detect when an element is visible on screen
 const useIntersectionObserver = (
@@ -79,65 +78,92 @@ const AnimatedCounter = ({ value, duration = 2000 }: { value: number; duration?:
 export default function ServicesPage() {
     const stats = [
         { icon: Users, value: 5000, suffix: '+', label: 'Satisfied Clients' },
-        { icon: FileCheck, value: 1000, suffix: '+', label: 'Successful Cases' },
-        { icon: CalendarDays, value: 25, suffix: '+', label: 'Years in Practice' },
+        { icon: CheckCircle2, value: 1000, suffix: '+', label: 'Successful Cases' },
+        { icon: CalendarDays, value: 25, suffix: '+', label: 'Years of Practice' },
     ];
+
+    const floatingIcons = [
+      { icon: Scale, className: 'absolute top-[10%] left-[5%] h-16 w-16 text-white/5 animate-float-1' },
+      { icon: Calculator, className: 'absolute top-[20%] right-[10%] h-12 w-12 text-white/5 animate-float-2' },
+      { icon: Briefcase, className: 'absolute bottom-[15%] left-[15%] h-14 w-14 text-white/5 animate-float-3' },
+      { icon: DollarSign, className: 'absolute bottom-[25%] right-[20%] h-10 w-10 text-white/5 animate-float-1' },
+      { icon: BarChart, className: 'absolute top-[50%] left-[20%] h-12 w-12 text-white/5 animate-float-2' },
+      { icon: FileText, className: 'absolute top-[60%] right-[5%] h-16 w-16 text-white/5 animate-float-3' },
+    ];
+
 
   return (
     <div className="bg-dark-navy text-white">
       <Navbar />
       <main className="flex flex-col">
         {/* Hero Section */}
-        <section className="relative bg-dark-navy text-white pt-32 pb-20 md:pt-48 md:pb-28 text-center overflow-hidden">
-          <div className="absolute inset-0 bg-grid-white/[0.05] z-0" />
-          <div className="absolute inset-0 bg-gradient-to-b from-dark-navy via-dark-navy/80 to-dark-navy z-0" />
-          
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-4xl mx-auto">
-              <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-                  <h1 className="text-5xl md:text-6xl font-headline font-bold mb-4">
-                    Explore Our Services
-                  </h1>
-                  <div className="text-primary text-3xl md:text-4xl font-bold h-12 mb-6">
-                    <Typewriter words={['Legal', 'Tax', 'Corporate', 'Compliance', 'Strategy']} />
-                  </div>
-                  <p className="mt-4 text-lg text-gray-300 max-w-3xl mx-auto">
-                    AFCO LLP offers expert Taxation, Legal, HR, and Corporate Consultancy Services — Trusted by 5,000+ Clients Since 1998.
-                  </p>
-              </div>
-            
-              {/* Animated Stat Bar */}
-              <div className="mt-12 mb-12 max-w-4xl mx-auto opacity-0 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                  <div className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-12">
-                      {stats.map((stat, index) => (
-                          <div key={index} className="flex items-center gap-3">
-                              <stat.icon className="h-10 w-10 text-primary" />
-                              <div>
-                                  <p className="text-3xl font-bold text-white text-left">
-                                      <AnimatedCounter value={stat.value} />{stat.suffix}
-                                  </p>
-                                  <p className="text-sm text-gray-400 text-left">{stat.label}</p>
-                              </div>
-                          </div>
-                      ))}
-                  </div>
-              </div>
+        <section className="relative h-screen w-full flex flex-col justify-center items-center text-center overflow-hidden">
+            <video
+              src="https://videos.pexels.com/video-files/4417681/4417681-hd_1920_1080_30fps.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster="https://placehold.co/1920x1080.png"
+              className="absolute top-0 left-0 w-full h-full object-cover -z-20"
+            />
+            <div className="absolute inset-0 bg-dark-navy/60 -z-10" />
 
-              <div className="flex flex-col sm:flex-row justify-center items-center gap-4 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-                <Button asChild size="lg" className="btn-pulse-rounded group sh02 bg-primary text-primary-foreground hover:bg-dark-navy hover:text-primary font-bold text-lg py-4 px-8 rounded-md shadow-lg w-full sm:w-auto transition-colors">
-                  <Link href="#services-timeline">
-                    <Briefcase className="mr-2 h-5 w-5" /> View All Services
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold text-lg py-4 px-8 w-full sm:w-auto glow-on-hover">
-                   <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-                     <FileText className="mr-2 h-5 w-5" /> Download Company Profile
-                   </a>
-                </Button>
+            {/* Floating SVG Elements */}
+            <div className="absolute inset-0 -z-10 hidden md:block">
+              {floatingIcons.map((item, index) => {
+                const Icon = item.icon;
+                return <Icon key={index} className={item.className} />;
+              })}
+            </div>
+
+            <div className="container mx-auto px-4 relative z-10">
+              <div className="max-w-4xl mx-auto">
+                <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+                  <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4">
+                    Explore Expert Services That Empower Your Business
+                  </h1>
+                  <p className="mt-4 text-lg text-gray-300 max-w-3xl mx-auto">
+                    AFCO LLP delivers trusted legal, tax, HR, and corporate consultancy solutions — relied on by 5,000+ clients since 1998.
+                  </p>
+                </div>
+              
+                {/* Animated Stat Bar */}
+                <div className="mt-12 mb-12 max-w-4xl mx-auto opacity-0 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+                    <div className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-12">
+                        {stats.map((stat, index) => (
+                            <div key={index} className="flex items-center gap-3">
+                                <stat.icon className="h-10 w-10 text-primary" />
+                                <div>
+                                    <p className="text-3xl font-bold text-white text-left">
+                                        <AnimatedCounter value={stat.value} />{stat.suffix}
+                                    </p>
+                                    <p className="text-sm text-gray-400 text-left">{stat.label}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row justify-center items-center gap-4 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+                  <Button asChild size="lg" className="btn-pulse-rounded group sh02 bg-primary text-primary-foreground hover:bg-dark-navy hover:text-primary font-bold text-lg py-4 px-8 rounded-md shadow-lg w-full sm:w-auto transition-colors">
+                    <Link href="#contact">Contact Us</Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold text-lg py-4 px-8 w-full sm:w-auto glow-on-hover">
+                     <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                       <FileText className="mr-2 h-5 w-5" /> Company Profile
+                     </a>
+                  </Button>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="absolute bottom-[-1px] left-0 right-0 h-32 bg-gradient-to-t from-dark-navy to-transparent pointer-events-none" />
+
+             {/* Scroll Down Arrow */}
+             <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 opacity-0 animate-fade-in-up" style={{ animationDelay: '1s' }}>
+              <a href="#services-timeline" aria-label="Scroll down">
+                <ArrowDown className="h-8 w-8 text-white animate-bounce" />
+              </a>
+            </div>
         </section>
 
         {/* Main Content Section */}
@@ -187,3 +213,4 @@ export default function ServicesPage() {
     </div>
   );
 }
+

@@ -163,6 +163,18 @@ export default {
             'from': { opacity: '1', transform: 'translateY(0) scale(1)' },
             'to': { opacity: '0', transform: 'translateY(-10px) scale(0.98)' },
         },
+        'float-1': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(-20px) rotate(10deg)' },
+        },
+        'float-2': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(-30px) rotate(-8deg)' },
+        },
+        'float-3': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(25px) rotate(15deg)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -176,6 +188,9 @@ export default {
         'timeline-growth': 'timeline-growth 2s ease-out forwards',
         'dropdown-in': 'dropdown-in 0.3s ease-out',
         'dropdown-out': 'dropdown-out 0.2s ease-in',
+        'float-1': 'float-1 12s ease-in-out infinite',
+        'float-2': 'float-2 15s ease-in-out infinite',
+        'float-3': 'float-3 10s ease-in-out infinite',
       },
       letterSpacing: {
         '2px': '2px',
@@ -185,3 +200,4 @@ export default {
   },
   plugins: [require('tailwindcss-animate')],
 } satisfies Config;
+
