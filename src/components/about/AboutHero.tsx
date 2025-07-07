@@ -2,39 +2,17 @@
 
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Download, FileText, Calculator, Briefcase, Scale } from 'lucide-react';
+import { Download, Briefcase, Scale, BarChart, Folder, ClipboardCheck } from 'lucide-react';
 import Link from 'next/link';
 import StatItem from '../StatItem';
 
-// A simple stamp icon as it's not in lucide-react
-const StampIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M5 22h14" />
-    <path d="M5 18h14" />
-    <path d="M5 14h14" />
-    <path d="M19 14V6c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2v8" />
-    <path d="M12 14v4" />
-    <path d="M10 18h4" />
-  </svg>
-);
-
-
 const floatingIcons = [
-  { icon: Scale, className: 'absolute top-[10%] left-[5%] h-12 w-12 opacity-10 -rotate-12' },
-  { icon: Calculator, className: 'absolute top-[20%] right-[10%] h-14 w-14 opacity-10 rotate-6' },
-  { icon: Briefcase, className: 'absolute bottom-[15%] left-[20%] h-16 w-16 opacity-10 rotate-12' },
-  { icon: StampIcon, className: 'absolute bottom-[25%] right-[25%] h-12 w-12 opacity-10 -rotate-6' },
-  { icon: FileText, className: 'absolute top-[60%] right-[5%] h-10 w-10 opacity-10 rotate-10' },
-  { icon: Scale, className: 'absolute bottom-[10%] left-[55%] h-12 w-12 opacity-10 rotate-3' },
+  { icon: Scale, className: 'absolute top-[10%] left-[5%] h-16 w-16 text-primary opacity-10 -rotate-12 filter blur-sm' },
+  { icon: BarChart, className: 'absolute top-[20%] right-[10%] h-14 w-14 text-accent opacity-10 rotate-6 filter blur-sm' },
+  { icon: Briefcase, className: 'absolute bottom-[15%] left-[20%] h-16 w-16 text-primary opacity-10 rotate-12 filter blur-sm' },
+  { icon: Folder, className: 'absolute bottom-[25%] right-[25%] h-12 w-12 text-accent opacity-10 -rotate-6 filter blur-sm' },
+  { icon: ClipboardCheck, className: 'absolute top-[60%] right-[5%] h-14 w-14 text-primary opacity-10 rotate-10 filter blur-sm' },
+  { icon: Scale, className: 'absolute bottom-[10%] left-[55%] h-12 w-12 text-accent opacity-10 rotate-3 filter blur-sm' },
 ];
 
 const AboutHero = () => {
@@ -49,18 +27,38 @@ const AboutHero = () => {
 
   return (
     <section className="relative w-full flex flex-col justify-center items-center text-center py-24 md:py-36 overflow-hidden bg-dark-navy text-white">
+      {/* Abstract Background */}
+      <div className="absolute inset-0 z-0 bg-dark-navy">
+         <div
+            className="absolute inset-0"
+            style={{
+                backgroundImage: `
+                    radial-gradient(ellipse at 15% 25%, hsl(var(--primary) / 0.1), transparent 50%),
+                    radial-gradient(ellipse at 85% 75%, hsl(var(--accent) / 0.1), transparent 50%)
+                `
+            }}
+        />
+        <div 
+          className="absolute inset-0 opacity-[0.02] mix-blend-soft-light"
+          style={{
+            backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")"
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-dark-navy/50 via-dark-navy/80 to-dark-navy" />
+      </div>
+
       {/* Floating Background Icons */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-10">
         {floatingIcons.map((item, index) => {
           const Icon = item.icon;
           return (
             <motion.div
               key={index}
               className={item.className}
-              initial={{ y: 0 }}
-              animate={{ y: [-10, 10, -10] }}
+              initial={{ y: 0, x: 0 }}
+              animate={{ y: [-10, 10, -10], x: [-5, 5, -5] }}
               transition={{
-                duration: 8 + index * 2,
+                duration: 12 + index * 3,
                 repeat: Infinity,
                 repeatType: 'mirror',
                 ease: 'easeInOut'
@@ -72,10 +70,8 @@ const AboutHero = () => {
         })}
       </div>
       
-      <div className="absolute inset-0 bg-gradient-to-br from-dark-navy via-dark-navy/80 to-dark-navy/95 z-0" />
-
       {/* Main Content */}
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-20">
         <motion.h1
           className="text-4xl sm:text-5xl md:text-6xl font-headline font-bold mb-4"
           initial="hidden"
@@ -125,7 +121,7 @@ const AboutHero = () => {
           <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-accent font-bold transition-colors">
             <Link href="#contact">Contact Us</Link>
           </Button>
-          <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-accent font-bold transition-colors">
+          <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold transition-colors">
             <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
               <Download className="mr-2 h-5 w-5" />
               Company Profile
