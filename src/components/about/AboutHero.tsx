@@ -17,15 +17,15 @@ const AboutHero = () => {
   };
 
   const floatingIcons = [
-    { icon: Scale, className: 'absolute top-[15%] left-[10%] h-12 w-12 text-primary/20 animate-float-1' },
-    { icon: Briefcase, className: 'absolute top-[30%] right-[15%] h-16 w-16 text-primary/20 animate-float-2' },
-    { icon: FileText, className: 'absolute bottom-[20%] left-[20%] h-14 w-14 text-primary/20 animate-float-3' },
-    { icon: Landmark, className: 'absolute bottom-[35%] right-[25%] h-12 w-12 text-primary/20 animate-float-1' },
-    { icon: Users, className: 'absolute top-[60%] left-[5%] h-16 w-16 text-primary/20 animate-float-2' },
+    { icon: Scale, className: 'absolute top-[15%] left-[10%] h-12 w-12 text-primary/20 animate-float-1 opacity-70' },
+    { icon: Briefcase, className: 'absolute top-[30%] right-[15%] h-16 w-16 text-primary/20 animate-float-2 opacity-70' },
+    { icon: FileText, className: 'absolute bottom-[20%] left-[20%] h-14 w-14 text-primary/20 animate-float-3 opacity-70' },
+    { icon: Landmark, className: 'absolute bottom-[35%] right-[25%] h-12 w-12 text-primary/20 animate-float-1 opacity-70' },
+    { icon: Users, className: 'absolute top-[60%] left-[5%] h-16 w-16 text-primary/20 animate-float-2 opacity-70' },
   ];
 
   return (
-    <section className="relative w-full flex flex-col justify-center items-center text-center pt-36 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-dark-navy text-white">
+    <section className="relative w-full flex flex-col justify-center items-center text-center pt-48 pb-32 overflow-hidden bg-dark-navy text-white">
       {/* Background elements */}
       <div aria-hidden="true" className="absolute inset-0 z-0">
         <video
@@ -43,8 +43,7 @@ const AboutHero = () => {
             backgroundImage: `
               radial-gradient(circle at top left, hsl(var(--primary) / 0.2), transparent 40%),
               radial-gradient(circle at top right, hsl(var(--primary) / 0.2), transparent 40%),
-              radial-gradient(circle at bottom left, hsl(var(--primary) / 0.2), transparent 40%),
-              radial-gradient(circle at bottom right, hsl(var(--primary) / 0.2), transparent 40%)
+              radial-gradient(circle at bottom left, hsl(var(--primary) / 0.2), transparent 40%)
             `,
           }}
         />
@@ -64,7 +63,7 @@ const AboutHero = () => {
       {/* Main Content */}
       <div className="container mx-auto px-4 relative z-20">
         <motion.h1
-          className="text-4xl sm:text-5xl md:text-6xl font-headline font-bold mb-4"
+          className="text-4xl sm:text-5xl md:text-6xl font-headline font-bold mb-4 max-w-4xl mx-auto"
           initial="hidden"
           animate="visible"
           transition={{ staggerChildren: 0.05 }}
