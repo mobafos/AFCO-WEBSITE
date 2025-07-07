@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -135,7 +134,7 @@ export default function ServicesPage() {
               <div className="max-w-4xl mx-auto">
                  <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
                     <h1 className="text-5xl md:text-6xl lg:text-7xl font-headline font-bold mb-6 leading-tight">
-                        Pakistan’s Most Trusted Experts in <span className="text-primary">Tax</span>, <span className="text-primary">Legal</span> & <span className="text-primary">Corporate</span> Advisory Services
+                        Our Services – Expert Taxation, Legal, Corporate & Financial Solutions in Pakistan
                     </h1>
                     <p className="mt-4 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
                         Discover AFCO LLP’s complete range of professional services — trusted by 5,000+ clients worldwide for compliance, strategy, and sustainable growth.
