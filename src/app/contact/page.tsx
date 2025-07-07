@@ -54,7 +54,7 @@ const teamContacts = [
         phone: '051-6124100',
         email: 'mohsin@afcollp.com',
         photoUrl: 'https://i.ibb.co/wFHcpVFj/10.jpg',
-        statusText: 'Responds in ~1 hour',
+        statusText: 'Responds in office hours',
         statusColor: '#f59e0b', // Tailwind amber-500
     }
 ];
