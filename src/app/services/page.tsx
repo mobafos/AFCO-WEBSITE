@@ -12,6 +12,7 @@ import ScrollToTopButton from '@/components/ScrollToTopButton';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import { servicesData } from '@/lib/servicesData';
 import TimelineCard from '@/components/TimelineCard';
+import Typewriter from '@/components/Typewriter';
 
 // Custom hook to detect when an element is visible on screen
 const useIntersectionObserver = (
@@ -98,7 +99,8 @@ export default function ServicesPage() {
       <main className="flex flex-col">
         {/* Hero Section */}
         <section className="relative h-screen w-full flex flex-col justify-center items-center text-center overflow-hidden">
-            <div className="absolute inset-0 -z-10">
+            {/* Background elements are first in the DOM */}
+            <div className="absolute top-0 left-0 w-full h-full">
               <video
                 src="https://videos.pexels.com/video-files/4417681/4417681-hd_1920_1080_30fps.mp4"
                 autoPlay
@@ -119,15 +121,19 @@ export default function ServicesPage() {
               </div>
             </div>
 
+            {/* Foreground content has a higher z-index */}
             <div className="container mx-auto px-4 relative z-10">
               <div className="max-w-4xl mx-auto">
-                <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-                  <h1 className="text-4xl md:text-6xl font-headline font-bold mb-4">
-                    Explore Expert Services That Empower Your Business
-                  </h1>
-                  <p className="mt-4 text-lg text-gray-300 max-w-3xl mx-auto">
-                    AFCO LLP delivers trusted legal, tax, HR, and corporate consultancy solutions — relied on by 5,000+ clients since 1998.
-                  </p>
+                 <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-bold mb-4 leading-tight">
+                        Explore Expert Services That<br/>
+                        <span className="text-primary">
+                          <Typewriter words={["Empower Your Business", "Drive Your Growth", "Ensure Compliance"]} />
+                        </span>
+                    </h1>
+                    <p className="mt-4 text-lg text-gray-300 max-w-3xl mx-auto">
+                        AFCO LLP delivers trusted legal, tax, HR, and corporate consultancy solutions — relied on by 5,000+ clients since 1998.
+                    </p>
                 </div>
               
                 {/* Animated Stat Bar */}
