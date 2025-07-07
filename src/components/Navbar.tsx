@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -33,6 +32,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { servicesData } from '@/lib/servicesData';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 // Icons for social links in the drawer footer
 const TikTokIcon = () => (
@@ -245,15 +245,39 @@ const Navbar = () => {
                         </div>
 
                         <nav className="flex-grow">
-                          <ul className="flex flex-col space-y-2">
+                          <ul className="flex flex-col space-y-1">
                             {navLinks.map((link, index) => (
                               <li key={link.label} className="opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${200 + index * 50}ms` }}>
-                                <SheetClose asChild>
-                                   <Link href={link.href} className="flex items-center gap-3 p-2 sm:p-3 rounded-lg text-base sm:text-lg font-medium text-foreground transition-all duration-200 hover:bg-primary/10 hover:text-primary hover:pl-5">
-                                    <link.icon className="h-5 w-5" />
-                                    <span>{link.label}</span>
-                                  </Link>
-                                </SheetClose>
+                                {link.label === 'Services' ? (
+                                  <Accordion type="single" collapsible className="w-full">
+                                    <AccordionItem value="services" className="border-b-0">
+                                      <AccordionTrigger className="flex w-full items-center gap-3 rounded-lg p-2 text-base font-medium text-foreground transition-all duration-200 hover:bg-primary/10 hover:text-primary hover:no-underline sm:p-3 sm:text-lg [&>svg]:ml-auto">
+                                        <link.icon className="h-5 w-5" />
+                                        <span>{link.label}</span>
+                                      </AccordionTrigger>
+                                      <AccordionContent>
+                                        <ul className="flex flex-col space-y-1 pt-2 pl-8">
+                                          {servicesData.map(service => (
+                                            <li key={service.id}>
+                                              <SheetClose asChild>
+                                                <Link href={`/services/${service.id}`} className="block rounded-md p-2 text-sm text-foreground hover:bg-primary/10 hover:text-primary">
+                                                  {service.title}
+                                                </Link>
+                                              </SheetClose>
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      </AccordionContent>
+                                    </AccordionItem>
+                                  </Accordion>
+                                ) : (
+                                  <SheetClose asChild>
+                                    <Link href={link.href} className="flex items-center gap-3 p-2 sm:p-3 rounded-lg text-base sm:text-lg font-medium text-foreground transition-all duration-200 hover:bg-primary/10 hover:text-primary hover:pl-5">
+                                      <link.icon className="h-5 w-5" />
+                                      <span>{link.label}</span>
+                                    </Link>
+                                  </SheetClose>
+                                )}
                               </li>
                             ))}
                           </ul>
