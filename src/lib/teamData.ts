@@ -12,7 +12,7 @@ export const teamData: TeamMember[] = [
   {
     name: 'M. Farid Khan (Late)',
     title: 'Founder & Principal Partner',
-    description: "Laid AFCO's professional foundation. Built a culture of ethics and client-first leadership in tax and consultancy.",
+    description: "Mr. Muhammad Farid Khan (Late), Founding Partner and Principal of AFCO, established the firm’s strong professional foundation with visionary leadership. His expertise in taxation, finance, and corporate consultancy shaped AFCO into a trusted name in the industry. With a legacy built on integrity, excellence, and client commitment, Mr. Farid’s contributions continue to inspire the firm’s values and long-standing reputation for quality and reliability in professional services.",
     photoUrl: 'https://i.ibb.co/4ZkHG2sB/1.jpg',
     category: 'leadership',
   },
@@ -26,14 +26,14 @@ export const teamData: TeamMember[] = [
   {
     name: 'Atif Fareed',
     title: 'Partner',
-    description: 'ACCA (UK), ITP, and MBF holder. Focuses on accounting management, budgeting, and financial strategy.',
+    description: "Atif Fareed, Partner at Asif Farid and Company LLP, brings extensive expertise in taxation, corporate affairs, and financial consultancy. With a strategic mindset and a client-focused approach, he plays a key role in guiding businesses through complex regulatory landscapes. His dedication to professional excellence and ethical standards has made him a trusted advisor for clients seeking reliable solutions in a dynamic business environment.",
     photoUrl: 'https://i.ibb.co/SDh4jygF/2.jpg',
     category: 'leadership',
   },
   {
     name: 'Shazia Mushtaq',
     title: 'Partner',
-    description: 'With degrees in education and consultancy, she contributes strategic support to firm growth.',
+    description: "Mrs. Shazia Mushtaq, Partner at Asif Farid and Company LLP (AFCO), brings a strong background in education and consultancy. Holding degrees in B.A., B.Ed., and M.A. (Education), she plays a key role in driving organizational development and providing strategic support. Her expertise in training, communication, and educational planning enhances the firm’s capacity to deliver client-focused solutions with clarity, structure, and long-term impact.",
     photoUrl: 'https://i.ibb.co/Fbbt4x0w/3.jpg',
     category: 'leadership',
   },
