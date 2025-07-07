@@ -1,5 +1,13 @@
 import Image from 'next/image';
 import AnimatedSection from './AnimatedSection';
+import { motion } from 'framer-motion';
+
+const progressData = [
+  { label: 'Client Satisfaction Rate', value: 98, color: 'bg-[#84cc16]' },
+  { label: 'Client Retention Rate', value: 97, color: 'bg-[#14b8a6]' },
+  { label: 'On-Time Delivery Rate', value: 98, color: 'bg-[#84cc16]' },
+];
+
 
 const WhoWeAre = () => {
   return (
@@ -19,6 +27,28 @@ const WhoWeAre = () => {
               <p className="text-lg text-gray-300 leading-relaxed">
                 With over <strong className="text-primary">5000+ satisfied clients</strong>, we navigate complex legal, tax, and corporate challenges with unparalleled clarity and precision, solidifying our reputation as trusted advisors nationwide.
               </p>
+
+              {/* Progress Bars Section */}
+              <div className="pt-6 space-y-6">
+                {progressData.map((item, index) => (
+                  <div key={item.label}>
+                    <div className="flex justify-between mb-1">
+                      <span className="text-base font-semibold text-white">{item.label}</span>
+                      <span className="text-sm font-medium text-primary">{item.value}%</span>
+                    </div>
+                    <div className="w-full bg-white/10 rounded-full h-2.5 sm:h-3">
+                      <motion.div
+                        className={`h-full rounded-full ${item.color}`}
+                        initial={{ width: '0%' }}
+                        whileInView={{ width: `${item.value}%` }}
+                        viewport={{ once: true, amount: 0.8 }}
+                        transition={{ duration: 1.5, delay: 0.2 + index * 0.2, ease: "easeOut" }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
             </div>
             <div className="relative h-96 lg:h-full min-h-[400px] rounded-lg overflow-hidden shadow-2xl shadow-primary/20">
               <Image
