@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -176,24 +175,6 @@ const Navbar = () => {
 
         {/* Right Side: CTA Button and Mobile Menu */}
         <div className="flex-1 flex items-center justify-end gap-2">
-            <a
-              href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn("hidden lg:inline-flex", isScrolled && "mr-2")}
-            >
-              <Button
-                size={isScrolled ? 'default' : 'lg'}
-                variant="outline"
-                className={cn(
-                  'font-bold text-sm transition-all duration-300 ease-in-out border-primary text-primary',
-                  'hover:scale-110 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_15px_5px_hsl(var(--primary)/0.4)]'
-                )}
-              >
-                 <FileText className="mr-2 h-4 w-4" />
-                Company Profile
-              </Button>
-            </a>
             <Link href="#contact" className={cn("hidden lg:inline-flex", isScrolled && "mr-8")}>
               <Button
                 size={isScrolled ? "default" : "lg"}
