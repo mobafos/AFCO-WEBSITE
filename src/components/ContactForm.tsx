@@ -21,9 +21,10 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Send } from 'lucide-react';
+import { Send, Loader2 } from 'lucide-react';
 import { servicesData } from '@/lib/servicesData';
 import { cn } from '@/lib/utils';
+import { sendContactEmail } from '@/app/actions/sendEmail';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -58,13 +59,24 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
     },
   });
 
-  function onSubmit(data: z.infer<typeof formSchema>) {
-    console.log(data);
-    toast({
-      title: 'Message Sent!',
-      description: 'Thank you for your inquiry. We will get back to you soon.',
-    });
-    form.reset();
+  const { isSubmitting } = form.formState;
+
+  async function onSubmit(data: z.infer<typeof formSchema>) {
+    const result = await sendContactEmail(data);
+
+    if (result.success) {
+      toast({
+        title: 'Message Sent!',
+        description: 'Thank you for your inquiry. We will get back to you soon.',
+      });
+      form.reset();
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Oh no! Something went wrong.',
+        description: result.message,
+      });
+    }
   }
 
   return (
@@ -76,7 +88,7 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
           render={({ field }) => (
             <FormItem>
               <FormControl>
-                <Input placeholder="Full Name" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" />
+                <Input placeholder="Full Name" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" disabled={isSubmitting} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -90,7 +102,7 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
               render={({ field }) => (
                 <FormItem>
                   <FormControl>
-                    <Input placeholder="Email Address" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" />
+                    <Input placeholder="Email Address" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" disabled={isSubmitting} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -102,7 +114,7 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
               render={({ field }) => (
                 <FormItem>
                   <FormControl>
-                    <Input type="tel" placeholder="Phone Number" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" />
+                    <Input type="tel" placeholder="Phone Number" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" disabled={isSubmitting} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -115,7 +127,7 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
           name="service"
           render={({ field }) => (
             <FormItem>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
+              <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isSubmitting}>
                 <FormControl>
                   <SelectTrigger className="bg-white/10 border-white/20 text-gray-400">
                     <SelectValue placeholder="Select a service" />
@@ -147,15 +159,25 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
                     textareaClassName
                   )}
                   {...field}
+                  disabled={isSubmitting}
                 />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full bg-primary text-primary-foreground font-bold hover:bg-primary/90">
-          Send Message
-          <Send className="ml-2 h-4 w-4" />
+        <Button type="submit" className="w-full bg-primary text-primary-foreground font-bold hover:bg-primary/90" disabled={isSubmitting}>
+          {isSubmitting ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Sending...
+            </>
+          ) : (
+            <>
+              Send Message
+              <Send className="ml-2 h-4 w-4" />
+            </>
+          )}
         </Button>
       </form>
     </Form>
