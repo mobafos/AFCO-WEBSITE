@@ -11,7 +11,6 @@ import ScrollToTopButton from '@/components/ScrollToTopButton';
 import { ContactForm } from '@/components/ContactForm';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { AtSign, Building, Clock, Facebook, Linkedin, Mail, MapPin, Phone, Send, Instagram, FileText } from 'lucide-react';
 
 const WhatsAppIcon = (props: React.ComponentProps<'svg'>) => (
@@ -107,7 +106,7 @@ export default function ContactPage() {
                     </div>
                 </section>
                 
-                {/* Main Contact Section */}
+                {/* Contact Form Section */}
                 <motion.section 
                     className="container mx-auto px-4 -mt-24 pb-20 sm:pb-28 relative z-20"
                     variants={FADE_UP}
@@ -115,65 +114,109 @@ export default function ContactPage() {
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
                 >
-                    <Card className="bg-white/5 backdrop-blur-lg border border-white/10 shadow-2xl shadow-primary/10 rounded-2xl overflow-hidden">
-                        <div className="grid grid-cols-1 lg:grid-cols-5">
-                            {/* Left Side: Form */}
-                            <div className="lg:col-span-3 p-6 sm:p-8">
-                                <h2 className="text-3xl font-headline font-bold text-primary mb-4 flex items-center gap-3">
-                                    <Send />
-                                    Send Us a Message
-                                </h2>
-                                <p className="text-gray-300 mb-6">Have a question? Fill out the form below, and we'll get back to you shortly.</p>
-                                <ContactForm />
-                            </div>
-
-                            {/* Right Side: Info */}
-                            <div className="lg:col-span-2 bg-black/20 p-6 sm:p-8 lg:border-l lg:border-white/10 flex flex-col">
-                                <h2 className="text-3xl font-headline font-bold text-accent mb-4 flex items-center gap-3">
-                                    <Building />
-                                    Contact Details
-                                </h2>
-                                <div className="space-y-5 text-gray-300 flex-grow">
-                                    <div className="flex items-start gap-4">
-                                        <MapPin className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                                        <span>Office No. 10, 2nd Floor, Awan Plaza, G-8 Markaz, Islamabad, Pakistan.</span>
-                                    </div>
-                                    <div className="flex items-start gap-4">
-                                        <Phone className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                                        <div>
-                                            <a href="tel:0512264013" className="hover:text-primary">051-2264013</a>
-                                            <span className="mx-2">/</span>
-                                            <a href="tel:03215222267" className="hover:text-primary">0321-5222267</a>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start gap-4">
-                                        <Mail className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                                         <div>
-                                            <a href="mailto:info@afcollp.com" className="hover:text-primary block">info@afcollp.com</a>
-                                            <a href="mailto:support@afcollp.com" className="hover:text-primary block">support@afcollp.com</a>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start gap-4">
-                                        <Clock className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                                        <div>
-                                            <p>Mon–Fri: 9:00 AM – 5:30 PM</p>
-                                            <p>Saturday: 9:00 AM – 1:00 PM</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <Separator className="my-6 bg-white/10" />
-                                <div className="text-center">
-                                    <h3 className="text-lg font-semibold text-white mb-3">Follow Us</h3>
-                                    <div className="flex justify-center items-center gap-4">
-                                        <a href="https://www.linkedin.com/company/106120612/admin/dashboard/" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-all duration-300 scale-100 hover:scale-110"><Linkedin className="h-5 w-5" /></a>
-                                        <a href="https://www.facebook.com/afcollp/" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-all duration-300 scale-100 hover:scale-110"><Facebook className="h-5 w-5" /></a>
-                                        <a href="https://api.whatsapp.com/send/?phone=92516124100" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-all duration-300 scale-100 hover:scale-110"><WhatsAppIcon className="h-5 w-5" /></a>
-                                    </div>
-                                </div>
-                            </div>
+                    <Card className="bg-white/5 backdrop-blur-lg border border-white/10 shadow-2xl shadow-primary/10 rounded-2xl overflow-hidden max-w-4xl mx-auto">
+                        <div className="p-6 sm:p-8">
+                            <h2 className="text-3xl font-headline font-bold text-primary mb-4 flex items-center gap-3">
+                                <Send />
+                                Send Us a Message
+                            </h2>
+                            <p className="text-gray-300 mb-6">Have a question? Fill out the form below, and we'll get back to you shortly.</p>
+                            <ContactForm />
                         </div>
                     </Card>
                 </motion.section>
+                
+                {/* New Contact Details Section */}
+                <section className="py-20 sm:py-28 bg-dark-navy">
+                    <div className="container mx-auto px-4">
+                        <motion.div 
+                            className="text-center mb-16"
+                            variants={FADE_UP}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
+                            <h2 className="text-4xl md:text-5xl font-headline font-bold">
+                                <span className="text-accent">Our </span>
+                                <span className="text-primary">Contact Details</span>
+                            </h2>
+                            <p className="text-lg text-gray-300 mt-4 max-w-2xl mx-auto">
+                                We’re always here to help — reach us easily via the channels below.
+                            </p>
+                        </motion.div>
+                        
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+                            <motion.div 
+                                className="space-y-6 lg:col-span-2"
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true }}
+                                variants={{
+                                    visible: { transition: { staggerChildren: 0.15 } }
+                                }}
+                            >
+                                <motion.div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]" variants={FADE_UP}>
+                                    <div className="bg-primary/10 text-primary p-4 rounded-full mt-1 flex-shrink-0"><MapPin className="h-8 w-8" /></div>
+                                    <div>
+                                        <h3 className="text-xl font-headline font-bold text-accent mb-1">Location</h3>
+                                        <div className="text-gray-300 text-lg leading-relaxed">
+                                            <p>Office No. 10, 2nd Floor,</p>
+                                            <p>Awan Plaza, G - 8 Markaz,</p>
+                                            <p>Islamabad – Pakistan.</p>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                                
+                                <motion.div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]" variants={FADE_UP}>
+                                    <div className="bg-primary/10 text-primary p-4 rounded-full mt-1 flex-shrink-0"><Phone className="h-8 w-8" /></div>
+                                    <div>
+                                        <h3 className="text-xl font-headline font-bold text-accent mb-1">Phone Number</h3>
+                                        <div className="text-gray-300 text-lg leading-relaxed">
+                                            <a href="tel:+92516124100" className="hover:text-primary transition-colors">+92-51-6124100</a>
+                                        </div>
+                                    </div>
+                                </motion.div>
+
+                                <motion.div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]" variants={FADE_UP}>
+                                    <div className="bg-primary/10 text-primary p-4 rounded-full mt-1 flex-shrink-0"><Mail className="h-8 w-8" /></div>
+                                    <div>
+                                        <h3 className="text-xl font-headline font-bold text-accent mb-1">Email</h3>
+                                        <div className="text-gray-300 text-lg leading-relaxed">
+                                            <a href="mailto:info@afcollp.com" className="hover:text-primary transition-colors">info@afcollp.com</a>
+                                        </div>
+                                    </div>
+                                </motion.div>
+
+                                <motion.div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]" variants={FADE_UP}>
+                                    <div className="bg-primary/10 text-primary p-4 rounded-full mt-1 flex-shrink-0"><Clock className="h-8 w-8" /></div>
+                                    <div>
+                                        <h3 className="text-xl font-headline font-bold text-accent mb-1">Office Timings</h3>
+                                        <div className="text-gray-300 text-lg leading-relaxed">
+                                            <p>Monday to Friday: 09:00 AM to 06:00 PM</p>
+                                            <p>Saturday: 09:00 AM to 01:00 PM</p>
+                                            <p>Sunday: Closed</p>
+                                        </div>
+                                    </div>
+                                </motion.div>
+
+                            </motion.div>
+
+                            <motion.div 
+                                className="hidden lg:flex justify-center items-center h-full"
+                                initial={{ opacity: 0, scale: 0.8 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
+                            >
+                                <div className="relative w-full h-full min-h-[300px] flex items-center justify-center">
+                                    <div className="absolute inset-0 bg-white/5 rounded-xl border border-primary/20"></div>
+                                    <Building className="h-48 w-48 text-primary/30" />
+                                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
+                                </div>
+                            </motion.div>
+                        </div>
+                    </div>
+                </section>
 
                 {/* Team Contacts Section */}
                 <section className="py-20 sm:py-28 bg-dark-navy">
