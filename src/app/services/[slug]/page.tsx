@@ -13,8 +13,8 @@ import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 // Generate metadata for SEO
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const service = servicesData.find(s => s.id === params.slug);
+export async function generateMetadata({ params: { slug } }: { params: { slug: string } }): Promise<Metadata> {
+  const service = servicesData.find(s => s.id === slug);
   if (!service) {
     return { title: 'Service Not Found - AFCO LLP' };
   }
@@ -49,8 +49,8 @@ const testimonials: {[key: string]: { quote: string, author: string, role: strin
 };
 
 
-export default function ServiceDetailPage({ params }: { params: { slug: string } }) {
-  const service = servicesData.find(s => s.id === params.slug);
+export default function ServiceDetailPage({ params: { slug } }: { params: { slug: string } }) {
+  const service = servicesData.find(s => s.id === slug);
 
   if (!service) {
     notFound();
@@ -149,4 +149,3 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
     </div>
   );
 }
-
