@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { FC, MouseEvent, ReactNode } from 'react';
@@ -67,13 +68,14 @@ const TiltedCard: FC<TiltedCardProps> = ({
         height: containerHeight,
         width: containerWidth,
         transform: transform,
+        transformStyle: 'preserve-3d',
       }}
       className={cn(
         'group relative rounded-lg',
-        'transition-transform duration-300 ease-out transform-preserve-3d',
+        'transition-transform duration-300 ease-out',
         'bg-card border border-border',
         'shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/50',
-        'overflow-hidden',
+        'overflow-hidden transform-gpu',
         className
       )}
     >

@@ -96,7 +96,7 @@ const ServicesSection = () => {
           {filteredServices.map((service) => {
              const Icon = icons[service.icon as keyof typeof icons];
              return (
-               <Link key={service.title} href={`/services#${service.id}`} className="block">
+               <Link key={service.title} href={`/services/${service.id}`} className="block">
                 <TiltedCard
                     containerWidth="350px"
                     imageSrc={(service as any).imageSrc}
