@@ -65,7 +65,7 @@ export const servicesData: Service[] = [
     id: 'bookkeeping-accounting',
     title: 'Bookkeeping, Accountancy & Reporting',
     icon: BookOpen,
-    description: 'Meticulous bookkeeping, financial reporting, and system management to support informed, strategic business decisions.',
+    description: 'Our Bookkeeping, Accountancy & Management Reporting services include maintaining accurate financial records on a daily, weekly, fortnightly, monthly, or annual basis, with both manual and computerized systems. All bookkeeping is aligned with Income Tax, Sales Tax, and Corporate law requirements. We also provide customized management reports to support informed decision-making and financial planning.',
     tagline: "Accurate financial insights for strategic decision-making.",
     details: [
         { title: 'Daily to Yearly Bookkeeping', description: 'Comprehensive recording of all financial transactions.' },
