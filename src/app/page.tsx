@@ -47,7 +47,7 @@ export default function Home() {
           </div>
 
           {/* Main Content */}
-          <div className="relative w-full p-6 sm:p-12 lg:px-16 lg:pb-20 pt-32 lg:pt-44 flex flex-col justify-center items-center">
+          <div className="relative w-full p-6 sm:p-12 lg:px-16 lg:pb-20 pt-36 lg:pt-40 flex flex-col justify-center items-center">
             <div className="max-w-5xl mx-auto text-center">
               {/* Top Label / Slogan */}
               <p className="font-body uppercase text-primary font-light tracking-widest text-base md:text-lg mb-8 md:mb-10 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
@@ -93,6 +93,7 @@ export default function Home() {
           <div className="relative w-full pb-12 lg:pb-16">
             <ClientLogos />
           </div>
+          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-dark-navy to-transparent pointer-events-none" />
         </section>
         <ServicesSection />
         <TimelineSection />
