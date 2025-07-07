@@ -55,11 +55,11 @@ export default function Home() {
               </p>
 
               {/* Main Headline */}
-              <AnimatedHeadline text="Pakistan’s Most Trusted Legal | Tax & Corporate Advisors" />
+              <AnimatedHeadline text="Pakistan’s Most Trusted Corporate | Tax & Legal Advisors" />
 
               {/* Supporting Paragraph */}
               <p className="font-body text-gray-200 text-base md:text-lg lg:text-xl max-w-4xl mx-auto mb-8 md:mb-12 opacity-0 animate-fade-in-up" style={{ animationDelay: '1.8s' }}>
-                Empowering professionals and businesses with expert legal, tax, and corporate services to ensure compliance, reduce risk, and accelerate growth.
+                Empowering professionals and businesses with expert corporate, tax, and legal services to ensure compliance, reduce risk, and accelerate growth.
               </p>
 
               {/* CTA Buttons Row */}
