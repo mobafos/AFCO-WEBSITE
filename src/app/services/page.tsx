@@ -83,12 +83,12 @@ export default function ServicesPage() {
     ];
 
     const floatingIcons = [
-      { icon: Scale, className: 'absolute top-[10%] left-[5%] h-16 w-16 text-white/5 animate-float-1' },
-      { icon: Calculator, className: 'absolute top-[20%] right-[10%] h-12 w-12 text-white/5 animate-float-2' },
-      { icon: Briefcase, className: 'absolute bottom-[15%] left-[15%] h-14 w-14 text-white/5 animate-float-3' },
-      { icon: DollarSign, className: 'absolute bottom-[25%] right-[20%] h-10 w-10 text-white/5 animate-float-1' },
-      { icon: BarChart, className: 'absolute top-[50%] left-[20%] h-12 w-12 text-white/5 animate-float-2' },
-      { icon: FileText, className: 'absolute top-[60%] right-[5%] h-16 w-16 text-white/5 animate-float-3' },
+      { icon: Scale, className: 'absolute top-[10%] left-[5%] h-16 w-16 text-primary/10 animate-float-1' },
+      { icon: Calculator, className: 'absolute top-[20%] right-[10%] h-12 w-12 text-primary/10 animate-float-2' },
+      { icon: Briefcase, className: 'absolute bottom-[15%] left-[15%] h-14 w-14 text-primary/10 animate-float-3' },
+      { icon: DollarSign, className: 'absolute bottom-[25%] right-[20%] h-10 w-10 text-primary/10 animate-float-1' },
+      { icon: BarChart, className: 'absolute top-[50%] left-[20%] h-12 w-12 text-primary/10 animate-float-2' },
+      { icon: FileText, className: 'absolute top-[60%] right-[5%] h-16 w-16 text-primary/10 animate-float-3' },
     ];
 
 
@@ -135,7 +135,7 @@ export default function ServicesPage() {
             <div className="container mx-auto px-4 relative z-10">
               <div className="max-w-4xl mx-auto">
                  <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold mb-6 leading-tight">
+                    <h1 className="text-5xl md:text-6xl lg:text-7xl font-headline font-bold mb-6 leading-tight">
                         Pakistan’s Most Trusted Experts in <span className="text-primary">Tax</span>, <span className="text-primary">Legal</span> & <span className="text-primary">Corporate</span> Advisory Services
                     </h1>
                     <p className="mt-4 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
@@ -231,4 +231,5 @@ export default function ServicesPage() {
     </div>
   );
 }
+
 
