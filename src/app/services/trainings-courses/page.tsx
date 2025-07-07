@@ -253,26 +253,6 @@ export default function TrainingsPage() {
 
         {/* Testimonials */}
         <TestimonialsSection />
-        
-        {/* Call-to-Action Section */}
-        <section className="bg-gradient-to-r from-primary/10 to-accent/10 py-20">
-            <div className="container mx-auto px-4 text-center">
-                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-white mb-4">
-                    Want AFCO to Train Your Organization?
-                 </h2>
-                 <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
-                    We offer tailored training solutions to meet the specific needs of your team. Let's discuss how we can help you achieve your learning and development goals.
-                 </p>
-                 <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-                    <Button asChild size="lg" className="sh02 bg-primary text-primary-foreground hover:bg-accent font-bold text-lg py-4 px-8 rounded-md shadow-lg transition-colors">
-                        <Link href="/contact">Request a Training</Link>
-                    </Button>
-                     <Button asChild size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-dark-navy font-bold text-lg py-4 px-8 rounded-md shadow-lg transition-colors">
-                        <Link href="#">Join a Webinar</Link>
-                    </Button>
-                 </div>
-            </div>
-        </section>
 
       </main>
       <Footer />
