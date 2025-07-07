@@ -28,8 +28,8 @@ export default function AboutPage() {
         <WhyChooseUs />
         <Achievements />
         <Affiliations />
-        <VisualJourney />
         <TestimonialsSection />
+        <VisualJourney />
         <FoundersQuote />
         <Footer />
       </main>
