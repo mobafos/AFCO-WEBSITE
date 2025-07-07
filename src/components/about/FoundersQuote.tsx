@@ -15,7 +15,7 @@ const quotes = [
 
 const FoundersQuote = () => {
   return (
-    <section className="py-24 sm:py-32 bg-dark-navy/95 text-white" style={{ backgroundImage: `radial-gradient(ellipse at 50% 50%, hsl(var(--primary) / 0.05), transparent 70%)` }}>
+    <section className="py-20 sm:py-28 bg-dark-navy/95 text-white" style={{ backgroundImage: `radial-gradient(ellipse at 50% 50%, hsl(var(--primary) / 0.05), transparent 70%)` }}>
       <div className="container mx-auto px-4">
         <AnimatedSection>
           <div className="text-center mb-16">
