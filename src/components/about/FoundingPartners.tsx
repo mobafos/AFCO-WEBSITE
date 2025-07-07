@@ -1,13 +1,33 @@
 import Image from 'next/image';
 import AnimatedSection from './AnimatedSection';
 import { Crown, Star, Briefcase } from 'lucide-react';
-import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 const partners = [
-  { name: 'Muhammad Farid Khan (Late)', title: 'Founder & Principal Partner', photoUrl: 'https://i.ibb.co/4ZkHG2sB/1.jpg', tribute: 'A visionary leader whose legacy of integrity continues to guide us.' },
-  { name: 'Asif Fareed', title: 'Senior Managing Partner', photoUrl: 'https://i.ibb.co/vxwYq9Nt/4.jpg', tribute: 'Expertly steering the firm with deep knowledge in tax and corporate law.' },
-  { name: 'Atif Fareed', title: 'Partner', photoUrl: 'https://i.ibb.co/SDh4jygF/2.jpg', tribute: 'Driving financial strategy and analysis with precision and foresight.' },
-  { name: 'Shazia Fareed', title: 'Partner', photoUrl: 'https://i.ibb.co/Fbbt4x0w/3.jpg', tribute: 'Fostering growth through a rich background in education and consulting.' },
+  {
+    name: 'Muhammad Farid Khan (Late)',
+    title: 'Founder & Principal Partner',
+    photoUrl: 'https://i.ibb.co/4ZkHG2sB/1.jpg',
+    description: 'Founder of AFCO, known for his integrity and visionary leadership.',
+  },
+  {
+    name: 'Asif Fareed',
+    title: 'Senior Managing Partner',
+    photoUrl: 'https://i.ibb.co/vxwYq9Nt/4.jpg',
+    description: 'Senior Partner and expert in tax, legal, and corporate matters.',
+  },
+  {
+    name: 'Atif Fareed',
+    title: 'Partner',
+    photoUrl: 'https://i.ibb.co/SDh4jygF/2.jpg',
+    description: 'Finance-focused partner with strength in strategy and analysis.',
+  },
+  {
+    name: 'Shazia Mushtaq',
+    title: 'Partner',
+    photoUrl: 'https://i.ibb.co/Fbbt4x0w/3.jpg',
+    description: 'Partner supporting growth with an education and consulting background.',
+  },
 ];
 
 const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
@@ -36,23 +56,35 @@ const FoundingPartners = () => {
             const BadgeIcon = badgeMap[partner.title]?.icon || Briefcase;
             return (
               <AnimatedSection key={partner.name} delay={index * 0.15}>
-                <div className="group relative h-full flex flex-col text-center bg-white/5 p-6 rounded-lg border border-primary/20 transition-all duration-300 hover:border-primary hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2">
-                  <div className="relative mx-auto mb-4">
-                    <Image
-                      src={partner.photoUrl}
-                      alt={`Photo of ${partner.name}`}
-                      width={160}
-                      height={160}
-                      className="rounded-full object-cover border-4 border-white/10 shadow-lg filter grayscale group-hover:grayscale-0 transition-all duration-500"
-                      data-ai-hint="professional portrait"
-                    />
+                <div className="group relative h-full">
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-accent rounded-xl blur opacity-0 group-hover:opacity-75 transition duration-500"></div>
+                  <div className={cn(
+                      "relative h-full flex flex-col items-center text-center p-6 rounded-xl bg-white/5 backdrop-blur-lg shadow-lg border border-primary/20 transition-all duration-300",
+                      "hover:scale-105"
+                  )}>
+                      <Image
+                          src={partner.photoUrl}
+                          alt={`${partner.name} - ${partner.title}`}
+                          width={140}
+                          height={140}
+                          className={cn(
+                              'rounded-full object-cover border-4 border-white/10 shadow-xl mb-4 transition-all duration-500',
+                              'filter grayscale group-hover:grayscale-0'
+                          )}
+                          data-ai-hint="professional portrait"
+                      />
+                      <h4 className="text-2xl font-headline font-bold text-white">{partner.name}</h4>
+                      <p className="font-semibold text-primary mb-3">{partner.title}</p>
+                      
+                      <div className="mb-4">
+                          <span className="flex items-center justify-center gap-1.5 bg-primary/10 text-primary font-bold text-xs px-2.5 py-1 rounded-full border border-primary/20">
+                              <BadgeIcon className="h-3.5 w-3.5" />
+                              <span>{badgeMap[partner.title]?.text}</span>
+                          </span>
+                      </div>
+                      
+                      <p className="text-gray-300 text-sm italic flex-grow">"{partner.description}"</p>
                   </div>
-                  <h3 className="text-xl font-headline font-bold text-white">{partner.name}</h3>
-                  <p className="font-semibold text-primary mb-3">{partner.title}</p>
-                  <p className="text-gray-400 text-sm flex-grow">"{partner.tribute}"</p>
-                  <Link href="#team" className="mt-4 text-sm font-bold text-accent hover:text-primary transition-colors">
-                    View Full Bio
-                  </Link>
                 </div>
               </AnimatedSection>
             );
