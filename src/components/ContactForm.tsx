@@ -23,6 +23,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Send } from 'lucide-react';
+import { servicesData } from '@/lib/servicesData';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -30,8 +31,8 @@ const formSchema = z.object({
   }),
   email: z.string().email({ message: 'A valid email is required.' }),
   phone: z.string().min(1, { message: 'Phone number is required.' }),
-  subject: z.string({
-    required_error: 'Please select a subject.',
+  service: z.string({
+    required_error: 'Please select a service.',
   }),
   message: z
     .string()
@@ -52,7 +53,7 @@ export function ContactForm() {
       name: '',
       email: '',
       phone: '',
-      subject: '',
+      service: '',
       message: '',
     },
   });
@@ -111,20 +112,21 @@ export function ContactForm() {
         
         <FormField
           control={form.control}
-          name="subject"
+          name="service"
           render={({ field }) => (
             <FormItem>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger className="bg-white/10 border-white/20 text-gray-400">
-                    <SelectValue placeholder="Select a subject" />
+                    <SelectValue placeholder="Select a service" />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                    <SelectItem value="Tax Inquiry">Tax Inquiry</SelectItem>
-                    <SelectItem value="Legal Consultation">Legal Consultation</SelectItem>
-                    <SelectItem value="Training & Courses">Training & Courses</SelectItem>
-                    <SelectItem value="Corporate Advisory">Corporate Advisory</SelectItem>
+                    {servicesData.map((service) => (
+                      <SelectItem key={service.id} value={service.title}>
+                        {service.title}
+                      </SelectItem>
+                    ))}
                     <SelectItem value="Other">Other</SelectItem>
                 </SelectContent>
               </Select>
