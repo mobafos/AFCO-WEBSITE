@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { FileText, Users, CalendarDays, Briefcase, Calculator, Scale, BarChart, CheckCircle2, ArrowDown, DollarSign } from 'lucide-react';
+import { FileText, Users, CalendarDays, Briefcase, Calculator, Scale, BarChart, CheckCircle2, ArrowDown, DollarSign, Download } from 'lucide-react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -161,14 +161,15 @@ export default function ServicesPage() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-4 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-                  <Button asChild size="lg" className="btn-pulse-rounded group sh02 bg-primary text-primary-foreground hover:bg-dark-navy hover:text-primary font-bold text-lg py-4 px-8 rounded-md shadow-lg w-full sm:w-auto transition-colors">
-                    <Link href="#contact">Contact Us</Link>
-                  </Button>
-                  <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold text-lg py-4 px-8 w-full sm:w-auto glow-on-hover">
-                     <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-                       <FileText className="mr-2 h-5 w-5" /> Company Profile
-                     </a>
-                  </Button>
+                    <Button asChild className="py-3 px-10 text-base bg-primary text-primary-foreground hover:bg-accent font-bold transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary/40">
+                        <Link href="#contact">Contact Us</Link>
+                    </Button>
+                    <Button asChild className="py-3 px-10 text-base bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground font-bold transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary/40">
+                        <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                            <Download className="mr-2 h-5 w-5" />
+                            Company Profile
+                        </a>
+                    </Button>
                 </div>
               </div>
             </div>
