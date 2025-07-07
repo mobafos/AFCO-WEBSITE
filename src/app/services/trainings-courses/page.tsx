@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useCallback } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -56,54 +56,20 @@ const collaborations = [
 ];
 
 const CollaborationsCarousel = () => {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const animationFrameId = useRef<number>();
-
   const duplicatedLogos = [...collaborations, ...collaborations];
-
-  const animateScroll = useCallback(() => {
-    if (scrollerRef.current) {
-      const scroller = scrollerRef.current;
-      scroller.scrollLeft += 0.5; // Slower speed
-      if (scroller.scrollLeft >= scroller.scrollWidth / 2) {
-        scroller.scrollLeft = 0;
-      }
-    }
-    animationFrameId.current = requestAnimationFrame(animateScroll);
-  }, []);
-
-  useEffect(() => {
-    startScrolling();
-    return () => stopScrolling();
-  }, [animateScroll]);
-
-  const startScrolling = () => {
-    if (animationFrameId.current) return;
-    animationFrameId.current = requestAnimationFrame(animateScroll);
-  };
-
-  const stopScrolling = () => {
-    if (animationFrameId.current) {
-      cancelAnimationFrame(animationFrameId.current);
-      animationFrameId.current = undefined;
-    }
-  };
 
   return (
     <div
-      ref={scrollerRef}
-      onMouseEnter={stopScrolling}
-      onMouseLeave={startScrolling}
-      className="relative w-full overflow-x-auto hide-scrollbar [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]"
+      className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]"
     >
-      <div className="flex items-center gap-12">
+      <div className="flex items-center gap-12 animate-scroll-x hover:[animation-play-state:paused]">
         {duplicatedLogos.map((item, index) => (
           <div key={`${item.name}-${index}`} className="flex-shrink-0">
             <Image
               src={item.logo}
               alt={`${item.name} logo`}
-              width={250}
-              height={150}
+              width={300}
+              height={180}
               className="object-contain filter grayscale hover:grayscale-0 contrast-125 hover:contrast-100 transition-all duration-300"
               data-ai-hint="logo company"
             />
@@ -213,7 +179,7 @@ export default function TrainingsPage() {
         </section>
 
         {/* Collaborations Section */}
-        <section className="py-12 sm:py-16 bg-dark-navy/95" style={{ backgroundImage: `radial-gradient(ellipse at 50% 50%, hsl(var(--accent) / 0.05), transparent 70%)` }}>
+        <section className="py-12 sm:py-16 bg-dark-navy/95">
             <div className="container mx-auto px-4">
                  <motion.div
                     className="text-center mb-12"
@@ -233,7 +199,9 @@ export default function TrainingsPage() {
                      variants={FADE_UP_VARIANT}
                      transition={{ delay: 0.2 }}
                 >
-                    <CollaborationsCarousel />
+                    <div className="w-full">
+                        <CollaborationsCarousel />
+                    </div>
                 </motion.div>
                 <motion.p
                     className="text-center text-lg text-gray-300 mt-12 max-w-3xl mx-auto"
