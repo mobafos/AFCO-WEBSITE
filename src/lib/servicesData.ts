@@ -24,7 +24,7 @@ export const servicesData: Service[] = [
     title: 'Taxation Services',
     subtitle: 'Direct & Indirect',
     icon: Briefcase,
-    description: 'End-to-end solutions in direct and indirect taxation, from strategic planning and compliance to representation in litigation.',
+    description: 'AFCO offers comprehensive Taxation Services covering both direct and indirect taxes. Our expertise includes corporate and personal tax, compliance and advisory, tax planning, financial reporting, audits, valuations, litigation support, and tax registrations or de-registrations, ensuring clients remain compliant and financially optimized.',
     tagline: "Navigating tax complexities with clarity and precision.",
     details: [
       { title: 'Corporate Tax', description: 'Comprehensive handling of corporate tax obligations.' },
