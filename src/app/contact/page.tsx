@@ -44,14 +44,18 @@ const teamContacts = [
         title: 'Senior Managing Partner',
         phone: '0333-5216978',
         email: 'asif@afcollp.com',
-        photoUrl: 'https://i.ibb.co/vxwYq9Nt/4.jpg'
+        photoUrl: 'https://i.ibb.co/vxwYq9Nt/4.jpg',
+        statusText: 'Schedule a Call',
+        statusColor: '#10B981', // Tailwind green-500
     },
     {
         name: 'Mohsin Ali Syed',
         title: 'Manager Tax & Admin',
         phone: '051-6124100',
         email: 'mohsin@afcollp.com',
-        photoUrl: 'https://i.ibb.co/wFHcpVFj/10.jpg'
+        photoUrl: 'https://i.ibb.co/wFHcpVFj/10.jpg',
+        statusText: 'Responds in ~1 hour',
+        statusColor: '#f59e0b', // Tailwind amber-500
     }
 ];
 
@@ -218,8 +222,8 @@ export default function ContactPage() {
                     </div>
                 </section>
 
-                {/* Team Contacts Section */}
-                <section className="py-20 sm:py-28 bg-dark-navy">
+                {/* Key Contacts Section */}
+                <section className="py-20 sm:py-28 bg-dark-navy/95">
                     <div className="container mx-auto px-4">
                         <motion.div 
                             className="text-center mb-16"
@@ -229,14 +233,15 @@ export default function ContactPage() {
                             viewport={{ once: true, amount: 0.3 }}
                         >
                             <h2 className="text-4xl md:text-5xl font-headline font-bold">
-                                <span className="text-primary">Direct Contact </span>
-                                <span className="text-accent">With Our Team</span>
+                                <span className="text-primary">Talk to </span>
+                                <span className="text-accent">Our Experts</span>
                             </h2>
                             <p className="text-lg text-gray-300 mt-4 max-w-2xl mx-auto">
-                                Reach out to our key personnel for specialized inquiries.
+                                Reach out to AFCO’s senior leadership directly — we’re ready to help.
                             </p>
+                            <div className="mt-4 h-1 w-24 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
                         </motion.div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
                             {teamContacts.map((member, index) => (
                                 <motion.div
                                     key={member.name}
@@ -246,16 +251,44 @@ export default function ContactPage() {
                                     viewport={{ once: true, amount: 0.3 }}
                                     transition={{ delay: 0.1 * index }}
                                 >
-                                    <Card className="group h-full bg-white/5 border-primary/20 text-center transition-all duration-300 hover:bg-primary/10 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2 p-6 flex flex-col sm:flex-row items-center gap-6">
-                                        <Image src={member.photoUrl} alt={`Photo of ${member.name}`} width={100} height={100} className="rounded-full object-cover border-4 border-white/10 shadow-lg" data-ai-hint="professional portrait" />
-                                        <div className="text-center sm:text-left">
-                                            <h3 className="text-xl font-headline font-bold text-white">{member.name}</h3>
-                                            <p className="text-accent font-semibold mb-3">{member.title}</p>
-                                            <div className="flex items-center justify-center sm:justify-start gap-4 text-sm text-gray-300">
-                                                <a href={`tel:${member.phone}`} className="flex items-center gap-1.5 hover:text-primary"><Phone className="h-4 w-4" /> {member.phone}</a>
-                                                <a href={`mailto:${member.email}`} className="flex items-center gap-1.5 hover:text-primary"><AtSign className="h-4 w-4" /> Email</a>
+                                    <Card className="group h-full bg-white/5 border-2 border-primary/20 text-left transition-all duration-300 hover:border-primary hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2 p-6 flex flex-col items-start gap-6">
+                                        <div className="flex flex-col sm:flex-row items-center w-full gap-6 text-center sm:text-left">
+                                            <Image src={member.photoUrl} alt={`Photo of ${member.name}`} width={120} height={120} className="rounded-full object-cover border-4 border-white/10 shadow-lg group-hover:scale-105 transition-transform duration-300 flex-shrink-0" data-ai-hint="professional portrait" />
+                                            <div className="flex-grow">
+                                                <h3 className="text-2xl font-headline font-bold text-white">{member.name}</h3>
+                                                <p className="text-accent font-semibold mb-3">{member.title}</p>
+                                                <div className="inline-flex items-center gap-2 text-xs font-medium text-white px-3 py-1 rounded-full" style={{backgroundColor: member.statusColor}}>
+                                                    <span className="relative flex h-2 w-2">
+                                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                                                    </span>
+                                                    <span>{member.statusText}</span>
+                                                </div>
                                             </div>
                                         </div>
+                                        <div className="w-full space-y-3 pt-4 border-t border-white/10">
+                                            <a href={`tel:${member.phone}`} className="flex items-center gap-4 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors duration-300 group/link">
+                                                <div className="bg-primary/10 text-primary p-3 rounded-full transition-transform duration-300 group-hover/link:scale-110">
+                                                    <Phone className="h-5 w-5" />
+                                                </div>
+                                                <div>
+                                                    <p className="text-gray-400 text-sm">Phone Number</p>
+                                                    <p className="font-semibold text-white group-hover/link:text-primary transition-colors">{member.phone}</p>
+                                                </div>
+                                            </a>
+                                            <a href={`mailto:${member.email}`} className="flex items-center gap-4 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors duration-300 group/link">
+                                                <div className="bg-primary/10 text-primary p-3 rounded-full transition-transform duration-300 group-hover/link:scale-110">
+                                                    <AtSign className="h-5 w-5" />
+                                                </div>
+                                                <div>
+                                                    <p className="text-gray-400 text-sm">Email Address</p>
+                                                    <p className="font-semibold text-white group-hover/link:text-primary transition-colors">{member.email}</p>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <Button asChild className="w-full mt-auto sh02 bg-primary text-primary-foreground font-bold hover:bg-accent text-base py-3">
+                                             <a href={`mailto:${member.email}`}>Contact {member.name.split(' ')[0]}</a>
+                                        </Button>
                                     </Card>
                                 </motion.div>
                             ))}
