@@ -4,10 +4,35 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet';
-import { Menu, Home, Briefcase, Users, Info, Mail, Linkedin, Facebook, Instagram, FileText } from 'lucide-react';
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetClose,
+  SheetTitle,
+} from '@/components/ui/sheet';
+import {
+  Menu,
+  Home,
+  Briefcase,
+  Users,
+  Info,
+  Mail,
+  Linkedin,
+  Facebook,
+  Instagram,
+  FileText,
+  ChevronDown,
+} from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { servicesData } from '@/lib/servicesData';
 
 // Icons for social links in the drawer footer
 const TikTokIcon = () => (
@@ -31,6 +56,7 @@ const XIcon = () => (
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [openServiceMenu, setOpenServiceMenu] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -90,12 +116,48 @@ const Navbar = () => {
             <ul className="flex items-center space-x-8">
               {navLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className={cn(
-                    "animated-gradient-underline inline-block text-base font-bold transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary",
-                    isScrolled ? "text-[#2E2E2E]" : "text-white"
-                  )}>
-                    {link.label}
-                  </Link>
+                  {link.href === '/services' ? (
+                    <DropdownMenu open={openServiceMenu} onOpenChange={setOpenServiceMenu}>
+                      <DropdownMenuTrigger
+                        onMouseEnter={() => setOpenServiceMenu(true)}
+                        onMouseLeave={() => setOpenServiceMenu(false)}
+                        asChild
+                      >
+                         <Link href={link.href} className={cn(
+                          "animated-gradient-underline flex items-center gap-1 text-base font-bold transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary",
+                          isScrolled ? "text-[#2E2E2E]" : "text-white"
+                        )}>
+                          {link.label}
+                          <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", openServiceMenu && "rotate-180")} />
+                        </Link>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent
+                        onMouseEnter={() => setOpenServiceMenu(true)}
+                        onMouseLeave={() => setOpenServiceMenu(false)}
+                        className={cn(
+                          "backdrop-blur-md",
+                          isScrolled
+                            ? "bg-popover/90"
+                            : "bg-dark-navy/90 border-white/20 text-white"
+                        )}
+                      >
+                        {servicesData.map((service) => (
+                          <DropdownMenuItem key={service.id} asChild>
+                            <Link href={`/services/${service.id}`} className="cursor-pointer">
+                              {service.title}
+                            </Link>
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  ) : (
+                    <Link href={link.href} className={cn(
+                      "animated-gradient-underline inline-block text-base font-bold transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary",
+                      isScrolled ? "text-[#2E2E2E]" : "text-white"
+                    )}>
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
