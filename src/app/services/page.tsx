@@ -98,23 +98,25 @@ export default function ServicesPage() {
       <main className="flex flex-col">
         {/* Hero Section */}
         <section className="relative h-screen w-full flex flex-col justify-center items-center text-center overflow-hidden">
-            <video
-              src="https://videos.pexels.com/video-files/4417681/4417681-hd_1920_1080_30fps.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              poster="https://placehold.co/1920x1080.png"
-              className="absolute top-0 left-0 w-full h-full object-cover -z-20"
-            />
-            <div className="absolute inset-0 bg-dark-navy/60 -z-10" />
+            <div className="absolute inset-0 -z-10">
+              <video
+                src="https://videos.pexels.com/video-files/4417681/4417681-hd_1920_1080_30fps.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                poster="https://placehold.co/1920x1080.png"
+                className="absolute top-0 left-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-dark-navy/60" />
 
-            {/* Floating SVG Elements */}
-            <div className="absolute inset-0 -z-10 hidden md:block">
-              {floatingIcons.map((item, index) => {
-                const Icon = item.icon;
-                return <Icon key={index} className={item.className} />;
-              })}
+              {/* Floating SVG Elements */}
+              <div className="absolute inset-0 hidden md:block">
+                {floatingIcons.map((item, index) => {
+                  const Icon = item.icon;
+                  return <Icon key={index} className={item.className} />;
+                })}
+              </div>
             </div>
 
             <div className="container mx-auto px-4 relative z-10">
