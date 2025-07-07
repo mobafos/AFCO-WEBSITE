@@ -39,10 +39,10 @@ const FoundersQuote = () => {
                   alt="Muhammad Farid Khan (Late), Founder of AFCO"
                   width={240}
                   height={240}
-                  className="rounded-full object-cover border-4 border-primary/50 shadow-2xl shadow-primary/20"
+                  className="rounded-2xl object-cover border-4 border-primary/50 shadow-2xl shadow-primary/20"
                   data-ai-hint="founder portrait"
                 />
-                 <div className="absolute inset-0 rounded-full ring-4 ring-primary/50 ring-offset-4 ring-offset-dark-navy/95 animate-pulse" style={{ animationDuration: '3s' }}></div>
+                 <div className="absolute inset-0 rounded-2xl ring-4 ring-primary/50 ring-offset-4 ring-offset-dark-navy/95 animate-pulse" style={{ animationDuration: '3s' }}></div>
               </div>
               <h3 className="text-2xl font-headline font-bold text-white">Muhammad Farid Khan</h3>
               <p className="text-base text-gray-400">Founder & Principal Partner, AFCO LLP</p>
