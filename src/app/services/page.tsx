@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -113,10 +114,10 @@ export default function ServicesPage() {
                 className="absolute inset-0"
                 style={{
                   backgroundImage: `
-                    radial-gradient(circle at top left, hsl(var(--primary) / 0.15), transparent 35%),
-                    radial-gradient(circle at top right, hsl(var(--primary) / 0.15), transparent 35%),
-                    radial-gradient(circle at bottom left, hsl(var(--primary) / 0.15), transparent 35%),
-                    radial-gradient(circle at bottom right, hsl(var(--primary) / 0.15), transparent 35%)
+                    radial-gradient(circle at top left, hsl(var(--primary) / 0.25), transparent 40%),
+                    radial-gradient(circle at top right, hsl(var(--primary) / 0.25), transparent 40%),
+                    radial-gradient(circle at bottom left, hsl(var(--primary) / 0.25), transparent 40%),
+                    radial-gradient(circle at bottom right, hsl(var(--primary) / 0.25), transparent 40%)
                   `,
                 }}
               />
