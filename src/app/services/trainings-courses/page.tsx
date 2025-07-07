@@ -96,14 +96,14 @@ const CollaborationsCarousel = () => {
       onMouseLeave={startScrolling}
       className="relative w-full overflow-x-auto hide-scrollbar [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]"
     >
-      <div className="flex items-center gap-16">
+      <div className="flex items-center gap-12">
         {duplicatedLogos.map((item, index) => (
           <div key={`${item.name}-${index}`} className="flex-shrink-0">
             <Image
               src={item.logo}
               alt={`${item.name} logo`}
-              width={200}
-              height={100}
+              width={250}
+              height={150}
               className="object-contain filter grayscale hover:grayscale-0 contrast-125 hover:contrast-100 transition-all duration-300"
               data-ai-hint="logo company"
             />
@@ -213,7 +213,7 @@ export default function TrainingsPage() {
         </section>
 
         {/* Collaborations Section */}
-        <section className="py-20 sm:py-28 bg-dark-navy/95" style={{ backgroundImage: `radial-gradient(ellipse at 50% 50%, hsl(var(--accent) / 0.05), transparent 70%)` }}>
+        <section className="py-12 sm:py-16 bg-dark-navy/95" style={{ backgroundImage: `radial-gradient(ellipse at 50% 50%, hsl(var(--accent) / 0.05), transparent 70%)` }}>
             <div className="container mx-auto px-4">
                  <motion.div
                     className="text-center mb-12"
