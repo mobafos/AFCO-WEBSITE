@@ -2,13 +2,14 @@ import Image from 'next/image';
 import AnimatedSection from './AnimatedSection';
 
 const affiliations = [
-  { name: 'Prime Advisory Network Ltd. (UK)', logo: 'https://i.postimg.cc/FKzJNHRf/asd.png' },
-  { name: 'RITBA', logo: 'https://i.postimg.cc/KjmPZzbT/10.png' },
-  { name: 'Islamabad Bar Council', logo: 'https://i.postimg.cc/C5JjdgMQ/11.png' },
-  { name: 'IHCBA', logo: 'https://i.postimg.cc/FFxbTjbV/12.png' },
-  { name: 'Punjab Bar Council', logo: 'https://i.postimg.cc/sDDYqvwd/13.png' },
-  { name: 'SECP', logo: 'https://i.postimg.cc/fRVxWpG8/15.png' },
-  { name: 'RCCI', logo: 'https://i.postimg.cc/6pFC8zwt/16.png' },
+  { name: 'Prime Advisory Network Ltd. (UK)', logo: 'https://i.ibb.co/cK1CqQpJ/1.png' },
+  { name: 'RITBA', logo: 'https://i.ibb.co/GQCL0bP6/2.png' },
+  { name: 'Islamabad Bar Council', logo: 'https://i.ibb.co/bR1gSbyH/3.png' },
+  { name: 'IHCBA', logo: 'https://i.ibb.co/8LYgPNKq/4.png' },
+  { name: 'Punjab Bar Council', logo: 'https://i.ibb.co/gMhnNhGt/5.png' },
+  { name: 'SECP', logo: 'https://i.ibb.co/XZTLVCWR/6.png' },
+  { name: 'RCCI', logo: 'https://i.ibb.co/ycsgkJQs/7.png' },
+  { name: 'Rawalpindi Bar Association', logo: 'https://i.ibb.co/21f68kGR/8.png' },
 ];
 
 const Affiliations = () => {
