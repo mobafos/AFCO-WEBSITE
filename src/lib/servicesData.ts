@@ -84,7 +84,7 @@ export const servicesData: Service[] = [
     id: 'human-resource-consultancy',
     title: 'Human Resource Consultancy',
     icon: Users,
-    description: 'Strategic HR services including audits, policy design, system implementation, and staff development to boost workforce efficiency.',
+    description: 'Our Human Resource Consultancy services are designed to enhance organizational efficiency through job analysis and design, workload assessment, and the development of effective HR policies and procedures. We offer training and development programs, conduct HR audits, and create comprehensive HR manuals. Additionally, we assist in the design and implementation of Management Information Systems (MIS) to streamline HR operations and improve workforce management.',
     tagline: "Building your most valuable asset: your people.",
     details: [
         { title: 'Job Analysis & Design', description: 'Defining roles and responsibilities to optimize team structure.' },
@@ -104,7 +104,7 @@ export const servicesData: Service[] = [
     id: 'financial-management-consultancy',
     title: 'Financial & Management Consultancy',
     icon: TrendingUp,
-    description: 'In-depth operational analysis, technology integration, and financial planning to identify opportunities and mitigate risks.',
+    description: 'Our Financial & Management Consultancy focuses on analyzing operations, processes, and technology usage to deliver fast, integrated, and customized solutions. We help clients make informed decisions, identify and respond to emerging trends, and enhance overall performance through strategic, results-driven insights.',
     tagline: "Driving profitability and growth through financial intelligence.",
     details: [
         { title: 'Operational Analysis', description: 'Evaluating business operations to improve efficiency and profitability.' },
@@ -123,7 +123,7 @@ export const servicesData: Service[] = [
     id: 'capacity-building',
     title: 'Capacity Building',
     icon: Handshake,
-    description: 'Strengthening your organization from within through targeted team building, business development, and specialized tax training.',
+    description: 'Our Capacity Building services aim to strengthen internal capabilities through management and organizational development, team building, and business planning. We also provide specialized training in withholding tax and sales tax management, helping businesses enhance performance and ensure compliance.',
     tagline: "Empowering your team to drive organizational growth.",
     details: [
         { title: 'Internal Team Building', description: 'Programs to enhance collaboration and team effectiveness.' },
@@ -142,7 +142,7 @@ export const servicesData: Service[] = [
     id: 'business-strategy',
     title: 'Business Strategy Services',
     icon: Lightbulb,
-    description: 'High-level strategic support including feasibility studies, investment counseling, and project financing to guide your vision.',
+    description: 'Our Business Strategy Services include conducting feasibility studies, performing financial analysis, and offering expert investment counseling and project financing guidance, helping clients make strategic, data-driven business decisions.',
     tagline: "Transforming vision into viable, successful ventures.",
     details: [
         { title: 'Feasibility Studies', description: 'In-depth analysis to assess the viability of new projects or ventures.' },
@@ -161,7 +161,7 @@ export const servicesData: Service[] = [
     id: 'other-consultancies',
     title: 'Other Consultancies',
     icon: Cpu,
-    description: 'A range of specialized advisory services, including legal drafting, on-call advisory, and accounting software implementation.',
+    description: 'Our Other Consultancies cover the drafting of various deeds and agreements, providing legal advisory services on a monthly or case-by-case basis, and offering accounting and inventory software analysis and training to support operational efficiency and compliance.',
     tagline: "Specialized support for your unique business needs.",
     details: [
         { title: 'Deed & Contract Drafting', description: 'Professional drafting and review of legal documents.' },
@@ -178,7 +178,7 @@ export const servicesData: Service[] = [
     id: 'trainings-courses',
     title: 'Trainings & Taxation Courses',
     icon: Presentation,
-    description: 'Nationally recognized training workshops and courses developed in collaboration with leading institutions like SMEDA and USAID.',
+    description: "Our Trainings and Taxation Courses include in-house and outsourced programs on tax management, e-filing, and corporate services. We've partnered with SMEDA, various Chambers of Commerce, and organizations like USAID and CNFA to deliver training across major cities and online. Notably, we’ve conducted a nationwide Training of Trainers (ToT) on Income Tax and Sales Tax E-Filing and Compliance, empowering professionals and businesses throughout Pakistan.",
     tagline: "Sharing knowledge to elevate industry standards.",
     details: [
         { title: 'National-Level Workshops', description: 'Leading seminars and workshops across Pakistan.' },
@@ -193,3 +193,5 @@ export const servicesData: Service[] = [
     ]
   },
 ];
+
+    
