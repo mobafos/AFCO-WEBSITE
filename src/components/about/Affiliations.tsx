@@ -80,14 +80,14 @@ const Affiliations = () => {
             ref={scrollerRef}
             className="relative w-full overflow-x-auto hide-scrollbar [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]"
           >
-            <div className="flex items-center gap-24">
+            <div className="flex items-center gap-16">
               {duplicatedLogos.map((aff, index) => (
                 <div key={`${aff.name}-${index}`} className="flex-shrink-0">
                   <Image 
                     src={aff.logo} 
                     alt={`${aff.name} Logo`} 
-                    width={150} 
-                    height={150} 
+                    width={250} 
+                    height={250} 
                     className="object-contain filter grayscale hover:grayscale-0 contrast-125 hover:contrast-100 transition-all duration-300" 
                     data-ai-hint="logo company" 
                   />
