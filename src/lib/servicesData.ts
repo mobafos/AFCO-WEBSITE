@@ -54,12 +54,12 @@ export const servicesData: Service[] = [
     description: 'Our Corporate Advisory Services support the formation and management of Private/Public Companies, NGOs, Foundations, and Business Associations. We handle company liquidation, SECP compliance, legal and secretarial filings, and the registration/modification of charges, ensuring complete corporate structuring and regulatory support.',
     tagline: "Your trusted partner in corporate governance and compliance.",
     details: [
-        { title: 'Company Formation & Structuring', description: 'Setting up Private/Public Companies, NGOs, Foundations (with/without shareholding), and Business Associations.' },
-        { title: 'Liquidation & Winding Up', description: 'Guiding all types of companies through liquidation and winding up, including all regulatory formalities.' },
-        { title: 'SECP Representation', description: 'Serving as authorized representatives before the Securities & Exchange Commission of Pakistan (SECP).' },
-        { title: 'Corporate & Secretarial Support', description: 'Providing technical advice, document drafting/vetting, and serving as Company Secretary or Legal Advisor.' },
-        { title: 'Statutory Filings', description: 'Preparation and submission of statutory forms and returns to the SECP as required by the Companies Ordinance.' },
-        { title: 'Charge & Document Filings', description: 'Drafting and filing documents for registration/modification of charges and other legal formalities.' },
+        { title: 'Company Formation & Structuring', description: 'Advisory and assistance in setting up Private Limited Companies, Public Limited Companies, NGOs, Foundations (with or without shares), and Business Associations.' },
+        { title: 'Liquidation & Winding Up', description: 'Handling liquidation and winding up of any type of company and completing all related formalities.' },
+        { title: 'SECP Representation', description: 'Representing clients in dealings with the Securities & Exchange Commission of Pakistan (SECP).' },
+        { title: 'Corporate & Secretarial Support', description: 'Providing corporate technical advice and secretarial services, including acting as company secretary and legal advisor.' },
+        { title: 'Statutory Filings', description: 'Preparation and submission of forms and returns to SECP as required under the Companies Ordinance.' },
+        { title: 'Charge & Document Filings', description: 'Preparation and submission of documentation for the registration of charges and any modifications related thereto.' },
     ],
     benefits: [
         "Establish your business on a solid legal foundation.",
@@ -75,10 +75,13 @@ export const servicesData: Service[] = [
     description: 'Our Bookkeeping, Accountancy & Management Reporting services include maintaining accurate financial records on a daily, weekly, fortnightly, monthly, or annual basis, with both manual and computerized systems. All bookkeeping is aligned with Income Tax, Sales Tax, and Corporate law requirements. We also provide customized management reports to support informed decision-making and financial planning.',
     tagline: "Accurate financial insights for strategic decision-making.",
     details: [
-        { title: 'Daily to Yearly Bookkeeping', description: 'Comprehensive recording of all financial transactions.' },
-        { title: 'Manual & Digital Systems', description: 'Expertise in both traditional and modern accounting platforms.' },
-        { title: 'Custom Reporting', description: 'Tailored financial reports for management and stakeholders.' },
-        { title: 'Compliance with Law', description: 'Ensuring all bookkeeping aligns with tax and corporate regulations.' },
+        { title: 'Flexible Bookkeeping Services', description: 'Bookkeeping and accounting services on a daily, weekly, fortnightly, monthly, or yearly basis.' },
+        { title: 'Manual Accounts Preparation', description: 'Preparation of manual books of accounts.' },
+        { title: 'Computerized Accounts Preparation', description: 'Preparation of computerized books of accounts.' },
+        { title: 'Income Tax Law Compliance', description: 'Compliance with prevailing Income Tax laws.' },
+        { title: 'Sales Tax Law Compliance', description: 'Compliance with prevailing Sales Tax laws.' },
+        { title: 'Corporate Law Compliance', description: 'Compliance with prevailing Corporate laws.' },
+        { title: 'Customized Management Reporting', description: 'Customized management reporting services.' },
     ],
     benefits: [
         "Maintain pristine, audit-ready financial records at all times.",
@@ -114,10 +117,12 @@ export const servicesData: Service[] = [
     description: 'Our Financial & Management Consultancy focuses on analyzing operations, processes, and technology usage to deliver fast, integrated, and customized solutions. We help clients make informed decisions, identify and respond to emerging trends, and enhance overall performance through strategic, results-driven insights.',
     tagline: "Driving profitability and growth through financial intelligence.",
     details: [
-        { title: 'Operational Analysis', description: 'Evaluating business operations to improve efficiency and profitability.' },
-        { title: 'Technology Integration', description: 'Advising on and implementing financial technology solutions.' },
-        { title: 'Financial Planning', description: 'Developing robust financial models and long-term plans.' },
-        { title: 'Trend & Risk Forecasting', description: 'Analyzing market data to predict future trends and identify risks.' },
+        { title: 'Operations & Process Analysis', description: 'Analysis of a wide range of operations and processes.' },
+        { title: 'Technology Usage Evaluation', description: 'Evaluation of current use of technologies within the organization.' },
+        { title: 'Integrated & Customized Solutions', description: 'Development of fast, integrated, and customized solutions.' },
+        { title: 'Informed Decision-Making Support', description: 'Support for effective and informed decision-making.' },
+        { title: 'Business Trend Identification', description: 'Identification and anticipation of emerging business trends.' },
+        { title: 'Results-Oriented Performance Improvement', description: 'Consultancy focused on results-oriented performance improvement.' },
     ],
     benefits: [
         "Uncover hidden opportunities for efficiency and cost savings.",
@@ -133,10 +138,12 @@ export const servicesData: Service[] = [
     description: 'Our Capacity Building services aim to strengthen internal capabilities through management and organizational development, team building, and business planning. We also provide specialized training in withholding tax and sales tax management, helping businesses enhance performance and ensure compliance.',
     tagline: "Empowering your team to drive organizational growth.",
     details: [
-        { title: 'Internal Team Building', description: 'Programs to enhance collaboration and team effectiveness.' },
-        { title: 'Business Development', description: 'Strategies and training to foster sustainable growth.' },
-        { title: 'Tax Training', description: 'Specialized workshops on Withholding Tax and Sales Tax.' },
-        { title: 'Organizational Growth', description: 'Holistic approaches to scaling your organization.' },
+        { title: 'Management Development', description: 'Developing leadership skills for enhanced organizational performance.' },
+        { title: 'Organizational Development', description: 'Improving structures and processes for business growth.' },
+        { title: 'Team Building', description: 'Fostering collaborative and high-performing team environments.' },
+        { title: 'Business Planning & Development', description: 'Creating strategic plans for sustainable business expansion.' },
+        { title: 'Withholding Tax Management', description: 'Expert guidance and training on withholding tax compliance.' },
+        { title: 'Sales Tax Management', description: 'Comprehensive management and advisory on sales tax matters.' },
     ],
     benefits: [
         "Foster a collaborative and high-performing team culture.",
@@ -152,10 +159,8 @@ export const servicesData: Service[] = [
     description: 'Our Business Strategy Services include conducting feasibility studies, performing financial analysis, and offering expert investment counseling and project financing guidance, helping clients make strategic, data-driven business decisions.',
     tagline: "Transforming vision into viable, successful ventures.",
     details: [
-        { title: 'Feasibility Studies', description: 'In-depth analysis to assess the viability of new projects or ventures.' },
-        { title: 'Investment Counseling', description: 'Expert advice for making sound investment decisions.' },
-        { title: 'Project Financing', description: 'Assistance in securing funding for major projects.' },
-        { title: 'Strategic Planning', description: 'Facilitating long-term business planning and goal setting.' },
+        { title: 'Feasibility Studies & Financial Analysis', description: 'Feasibility studies and financial analysis.' },
+        { title: 'Investment Counseling & Project Financing', description: 'Investment counseling and project financing.' },
     ],
     benefits: [
         "Validate your business ideas with comprehensive feasibility studies.",
@@ -171,9 +176,9 @@ export const servicesData: Service[] = [
     description: 'Our Other Consultancies cover the drafting of various deeds and agreements, providing legal advisory services on a monthly or case-by-case basis, and offering accounting and inventory software analysis and training to support operational efficiency and compliance.',
     tagline: "Specialized support for your unique business needs.",
     details: [
-        { title: 'Deed & Contract Drafting', description: 'Professional drafting and review of legal documents.' },
-        { title: 'Monthly & On-Call Legal Advisory', description: 'Retainer-based legal support for ongoing needs.' },
-        { title: 'Software Review & Training', description: 'Guidance on inventory and accounting software.' },
+        { title: 'Deed & Agreement Preparation', description: 'Preparation of any type of deed and agreement.' },
+        { title: 'Flexible Legal Advisory', description: 'Legal advisorship on monthly and case-to-case basis.' },
+        { title: 'Software Analysis & Training', description: 'Accounting and inventory software analysis and training thereof.' },
     ],
     benefits: [
         "Protect your interests with professionally drafted legal agreements.",
@@ -200,5 +205,3 @@ export const servicesData: Service[] = [
     ]
   },
 ];
-
-    
