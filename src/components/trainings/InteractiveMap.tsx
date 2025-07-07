@@ -20,6 +20,7 @@ const cities = [
   { name: 'Abbottabad', top: '27%', left: '52%', programs: 'Capacity Building' },
   { name: 'Swabi', top: '29%', left: '48%', programs: 'E-Filing Workshop' },
   { name: 'Attock', top: '32%', left: '49%', programs: 'Corporate Services Training' },
+  { name: 'Muzaffarabad', top: '28%', left: '56%', programs: 'Leadership Training' },
 ];
 
 interface InteractiveMapProps {
