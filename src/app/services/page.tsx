@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import ServiceCard from '@/components/ServiceCard';
 import ServicesSidebar from '@/components/ServicesSidebar';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
+import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 
 const servicesData = [
   {
@@ -202,6 +203,7 @@ export default function ServicesPage() {
 
       </main>
       <Footer />
+      <FloatingSocialMenu />
       <ScrollToTopButton />
     </div>
   );
