@@ -154,6 +154,15 @@ export default {
           'from': { transform: 'scaleY(0)' },
           'to': { transform: 'scaleY(1)' },
         },
+        'dropdown-in': {
+          '0%': { opacity: '0', transform: 'translateY(-10px) scale(0.98)' },
+          '70%': { opacity: '1', transform: 'translateY(2px) scale(1.01)' },
+          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        'dropdown-out': {
+            'from': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            'to': { opacity: '0', transform: 'translateY(-10px) scale(0.98)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -165,6 +174,8 @@ export default {
         'drawer-item-slide-in': 'drawer-item-slide-in 0.5s ease-out forwards',
         'logo-pop-in': 'logo-pop-in 0.6s ease-out forwards',
         'timeline-growth': 'timeline-growth 2s ease-out forwards',
+        'dropdown-in': 'dropdown-in 0.3s ease-out',
+        'dropdown-out': 'dropdown-out 0.2s ease-in',
       },
       letterSpacing: {
         '2px': '2px',
