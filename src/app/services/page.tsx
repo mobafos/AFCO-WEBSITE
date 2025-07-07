@@ -110,6 +110,17 @@ export default function ServicesPage() {
                 className="absolute top-0 left-0 w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-dark-navy/60" />
+              <div
+                className="absolute inset-0"
+                style={{
+                  backgroundImage: `
+                    radial-gradient(circle at top left, hsl(var(--primary) / 0.1), transparent 35%),
+                    radial-gradient(circle at top right, hsl(var(--accent) / 0.1), transparent 35%),
+                    radial-gradient(circle at bottom left, hsl(var(--accent) / 0.1), transparent 35%),
+                    radial-gradient(circle at bottom right, hsl(var(--primary) / 0.1), transparent 35%)
+                  `,
+                }}
+              />
 
               {/* Floating SVG Elements */}
               <div className="absolute inset-0 hidden md:block">
@@ -125,7 +136,7 @@ export default function ServicesPage() {
               <div className="max-w-4xl mx-auto">
                  <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold mb-6 leading-tight">
-                        Pakistan’s Most Trusted Experts in Tax, Legal & Corporate Advisory Services
+                        Pakistan’s Most Trusted Experts in <span className="text-primary">Tax</span>, <span className="text-primary">Legal</span> & <span className="text-primary">Corporate</span> Advisory Services
                     </h1>
                     <p className="mt-4 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
                         Discover AFCO LLP’s complete range of professional services — trusted by 5,000+ clients worldwide for compliance, strategy, and sustainable growth.
@@ -137,8 +148,8 @@ export default function ServicesPage() {
                     <div className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-12">
                         {stats.map((stat, index) => (
                            <React.Fragment key={index}>
-                                <div className="flex flex-col items-center text-center">
-                                    <p className="text-4xl md:text-5xl font-bold text-white">
+                                <div className="flex flex-col items-center text-center transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_hsl(var(--primary)/0.6)]">
+                                    <p className="text-5xl md:text-6xl font-extrabold text-primary">
                                         <AnimatedCounter value={stat.value} />{stat.suffix}
                                     </p>
                                     <p className="text-sm uppercase text-gray-300 mt-1 tracking-wider whitespace-pre-line">{stat.label}</p>
@@ -170,6 +181,7 @@ export default function ServicesPage() {
                 <ArrowDown className="h-8 w-8 text-white animate-bounce" />
               </a>
             </div>
+            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-dark-navy to-transparent" />
         </section>
 
         {/* Main Content Section */}
@@ -219,3 +231,4 @@ export default function ServicesPage() {
     </div>
   );
 }
+
