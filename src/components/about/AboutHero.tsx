@@ -17,11 +17,11 @@ const AboutHero = () => {
   };
 
   const floatingIcons = [
-    { icon: Scale, className: 'absolute top-[15%] left-[10%] h-12 w-12 text-primary/10 animate-float-1' },
-    { icon: Briefcase, className: 'absolute top-[30%] right-[15%] h-16 w-16 text-primary/10 animate-float-2' },
-    { icon: FileText, className: 'absolute bottom-[20%] left-[20%] h-14 w-14 text-primary/10 animate-float-3' },
-    { icon: Landmark, className: 'absolute bottom-[35%] right-[25%] h-12 w-12 text-primary/10 animate-float-1' },
-    { icon: Users, className: 'absolute top-[60%] left-[5%] h-16 w-16 text-primary/10 animate-float-2' },
+    { icon: Scale, className: 'absolute top-[15%] left-[10%] h-12 w-12 text-primary/20 animate-float-1' },
+    { icon: Briefcase, className: 'absolute top-[30%] right-[15%] h-16 w-16 text-primary/20 animate-float-2' },
+    { icon: FileText, className: 'absolute bottom-[20%] left-[20%] h-14 w-14 text-primary/20 animate-float-3' },
+    { icon: Landmark, className: 'absolute bottom-[35%] right-[25%] h-12 w-12 text-primary/20 animate-float-1' },
+    { icon: Users, className: 'absolute top-[60%] left-[5%] h-16 w-16 text-primary/20 animate-float-2' },
   ];
 
   return (
