@@ -72,7 +72,7 @@ const Navbar = () => {
   const navLinks = [
     { href: '/', label: 'Home', icon: Home },
     { href: '/services', label: 'Services', icon: Briefcase },
-    { href: '#about', label: 'About', icon: Info },
+    { href: '/about', label: 'About', icon: Info },
     { href: '#team', label: 'Team', icon: Users },
     { href: '#contact', label: 'Contact', icon: Mail },
   ];
