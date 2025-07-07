@@ -38,15 +38,6 @@ const stats = [
   { icon: ShieldCheck, value: 25, label: 'Years of Experience' },
 ];
 
-const recognitions = [
-  'SECP Registered Limited Liability Partnership',
-  'Registered Income Tax Bar Association (RITBA)',
-  'Islamabad & Punjab Bar Council Memberships',
-  'Prime Advisory Network (UK) Affiliate',
-  'Islamabad High Court Bar Association (IHCBA)',
-  'Rawalpindi Chamber of Commerce (RCCI)',
-];
-
 const Achievements = () => {
   return (
     <section className="py-20 sm:py-28 bg-dark-navy/95" style={{ backgroundImage: `radial-gradient(ellipse at 50% 50%, hsl(var(--accent) / 0.05), transparent 70%)` }}>
@@ -76,19 +67,6 @@ const Achievements = () => {
             </AnimatedSection>
           ))}
         </div>
-
-        <AnimatedSection delay={0.3}>
-          <div className="text-center">
-            <h3 className="text-3xl font-headline font-bold text-white mb-8">Key Recognitions & Certifications</h3>
-            <div className="flex flex-wrap justify-center gap-4">
-              {recognitions.map(rec => (
-                <div key={rec} className="bg-accent/10 text-accent font-semibold px-4 py-2 rounded-full border border-accent/20">
-                  {rec}
-                </div>
-              ))}
-            </div>
-          </div>
-        </AnimatedSection>
       </div>
     </section>
   );
