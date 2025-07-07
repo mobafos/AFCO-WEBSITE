@@ -74,13 +74,13 @@ export default function ServiceDetailPage({ params: { slug } }: { params: { slug
           </div>
         </section>
 
-        <div className="container mx-auto px-4 py-20 sm:py-28">
+        <div className="container mx-auto px-4 pt-16 sm:pt-24 pb-20 sm:pb-28">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-8 items-start">
                 {/* Main Content */}
                 <div className="lg:col-span-2 space-y-16">
                     {/* Sub-services */}
                     <section>
-                        <h2 className="text-3xl font-headline font-bold text-primary mb-6">What We Offer</h2>
+                        <h2 className="text-4xl font-headline font-bold text-primary mb-6">What We Offer</h2>
                         <div className="grid sm:grid-cols-2 gap-6">
                             {service.details.map((detail, index) => (
                                 <div key={detail.title} className="bg-white/5 p-4 rounded-lg flex items-start gap-4 transition-all duration-300 hover:bg-white/10 hover:scale-105 opacity-0 animate-fade-in-up" style={{ animationDelay: `${index * 100}ms`}}>
