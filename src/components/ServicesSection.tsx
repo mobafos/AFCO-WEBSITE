@@ -6,21 +6,25 @@ import TiltedCard from './TiltedCard';
 import { Button } from './ui/button';
 import Link from 'next/link';
 import {
-  BookOpen, Calculator, FileSignature, Lightbulb, Presentation, Receipt, Scale, ShieldCheck, Users
+  BookOpen, Calculator, Cpu, Handshake, Lightbulb, Presentation, Receipt, Scale, TrendingUp, Users
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Particles from './Particles';
 
 const icons = {
-  Receipt, Scale, Calculator, Users, Presentation, Lightbulb, BookOpen, ShieldCheck, FileSignature,
+  Receipt, Scale, BookOpen, Users, TrendingUp, Handshake, Lightbulb, Cpu, Presentation, Calculator
 };
 
 const services = [
-  { title: 'Taxation Services', id: 'taxation-services', description: 'We provide end-to-end solutions in direct and indirect taxation, from planning to compliance and representation.', icon: 'Receipt', category: 'Tax', imageSrc: 'https://images.pexels.com/photos/6863176/pexels-photo-6863176.jpeg' },
-  { title: 'Corporate & Legal Advisory', id: 'corporate-advisory', description: 'We handle company formation, SECP compliance, legal drafting, and corporate restructuring for all business types.', icon: 'Scale', category: 'Legal', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/5e4a527d-a347-42f3-a491-d4c91cd3e2ea/segments/2:4:1/Flux_Dev_Create_an_ultrarealistic_image_of_a_clean_modern_offi_1.jpg' },
-  { title: 'Financial & Accounting', id: 'bookkeeping-accounting', description: 'We offer bookkeeping, reporting, financial planning, and control support to enable informed business decisions.', icon: 'Calculator', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/5ce4898a-f255-45b6-9082-58d437a5f56a/segments/2:4:1/Flux_Dev_Generate_an_ultrarealistic_image_of_a_highend_workspa_1.jpg', imageObjectPosition: 'left' },
-  { title: 'HR & Organizational Consulting', id: 'human-resource-consultancy', description: 'We conduct HR audits, design policies, implement MIS, and support staff development to enhance workforce efficiency.', icon: 'Users', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/8e9a5c90-d461-4bb2-88ab-b7bfe9b30234/segments/2:4:1/Flux_Dev_Create_a_hyperrealistic_image_of_a_modern_meeting_tab_1.jpg' },
-  { title: 'Capacity Building & Trainings', id: 'trainings-courses', description: 'We lead nationwide trainings on taxation, e-filing, compliance, and business growth with top institutions.', icon: 'Presentation', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/05df61d1-492f-4609-b556-217b3e2fe255/segments/2:4:1/Flux_Dev_Create_an_ultrarealistic_image_of_an_interactive_trai_1.jpg' },
+  { title: 'Taxation Services', id: 'taxation-services', description: 'End-to-end solutions in direct and indirect taxation, from planning to compliance and representation.', icon: 'Receipt', category: 'Tax', imageSrc: 'https://images.pexels.com/photos/6863176/pexels-photo-6863176.jpeg' },
+  { title: 'Corporate Advisory', id: 'corporate-advisory', description: 'Company formation, SECP compliance, legal drafting, and corporate restructuring for all business types.', icon: 'Scale', category: 'Legal', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/5e4a527d-a347-42f3-a491-d4c91cd3e2ea/segments/2:4:1/Flux_Dev_Create_an_ultrarealistic_image_of_a_clean_modern_offi_1.jpg' },
+  { title: 'Bookkeeping & Accountancy', id: 'bookkeeping-accounting', description: 'Maintaining accurate financial records aligned with all tax and corporate law requirements.', icon: 'BookOpen', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/5ce4898a-f255-45b6-9082-58d437a5f56a/segments/2:4:1/Flux_Dev_Generate_an_ultrarealistic_image_of_a_highend_workspa_1.jpg', imageObjectPosition: 'left' },
+  { title: 'HR Consultancy', id: 'human-resource-consultancy', description: 'Enhancing organizational efficiency through job analysis, HR policy development, and staff training.', icon: 'Users', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/8e9a5c90-d461-4bb2-88ab-b7bfe9b30234/segments/2:4:1/Flux_Dev_Create_a_hyperrealistic_image_of_a_modern_meeting_tab_1.jpg' },
+  { title: 'Financial & Management', id: 'financial-management-consultancy', description: 'Analyzing operations and processes to deliver customized solutions and enhance performance.', icon: 'TrendingUp', category: 'Corporate', imageSrc: 'https://images.pexels.com/photos/7567443/pexels-photo-7567443.jpeg' },
+  { title: 'Capacity Building', id: 'capacity-building', description: 'Strengthening internal capabilities through management development and specialized tax training.', icon: 'Handshake', category: 'Corporate', imageSrc: 'https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg' },
+  { title: 'Business Strategy', id: 'business-strategy', description: 'Conducting feasibility studies, financial analysis, and offering expert investment counseling.', icon: 'Lightbulb', category: 'Corporate', imageSrc: 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg' },
+  { title: 'Other Consultancies', id: 'other-consultancies', description: 'Drafting of legal deeds, monthly legal advisory, and accounting software training.', icon: 'Cpu', category: 'Legal', imageSrc: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg' },
+  { title: 'Trainings & Courses', id: 'trainings-courses', description: 'In-house and outsourced programs on tax management, e-filing, and corporate services nationwide.', icon: 'Presentation', category: 'Corporate', imageSrc: 'https://cdn.leonardo.ai/users/be942946-f7ad-46b8-b00f-f8c6bf7010eb/generations/05df61d1-492f-4609-b556-217b3e2fe255/segments/2:4:1/Flux_Dev_Create_an_ultrarealistic_image_of_an_interactive_trai_1.jpg' },
 ];
 
 const ServicesSection = () => {
