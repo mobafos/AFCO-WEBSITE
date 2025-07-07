@@ -255,8 +255,8 @@ const Navbar = () => {
                                         <link.icon className="h-5 w-5" />
                                         <span>{link.label}</span>
                                       </AccordionTrigger>
-                                      <AccordionContent>
-                                        <ul className="flex flex-col space-y-1 pt-2 pl-8">
+                                      <AccordionContent className="pt-2">
+                                        <ul className="flex flex-col space-y-1 pl-6">
                                           {servicesData.map(service => (
                                             <li key={service.id}>
                                               <SheetClose asChild>
