@@ -1,20 +1,10 @@
-
 'use client';
 
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Download, Briefcase, Scale, BarChart, Folder, ClipboardCheck } from 'lucide-react';
+import { Download } from 'lucide-react';
 import Link from 'next/link';
 import StatItem from '../StatItem';
-
-const floatingIcons = [
-  { icon: Scale, className: 'absolute top-[10%] left-[5%] h-16 w-16 text-primary opacity-10 -rotate-12 filter blur-sm' },
-  { icon: BarChart, className: 'absolute top-[20%] right-[10%] h-14 w-14 text-accent opacity-10 rotate-6 filter blur-sm' },
-  { icon: Briefcase, className: 'absolute bottom-[15%] left-[20%] h-16 w-16 text-primary opacity-10 rotate-12 filter blur-sm' },
-  { icon: Folder, className: 'absolute bottom-[25%] right-[25%] h-12 w-12 text-accent opacity-10 -rotate-6 filter blur-sm' },
-  { icon: ClipboardCheck, className: 'absolute top-[60%] right-[5%] h-14 w-14 text-primary opacity-10 rotate-10 filter blur-sm' },
-  { icon: Scale, className: 'absolute bottom-[10%] left-[55%] h-12 w-12 text-accent opacity-10 rotate-3 filter blur-sm' },
-];
 
 const AboutHero = () => {
   const headline1 = "Leading Tax, Legal & Corporate Advisors in Pakistan".split(" ");
@@ -28,48 +18,28 @@ const AboutHero = () => {
 
   return (
     <section className="relative w-full flex flex-col justify-center items-center text-center py-24 md:py-36 overflow-hidden bg-dark-navy text-white">
-      {/* Abstract Background */}
-      <div className="absolute inset-0 z-0 bg-dark-navy">
-         <div
-            className="absolute inset-0"
-            style={{
-                backgroundImage: `
-                    linear-gradient(to bottom right, hsl(var(--primary) / 0.05), transparent 50%),
-                    radial-gradient(ellipse at 15% 25%, hsl(var(--accent) / 0.1), transparent 70%),
-                    radial-gradient(ellipse at 85% 75%, hsl(var(--accent) / 0.1), transparent 70%)
-                `
-            }}
+      {/* Video Background */}
+      <div aria-hidden="true" className="absolute inset-0 z-0">
+        <video
+          src="https://videos.pexels.com/video-files/4417681/4417681-hd_1920_1080_30fps.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover"
         />
-        <div 
-          className="absolute inset-0 opacity-[0.02] mix-blend-soft-light"
+        <div className="absolute inset-0 bg-black/60" />
+        <div
+          className="absolute inset-0"
           style={{
-            backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")"
+            backgroundImage: `
+              radial-gradient(circle at top left, hsl(var(--primary) / 0.2), transparent 40%),
+              radial-gradient(circle at top right, hsl(var(--primary) / 0.2), transparent 40%),
+              radial-gradient(circle at bottom left, hsl(var(--primary) / 0.2), transparent 40%),
+              radial-gradient(circle at bottom right, hsl(var(--primary) / 0.2), transparent 40%)
+            `,
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-dark-navy/50 via-dark-navy/80 to-dark-navy" />
-      </div>
-
-      {/* Floating Background Icons */}
-      <div className="absolute inset-0 z-10 hidden md:block">
-        {floatingIcons.map((item, index) => {
-          const Icon = item.icon;
-          return (
-            <motion.div
-              key={index}
-              className={item.className}
-              initial={{ y: 0, x: 0 }}
-              animate={{ y: [-10, 10, -10], x: [-5, 5, -5] }}
-              transition={{
-                duration: 12 + index * 3,
-                repeat: Infinity,
-                repeatType: 'mirror',
-                ease: 'easeInOut'
-              }}
-            >
-              <Icon />
-            </motion.div>
-          );
-        })}
       </div>
       
       {/* Main Content */}
