@@ -45,7 +45,7 @@ export const servicesData: Service[] = [
     id: 'corporate-advisory',
     title: 'Corporate Advisory Services',
     icon: Scale,
-    description: 'Expert guidance on company formation, SECP compliance, legal drafting, and corporate restructuring for all business types.',
+    description: 'Our Corporate Advisory Services support the formation and management of Private/Public Companies, NGOs, Foundations, and Business Associations. We handle company liquidation, SECP compliance, legal and secretarial filings, and the registration/modification of charges, ensuring complete corporate structuring and regulatory support.',
     tagline: "Your trusted partner in corporate governance and compliance.",
     details: [
         { title: 'Company Incorporation', description: 'Handling formation for Private, Public, NGO, and Foundations.' },
