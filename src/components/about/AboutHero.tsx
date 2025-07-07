@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Download } from 'lucide-react';
+import { Download, Scale, Briefcase, FileText, Landmark, Users } from 'lucide-react';
 import Link from 'next/link';
 import StatItem from '../StatItem';
 
@@ -16,9 +16,17 @@ const AboutHero = () => {
     visible: { opacity: 1, y: 0 },
   };
 
+  const floatingIcons = [
+    { icon: Scale, className: 'absolute top-[15%] left-[10%] h-12 w-12 text-primary/10 animate-float-1' },
+    { icon: Briefcase, className: 'absolute top-[30%] right-[15%] h-16 w-16 text-primary/10 animate-float-2' },
+    { icon: FileText, className: 'absolute bottom-[20%] left-[20%] h-14 w-14 text-primary/10 animate-float-3' },
+    { icon: Landmark, className: 'absolute bottom-[35%] right-[25%] h-12 w-12 text-primary/10 animate-float-1' },
+    { icon: Users, className: 'absolute top-[60%] left-[5%] h-16 w-16 text-primary/10 animate-float-2' },
+  ];
+
   return (
     <section className="relative w-full flex flex-col justify-center items-center text-center py-24 md:py-36 overflow-hidden bg-dark-navy text-white">
-      {/* Video Background */}
+      {/* Background elements */}
       <div aria-hidden="true" className="absolute inset-0 z-0">
         <video
           src="https://videos.pexels.com/video-files/4417681/4417681-hd_1920_1080_30fps.mp4"
@@ -40,6 +48,17 @@ const AboutHero = () => {
             `,
           }}
         />
+
+        {/* Floating SVG Icons */}
+        <div className="absolute inset-0 hidden md:block">
+          {floatingIcons.map((item, index) => {
+            const Icon = item.icon;
+            return <Icon key={index} className={item.className} />;
+          })}
+        </div>
+
+        {/* Bottom Fade Effect */}
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-dark-navy to-transparent pointer-events-none" />
       </div>
       
       {/* Main Content */}
