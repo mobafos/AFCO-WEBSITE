@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import TestimonialsSection from '@/components/TestimonialsSection';
+import ClientLogos from '@/components/ClientLogos';
 
 // New About Page Components
 import AboutHero from '@/components/about/AboutHero';
@@ -31,6 +32,9 @@ export default function AboutPage() {
         <TestimonialsSection />
         <VisualJourney />
         <FoundersQuote />
+        <div className="py-20">
+          <ClientLogos />
+        </div>
         <Footer />
       </main>
       <FloatingSocialMenu />
