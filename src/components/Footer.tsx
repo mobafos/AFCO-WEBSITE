@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -122,7 +121,7 @@ const Footer = () => {
           {/* RIGHT SIDE: Talk to Us */}
           <div className="space-y-4">
             <h3 className="text-xl font-headline font-bold text-primary text-center lg:text-left">Talk to Us</h3>
-            <ContactForm />
+            <ContactForm textareaClassName="lg:min-h-[420px]" />
           </div>
         </div>
         

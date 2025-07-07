@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -24,6 +23,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Send } from 'lucide-react';
 import { servicesData } from '@/lib/servicesData';
+import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -44,7 +44,7 @@ const formSchema = z.object({
     }),
 });
 
-export function ContactForm() {
+export function ContactForm({ textareaClassName }: { textareaClassName?: string }) {
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -142,7 +142,10 @@ export function ContactForm() {
               <FormControl>
                 <Textarea
                   placeholder="Your Message"
-                  className="resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[160px]"
+                  className={cn(
+                    "resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[160px]",
+                    textareaClassName
+                  )}
                   {...field}
                 />
               </FormControl>
