@@ -22,6 +22,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Send } from 'lucide-react';
+import { servicesData } from '@/lib/servicesData';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -119,11 +120,11 @@ export function ContactForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  <SelectItem value="Taxation">Taxation Services</SelectItem>
-                  <SelectItem value="Legal">Corporate & Legal Advisory</SelectItem>
-                  <SelectItem value="Accounting">Financial & Accounting</SelectItem>
-                  <SelectItem value="HR">HR & Organizational Consulting</SelectItem>
-                  <SelectItem value="Training">Capacity Building & Trainings</SelectItem>
+                  {servicesData.map((service) => (
+                    <SelectItem key={service.id} value={service.title}>
+                      {service.title}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               <FormMessage />
