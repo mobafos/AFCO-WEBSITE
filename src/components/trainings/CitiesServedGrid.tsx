@@ -36,11 +36,11 @@ const CitiesServedGrid = () => {
           </p>
         </motion.div>
         <TooltipProvider>
-          <div className="flex flex-wrap justify-center -mx-3">
+          <div className="flex flex-wrap justify-center gap-6">
             {cities.map((city, index) => (
               <motion.div
                 key={city}
-                className="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 px-3 mb-6"
+                className="flex-grow-0 flex-shrink-0 w-full sm:w-[calc(50%-0.75rem)] md:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.125rem)]"
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.5 }}
@@ -49,7 +49,7 @@ const CitiesServedGrid = () => {
               >
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Card className="group h-full bg-white/5 border border-white/10 text-center transition-all duration-300 hover:!border-primary hover:bg-primary/10 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2">
+                    <Card className="group w-full h-full bg-white/5 border border-white/10 text-center transition-all duration-300 hover:!border-primary hover:bg-primary/10 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2">
                       <CardContent className="p-6">
                         <MapPin className="h-10 w-10 mx-auto text-primary mb-4 transition-transform duration-300 group-hover:scale-110" />
                         <h3 className="text-xl font-bold text-white">{city}</h3>
