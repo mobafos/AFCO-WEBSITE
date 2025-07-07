@@ -54,7 +54,7 @@ const WhoWeAre = () => {
             </div>
             <div className="relative h-96 lg:h-full min-h-[400px] rounded-lg overflow-hidden shadow-2xl shadow-primary/20">
               <Image
-                src="https://plus.unsplash.com/premium_photo-1661497675847-2075003562fd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                src="https://images.pexels.com/photos/7144251/pexels-photo-7144251.jpeg"
                 alt="AFCO team working in a modern office"
                 fill
                 className="object-cover transition-transform duration-500 hover:scale-105"
