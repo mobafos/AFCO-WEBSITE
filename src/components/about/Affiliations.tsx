@@ -62,10 +62,10 @@ const Affiliations = () => {
   }, [startScrolling, stopScrolling]);
 
   return (
-    <section className="py-20 sm:py-28 bg-dark-navy">
+    <section className="py-12 sm:py-16 bg-dark-navy">
       <div className="container mx-auto px-4">
         <AnimatedSection>
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-headline font-bold">
               <span className="text-primary">Affiliations & </span>
               <span className="text-accent">Memberships</span>
@@ -80,7 +80,7 @@ const Affiliations = () => {
             ref={scrollerRef}
             className="relative w-full overflow-x-auto hide-scrollbar [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]"
           >
-            <div className="flex items-center gap-16">
+            <div className="flex items-center gap-4">
               {duplicatedLogos.map((aff, index) => (
                 <div key={`${aff.name}-${index}`} className="flex-shrink-0">
                   <Image 
