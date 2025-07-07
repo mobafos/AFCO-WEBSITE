@@ -55,14 +55,6 @@ const ServicesSidebar: React.FC<ServicesSidebarProps> = ({ services }) => {
     };
   }, [services]);
 
-  // Scroll active item into view
-  useEffect(() => {
-    const activeItem = document.querySelector(`[data-service-id="${activeId}"]`);
-    if (activeItem && sidebarRef.current) {
-      activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }, [activeId]);
-
   return (
     <div ref={sidebarRef} className="bg-white/5 border border-primary/20 rounded-lg p-4 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20 max-h-[80vh] overflow-y-auto hide-scrollbar">
       <h3 className="font-headline text-xl font-bold text-primary mb-4 px-2">

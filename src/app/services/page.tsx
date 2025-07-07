@@ -97,7 +97,7 @@ export default function ServicesPage() {
       <Navbar />
       <main className="flex flex-col">
         {/* Hero Section */}
-        <section className="relative w-full flex flex-col justify-center items-center text-center overflow-hidden py-32 md:py-40">
+        <section className="relative w-full flex flex-col justify-center items-center text-center py-32 md:py-40">
             {/* Background elements are first in the DOM */}
             <div className="absolute top-0 left-0 w-full h-full">
               <video
