@@ -240,7 +240,7 @@ export default function ContactPage() {
                             <div className="mt-4 h-1 w-24 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
                         </motion.div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-center max-w-6xl mx-auto">
+                        <div className="flex flex-wrap justify-center gap-8 max-w-6xl mx-auto">
                             {socials.map((social, index) => (
                                 <motion.div
                                     key={social.name}
@@ -249,6 +249,7 @@ export default function ContactPage() {
                                     whileInView="visible"
                                     viewport={{ once: true, amount: 0.3 }}
                                     variants={cardVariants}
+                                    className="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] xl:w-[calc(25%-1.5rem)]"
                                 >
                                     <a href={social.href} target="_blank" rel="noopener noreferrer" className="group block h-full">
                                         <Card className={`h-full bg-white/5 border border-white/10 text-center transition-all duration-300 ${social.colorClass} hover:border-2 hover:-translate-y-2 flex flex-col justify-between p-8 rounded-2xl shadow-lg`}>
@@ -299,5 +300,3 @@ export default function ContactPage() {
         </div>
     );
 }
-
-    
