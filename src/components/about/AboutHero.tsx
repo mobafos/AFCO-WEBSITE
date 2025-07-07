@@ -1,3 +1,4 @@
+
 'use client';
 
 import { motion } from 'framer-motion';
@@ -33,8 +34,9 @@ const AboutHero = () => {
             className="absolute inset-0"
             style={{
                 backgroundImage: `
-                    radial-gradient(ellipse at 15% 25%, hsl(var(--primary) / 0.1), transparent 50%),
-                    radial-gradient(ellipse at 85% 75%, hsl(var(--accent) / 0.1), transparent 50%)
+                    linear-gradient(to bottom right, hsl(var(--primary) / 0.05), transparent 50%),
+                    radial-gradient(ellipse at 15% 25%, hsl(var(--accent) / 0.1), transparent 70%),
+                    radial-gradient(ellipse at 85% 75%, hsl(var(--accent) / 0.1), transparent 70%)
                 `
             }}
         />
@@ -48,7 +50,7 @@ const AboutHero = () => {
       </div>
 
       {/* Floating Background Icons */}
-      <div className="absolute inset-0 z-10">
+      <div className="absolute inset-0 z-10 hidden md:block">
         {floatingIcons.map((item, index) => {
           const Icon = item.icon;
           return (
