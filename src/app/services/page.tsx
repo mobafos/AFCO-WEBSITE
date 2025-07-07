@@ -116,8 +116,7 @@ export default function ServicesPage() {
                   backgroundImage: `
                     radial-gradient(circle at top left, hsl(var(--primary) / 0.1), transparent 35%),
                     radial-gradient(circle at top right, hsl(var(--primary) / 0.1), transparent 35%),
-                    radial-gradient(circle at bottom left, hsl(var(--accent) / 0.1), transparent 35%),
-                    radial-gradient(circle at bottom right, hsl(var(--primary) / 0.1), transparent 35%)
+                    radial-gradient(circle at bottom left, hsl(var(--primary) / 0.1), transparent 35%)
                   `,
                 }}
               />
@@ -231,6 +230,7 @@ export default function ServicesPage() {
     </div>
   );
 }
+
 
 
 
