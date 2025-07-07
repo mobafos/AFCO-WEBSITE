@@ -83,12 +83,12 @@ export default function ServicesPage() {
     ];
 
     const floatingIcons = [
-      { icon: Scale, className: 'absolute top-[10%] left-[5%] h-16 w-16 text-primary/10 animate-float-1' },
-      { icon: Calculator, className: 'absolute top-[20%] right-[10%] h-12 w-12 text-primary/10 animate-float-2' },
-      { icon: Briefcase, className: 'absolute bottom-[15%] left-[15%] h-14 w-14 text-primary/10 animate-float-3' },
-      { icon: DollarSign, className: 'absolute bottom-[25%] right-[20%] h-10 w-10 text-primary/10 animate-float-1' },
-      { icon: BarChart, className: 'absolute top-[50%] left-[20%] h-12 w-12 text-primary/10 animate-float-2' },
-      { icon: FileText, className: 'absolute top-[60%] right-[5%] h-16 w-16 text-primary/10 animate-float-3' },
+      { icon: Scale, className: 'absolute top-[10%] left-[5%] h-16 w-16 text-white/10 animate-float-1' },
+      { icon: Calculator, className: 'absolute top-[20%] right-[10%] h-12 w-12 text-white/10 animate-float-2' },
+      { icon: Briefcase, className: 'absolute bottom-[15%] left-[15%] h-14 w-14 text-white/10 animate-float-3' },
+      { icon: DollarSign, className: 'absolute bottom-[25%] right-[20%] h-10 w-10 text-white/10 animate-float-1' },
+      { icon: BarChart, className: 'absolute top-[50%] left-[20%] h-12 w-12 text-white/10 animate-float-2' },
+      { icon: FileText, className: 'absolute top-[60%] right-[5%] h-16 w-16 text-white/10 animate-float-3' },
     ];
 
 
@@ -115,7 +115,7 @@ export default function ServicesPage() {
                 style={{
                   backgroundImage: `
                     radial-gradient(circle at top left, hsl(var(--primary) / 0.1), transparent 35%),
-                    radial-gradient(circle at top right, hsl(var(--accent) / 0.1), transparent 35%),
+                    radial-gradient(circle at top right, hsl(var(--primary) / 0.1), transparent 35%),
                     radial-gradient(circle at bottom left, hsl(var(--accent) / 0.1), transparent 35%),
                     radial-gradient(circle at bottom right, hsl(var(--primary) / 0.1), transparent 35%)
                   `,
@@ -231,5 +231,6 @@ export default function ServicesPage() {
     </div>
   );
 }
+
 
 
