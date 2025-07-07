@@ -9,7 +9,7 @@ import StatItem from '../StatItem';
 const AboutHero = () => {
   const headline1 = "Leading Tax, Legal & Corporate Advisors in Pakistan".split(" ");
   const headline2 = "25+ Years of Trust, 5000+ Clients, and a Legacy Built Since 1998".split(" ");
-  const signatureText = "Founded by Muhammad Farid Khan. Built on relationships, not just revenue.".split("");
+  const signatureText = "Founded by M. Farid Khan (Late), Built on relationships, not just revenue.".split("");
 
   const FADE_UP_VARIANT = {
     hidden: { opacity: 0, y: 20 },
