@@ -108,10 +108,10 @@ const AboutHero = () => {
           variants={FADE_UP_VARIANT}
           transition={{ duration: 0.5, delay: 2 }}
         >
-          <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-accent font-bold transition-colors">
+          <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-accent font-bold transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary/40">
             <Link href="#contact">Contact Us</Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold transition-colors">
+          <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground font-bold transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary/40">
             <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
               <Download className="mr-2 h-5 w-5" />
               Company Profile
