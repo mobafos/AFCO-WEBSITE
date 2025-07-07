@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Download, FileText, Calculator, Briefcase, Scale } from 'lucide-react';
 import Link from 'next/link';
+import StatItem from '../StatItem';
 
 // A simple stamp icon as it's not in lucide-react
 const StampIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -47,7 +48,7 @@ const AboutHero = () => {
   };
 
   return (
-    <section className="relative w-full flex flex-col justify-center items-center text-center py-36 md:py-48 overflow-hidden bg-dark-navy text-white">
+    <section className="relative w-full flex flex-col justify-center items-center text-center py-24 md:py-36 overflow-hidden bg-dark-navy text-white">
       {/* Floating Background Icons */}
       <div className="absolute inset-0 z-0">
         {floatingIcons.map((item, index) => {
@@ -109,37 +110,46 @@ const AboutHero = () => {
         >
           {signatureText.map((char, i) => (
             <motion.span key={i} variants={FADE_UP_VARIANT} className="inline-block">
-              {char === " " ? "\u00A0" : char}
+              {char === " " ? " " : char}
             </motion.span>
           ))}
         </motion.p>
         
         <motion.div
-          className="flex flex-col sm:flex-row justify-center items-center gap-4"
+          className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-16"
           initial="hidden"
           animate="visible"
           variants={FADE_UP_VARIANT}
           transition={{ duration: 0.5, delay: 2 }}
         >
-          <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold glow-on-hover">
+          <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-accent font-bold transition-colors">
             <Link href="#contact">Contact Us</Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold glow-on-hover">
+          <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-accent font-bold transition-colors">
             <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
               <Download className="mr-2 h-5 w-5" />
               Company Profile
             </a>
           </Button>
         </motion.div>
+
+        {/* Statistics Section */}
+        <motion.div 
+            className="w-full max-w-4xl mx-auto"
+            initial="hidden"
+            animate="visible"
+            variants={FADE_UP_VARIANT}
+            transition={{ duration: 0.5, delay: 2.2 }}
+        >
+            <div className="flex flex-col space-y-8 sm:flex-row sm:space-y-0 justify-around items-center rounded-xl bg-black/20 backdrop-blur-sm p-8 border border-white/10">
+              <StatItem value={5000} suffix="+" label="SATISFIED CLIENTS" />
+              <div className="h-12 w-px bg-white/30 hidden sm:block"></div>
+              <StatItem value={1000} suffix="+" label="SUCCESSFUL CASES" />
+              <div className="h-12 w-px bg-white/30 hidden sm:block"></div>
+              <StatItem value={25} suffix="+" label="YEARS OF TRUST" />
+            </div>
+        </motion.div>
       </div>
-      <style jsx>{`
-        .glow-on-hover {
-            transition: box-shadow 0.3s ease-in-out;
-        }
-        .glow-on-hover:hover {
-            box-shadow: 0 0 15px 3px hsl(var(--primary) / 0.5);
-        }
-      `}</style>
     </section>
   );
 };
