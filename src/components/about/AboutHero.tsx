@@ -25,7 +25,7 @@ const AboutHero = () => {
   ];
 
   return (
-    <section className="relative w-full flex flex-col justify-center items-center text-center py-24 md:py-36 overflow-hidden bg-dark-navy text-white">
+    <section className="relative w-full flex flex-col justify-center items-center text-center pt-36 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-dark-navy text-white">
       {/* Background elements */}
       <div aria-hidden="true" className="absolute inset-0 z-0">
         <video
