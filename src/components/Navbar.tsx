@@ -242,12 +242,20 @@ const Navbar = () => {
                                 {link.label === 'Services' ? (
                                   <Accordion type="single" collapsible className="w-full">
                                     <AccordionItem value="services" className="border-b-0">
-                                      <AccordionTrigger className="flex w-full items-center gap-3 rounded-lg p-2 text-base font-medium text-foreground transition-all duration-200 hover:bg-primary/10 hover:text-primary hover:no-underline sm:p-3 sm:text-lg [&>svg]:ml-auto">
-                                        <link.icon className="h-5 w-5" />
-                                        <span>{link.label}</span>
-                                      </AccordionTrigger>
+                                      <div className="flex w-full items-center justify-between rounded-lg hover:bg-primary/10 group">
+                                        <SheetClose asChild>
+                                          <Link
+                                            href={link.href}
+                                            className="flex flex-1 items-center gap-3 p-2 sm:p-3 text-base sm:text-lg font-medium text-foreground group-hover:text-primary"
+                                          >
+                                            <link.icon className="h-5 w-5" />
+                                            <span>{link.label}</span>
+                                          </Link>
+                                        </SheetClose>
+                                        <AccordionTrigger className="flex-none p-2 rounded-lg hover:bg-accent/10 hover:no-underline [&_svg]:h-5 [&_svg]:w-5" />
+                                      </div>
                                       <AccordionContent className="pt-2">
-                                        <ul className="flex flex-col space-y-1 pl-6">
+                                        <ul className="flex flex-col space-y-1 pl-11">
                                           {servicesData.map(service => (
                                             <li key={service.id}>
                                               <SheetClose asChild>
