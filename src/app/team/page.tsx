@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import { teamData } from '@/lib/teamData';
-import { TeamCard, BackOfficeCard } from '@/components/team/TeamCard';
+import { TeamCard } from '@/components/team/TeamCard';
 import { Separator } from '@/components/ui/separator';
 
 const containerVariants = {
@@ -23,7 +23,6 @@ const containerVariants = {
 export default function TeamPage() {
   const leadership = teamData.filter(m => m.category === 'leadership');
   const coreTeam = teamData.filter(m => m.category === 'core');
-  const supportTeam = teamData.find(m => m.category === 'support');
 
   return (
     <div className="bg-dark-navy text-white">
@@ -112,24 +111,6 @@ export default function TeamPage() {
               ))}
             </div>
           </motion.div>
-
-          <Separator className="bg-primary/20" />
-
-          {/* Back Office Section */}
-          {supportTeam && (
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="max-w-4xl mx-auto"
-            >
-              <BackOfficeCard 
-                description={supportTeam.description}
-                photoUrl={supportTeam.photoUrl}
-              />
-            </motion.div>
-          )}
 
         </div>
         

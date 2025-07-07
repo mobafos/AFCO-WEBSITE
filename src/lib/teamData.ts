@@ -4,7 +4,7 @@ export interface TeamMember {
   title: string;
   description: string;
   photoUrl: string;
-  category: 'leadership' | 'core' | 'support';
+  category: 'leadership' | 'core';
 }
 
 export const teamData: TeamMember[] = [
@@ -115,12 +115,11 @@ export const teamData: TeamMember[] = [
     photoUrl: 'https://i.ibb.co/bj4HLYh8/6.jpg',
     category: 'core',
   },
-  // Support
   {
     name: 'Back Office Team',
     title: 'Operations Staff',
     description: 'Our dedicated back office staff supports daily operations, compliance, documentation, and client service — ensuring everything runs smoothly at AFCO.',
     photoUrl: 'https://i.ibb.co/0yTzSgpL/12.jpg',
-    category: 'support',
+    category: 'core',
   },
 ];

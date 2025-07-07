@@ -45,25 +45,3 @@ export const TeamCard: React.FC<TeamCardProps> = ({ name, title, description, ph
     </motion.div>
   );
 };
-
-export const BackOfficeCard: React.FC<{ description: string, photoUrl: string }> = ({ description, photoUrl }) => {
-    return (
-        <div
-            className="group relative w-full text-center bg-white/5 border border-accent/20 rounded-xl shadow-lg p-6 flex flex-col md:flex-row items-center gap-6 md:text-left"
-        >
-            <Image
-                src={photoUrl}
-                alt="AFCO Back Office Team"
-                width={120}
-                height={120}
-                className="rounded-full object-cover border-4 border-white/10 shadow-xl flex-shrink-0"
-                data-ai-hint="team group photo"
-            />
-            <div>
-                 <h3 className="text-xl font-headline font-bold text-white">Our Back Office Team</h3>
-                 <p className="text-accent font-semibold mb-3">Operational Staff</p>
-                 <p className="text-gray-300 text-sm leading-relaxed">{description}</p>
-            </div>
-        </div>
-    );
-};
