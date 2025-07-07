@@ -7,7 +7,7 @@ import Link from 'next/link';
 import StatItem from '../StatItem';
 
 const AboutHero = () => {
-  const headline1 = "Leading Tax, Legal & Corporate Advisors in Pakistan".split(" ");
+  const headline1 = "About Asif Farid & Company LLP (AFCO) – Pakistan’s Most Trusted Tax, Legal & Corporate Advisors".split(" ");
   const headline2 = "25+ Years of Trust, 5000+ Clients, and a Legacy Built Since 1998".split(" ");
   const signatureText = "Founded by M. Farid Khan (Late), Built on relationships, not just revenue.".split("");
 
