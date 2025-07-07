@@ -2,53 +2,144 @@
 
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Download } from 'lucide-react';
-import Particles from '@/components/Particles';
+import { Download, FileText, Calculator, Briefcase, Scale } from 'lucide-react';
+import Link from 'next/link';
+
+// A simple stamp icon as it's not in lucide-react
+const StampIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <path d="M5 22h14" />
+    <path d="M5 18h14" />
+    <path d="M5 14h14" />
+    <path d="M19 14V6c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2v8" />
+    <path d="M12 14v4" />
+    <path d="M10 18h4" />
+  </svg>
+);
+
+
+const floatingIcons = [
+  { icon: Scale, className: 'absolute top-[10%] left-[5%] h-12 w-12 opacity-10 -rotate-12' },
+  { icon: Calculator, className: 'absolute top-[20%] right-[10%] h-14 w-14 opacity-10 rotate-6' },
+  { icon: Briefcase, className: 'absolute bottom-[15%] left-[20%] h-16 w-16 opacity-10 rotate-12' },
+  { icon: StampIcon, className: 'absolute bottom-[25%] right-[25%] h-12 w-12 opacity-10 -rotate-6' },
+  { icon: FileText, className: 'absolute top-[60%] right-[5%] h-10 w-10 opacity-10 rotate-10' },
+  { icon: Scale, className: 'absolute bottom-[10%] left-[55%] h-12 w-12 opacity-10 rotate-3' },
+];
 
 const AboutHero = () => {
-  return (
-    <section className="relative w-full text-center py-32 md:py-48 overflow-hidden">
-      <Particles
-        particleColors={['#63BB3F', '#076A65']}
-        particleCount={50}
-        particleSpread={50}
-        speed={0.2}
-        particleBaseSize={2}
-        moveParticlesOnHover={true}
-        alphaParticles={true}
-      />
-      <div className="absolute inset-0 bg-dark-navy/70" />
+  const headline1 = "Leading Tax, Legal & Corporate Advisors in Pakistan".split(" ");
+  const headline2 = "25+ Years of Trust, 5000+ Clients, and a Legacy Built Since 1998".split(" ");
+  const signatureText = "Founded by Muhammad Farid Khan. Built on relationships, not just revenue.".split("");
 
+  const FADE_UP_VARIANT = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 },
+  };
+
+  return (
+    <section className="relative w-full flex flex-col justify-center items-center text-center py-36 md:py-48 overflow-hidden bg-dark-navy text-white">
+      {/* Floating Background Icons */}
+      <div className="absolute inset-0 z-0">
+        {floatingIcons.map((item, index) => {
+          const Icon = item.icon;
+          return (
+            <motion.div
+              key={index}
+              className={item.className}
+              initial={{ y: 0 }}
+              animate={{ y: [-10, 10, -10] }}
+              transition={{
+                duration: 8 + index * 2,
+                repeat: Infinity,
+                repeatType: 'mirror',
+                ease: 'easeInOut'
+              }}
+            >
+              <Icon />
+            </motion.div>
+          );
+        })}
+      </div>
+      
+      <div className="absolute inset-0 bg-gradient-to-br from-dark-navy via-dark-navy/80 to-dark-navy/95 z-0" />
+
+      {/* Main Content */}
       <div className="container mx-auto px-4 relative z-10">
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="text-5xl md:text-7xl font-headline font-bold mb-6 text-white"
+          className="text-4xl sm:text-5xl md:text-6xl font-headline font-bold mb-4"
+          initial="hidden"
+          animate="visible"
+          transition={{ staggerChildren: 0.05 }}
         >
-          About <span className="text-primary">AFCO LLP</span>
+          {headline1.map((word, i) => (
+            <motion.span key={i} variants={FADE_UP_VARIANT} className="inline-block mr-3">
+              {word}
+            </motion.span>
+          ))}
         </motion.h1>
+
+        <motion.h2
+          className="text-lg md:text-2xl font-body text-primary font-semibold mb-10"
+          initial="hidden"
+          animate="visible"
+          transition={{ staggerChildren: 0.03, delayChildren: 0.5 }}
+        >
+           {headline2.map((word, i) => (
+            <motion.span key={i} variants={FADE_UP_VARIANT} className="inline-block mr-2">
+              {word}
+            </motion.span>
+          ))}
+        </motion.h2>
+
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-          className="mt-4 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10"
+          className="font-script text-2xl md:text-3xl text-gray-300 mb-12"
+          initial="hidden"
+          animate="visible"
+          transition={{ staggerChildren: 0.02, delayChildren: 1.2 }}
         >
-          Pakistan’s most trusted Tax, Legal & Corporate Advisory firm — since 1998.
+          {signatureText.map((char, i) => (
+            <motion.span key={i} variants={FADE_UP_VARIANT} className="inline-block">
+              {char === " " ? "\u00A0" : char}
+            </motion.span>
+          ))}
         </motion.p>
+        
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
+          className="flex flex-col sm:flex-row justify-center items-center gap-4"
+          initial="hidden"
+          animate="visible"
+          variants={FADE_UP_VARIANT}
+          transition={{ duration: 0.5, delay: 2 }}
         >
-          <Button asChild size="lg" className="btn-pulse-rounded">
+          <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold glow-on-hover">
+            <Link href="#contact">Contact Us</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold glow-on-hover">
             <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
               <Download className="mr-2 h-5 w-5" />
-              Download Company Profile
+              Company Profile
             </a>
           </Button>
         </motion.div>
       </div>
+      <style jsx>{`
+        .glow-on-hover {
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .glow-on-hover:hover {
+            box-shadow: 0 0 15px 3px hsl(var(--primary) / 0.5);
+        }
+      `}</style>
     </section>
   );
 };
