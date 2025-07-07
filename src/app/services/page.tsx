@@ -100,15 +100,6 @@ export default function ServicesPage() {
         <section className="relative w-full flex flex-col justify-center items-center text-center py-32 md:py-40">
             {/* Background elements are first in the DOM */}
             <div className="absolute top-0 left-0 w-full h-full">
-              <video
-                src="https://videos.pexels.com/video-files/4417681/4417681-hd_1920_1080_30fps.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                poster="https://placehold.co/1920x1080.png"
-                className="absolute top-0 left-0 w-full h-full object-cover"
-              />
               <div className="absolute inset-0 bg-dark-navy/60" />
               <div
                 className="absolute inset-0"
