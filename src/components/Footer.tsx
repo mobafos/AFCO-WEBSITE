@@ -43,8 +43,8 @@ const WhatsAppIcon = () => (
 const exploreLinks = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
-  { href: '#about', label: 'About' },
-  { href: '#team', label: 'Team' },
+  { href: '/about', label: 'About' },
+  { href: '/about#team', label: 'Team' },
   { href: '#contact', label: 'Contact' },
 ];
 
