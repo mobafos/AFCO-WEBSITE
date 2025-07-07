@@ -135,13 +135,13 @@ const AboutHero = () => {
 
         {/* Statistics Section */}
         <motion.div 
-            className="w-full max-w-4xl mx-auto"
+            className="w-full max-w-4xl mx-auto p-8"
             initial="hidden"
             animate="visible"
             variants={FADE_UP_VARIANT}
             transition={{ duration: 0.5, delay: 2.2 }}
         >
-            <div className="flex flex-col space-y-8 sm:flex-row sm:space-y-0 justify-around items-center rounded-xl bg-black/20 backdrop-blur-sm p-8 border border-white/10">
+            <div className="flex flex-col space-y-8 sm:flex-row sm:space-y-0 justify-around items-center">
               <StatItem value={5000} suffix="+" label="SATISFIED CLIENTS" />
               <div className="h-12 w-px bg-white/30 hidden sm:block"></div>
               <StatItem value={1000} suffix="+" label="SUCCESSFUL CASES" />
