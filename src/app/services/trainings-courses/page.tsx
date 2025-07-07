@@ -10,7 +10,7 @@ import Footer from '@/components/Footer';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import TestimonialsSection from '@/components/TestimonialsSection';
-import InteractiveMap from '@/components/trainings/InteractiveMap';
+import CitiesServedGrid from '@/components/trainings/CitiesServedGrid';
 import { Award, Briefcase, Presentation, Video, Users, CheckCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -248,42 +248,8 @@ export default function TrainingsPage() {
             </div>
         </section>
 
-        {/* City Training Coverage – Interactive Map */}
-        <section className="py-20 sm:py-28 bg-dark-navy">
-            <div className="container mx-auto px-4">
-                <motion.div
-                    className="text-center mb-16"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.3 }}
-                    variants={FADE_UP_VARIANT}
-                >
-                     <h2 className="text-4xl md:text-5xl font-headline font-bold">
-                        <span className="text-primary">Our Training </span><span className="text-accent">Footprint</span>
-                    </h2>
-                    <p className="text-lg text-gray-300 mt-4 max-w-2xl mx-auto">
-                        From metropolitan hubs to developing regions, we are committed to nationwide empowerment.
-                    </p>
-                </motion.div>
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.8, ease: 'easeOut' }}
-                >
-                    <InteractiveMap />
-                </motion.div>
-                <motion.p
-                     className="text-center text-lg text-gray-300 mt-16 max-w-3xl mx-auto"
-                     initial="hidden"
-                     whileInView="visible"
-                     viewport={{ once: true, amount: 0.3 }}
-                     variants={FADE_UP_VARIANT}
-                 >
-                    Our programs have empowered professionals from over 12+ cities through certified tax trainings and electronic filing workshops.
-                 </motion.p>
-            </div>
-        </section>
+        {/* Cities We've Served Section */}
+        <CitiesServedGrid />
 
         {/* Testimonials */}
         <TestimonialsSection />
