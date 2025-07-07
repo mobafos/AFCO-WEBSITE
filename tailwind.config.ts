@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -149,6 +150,10 @@ export default {
             transform: 'scale(1)',
           },
         },
+        'timeline-growth': {
+          'from': { transform: 'scaleY(0)' },
+          'to': { transform: 'scaleY(1)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -159,6 +164,7 @@ export default {
         'spin-once': 'spin-once 0.6s ease-out',
         'drawer-item-slide-in': 'drawer-item-slide-in 0.5s ease-out forwards',
         'logo-pop-in': 'logo-pop-in 0.6s ease-out forwards',
+        'timeline-growth': 'timeline-growth 2s ease-out forwards',
       },
       letterSpacing: {
         '2px': '2px',

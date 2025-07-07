@@ -1,0 +1,195 @@
+
+import type { LucideIcon } from 'lucide-react';
+import { FileText, Briefcase, Scale, BookOpen, Users, TrendingUp, Cpu, Handshake, Presentation, Lightbulb } from 'lucide-react';
+
+export interface ServiceDetail {
+  title: string;
+  description: string;
+}
+
+export interface Service {
+  id: string;
+  title: string;
+  subtitle?: string;
+  icon: LucideIcon;
+  description: string;
+  tagline: string;
+  details: ServiceDetail[];
+  benefits: string[];
+}
+
+export const servicesData: Service[] = [
+  {
+    id: 'taxation-services',
+    title: 'Taxation Services',
+    subtitle: 'Direct & Indirect',
+    icon: Briefcase,
+    description: 'End-to-end solutions in direct and indirect taxation, from strategic planning and compliance to representation in litigation.',
+    tagline: "Navigating tax complexities with clarity and precision.",
+    details: [
+      { title: 'Corporate Tax', description: 'Comprehensive handling of corporate tax obligations.' },
+      { title: 'Tax Planning', description: 'Strategic planning to optimize tax efficiency.' },
+      { title: 'Compliance', description: 'Ensuring adherence to all tax regulations and deadlines.' },
+      { title: 'Litigation', description: 'Expert representation in tax-related legal disputes.' },
+      { title: 'Personal Tax', description: 'Advisory and filing services for individuals.' },
+      { title: 'Tax Registration/De-Registration', description: 'Managing all aspects of tax registration processes.' },
+    ],
+    benefits: [
+        "Minimize tax liabilities through expert strategic planning.",
+        "Ensure 100% compliance with all FBR regulations and deadlines.",
+        "Gain a powerful advocate in any tax-related legal disputes.",
+        "Free up internal resources by outsourcing complex tax functions."
+    ]
+  },
+  {
+    id: 'corporate-advisory',
+    title: 'Corporate Advisory Services',
+    icon: Scale,
+    description: 'Expert guidance on company formation, SECP compliance, legal drafting, and corporate restructuring for all business types.',
+    tagline: "Your trusted partner in corporate governance and compliance.",
+    details: [
+        { title: 'Company Incorporation', description: 'Handling formation for Private, Public, NGO, and Foundations.' },
+        { title: 'SECP Compliance', description: 'Managing all regulatory filings and compliance with the SECP.' },
+        { title: 'Legal Advisory', description: 'Providing expert legal opinions and guidance.' },
+        { title: 'Secretarial Filings', description: 'Overseeing all necessary secretarial and corporate records.' },
+        { title: 'Liquidation & Winding Up', description: 'Guiding companies through dissolution processes.' },
+    ],
+    benefits: [
+        "Establish your business on a solid legal foundation.",
+        "Navigate complex SECP regulations with confidence and ease.",
+        "Protect your interests with meticulously drafted legal documents.",
+        "Streamline corporate changes, from restructuring to dissolution."
+    ]
+  },
+  {
+    id: 'bookkeeping-accounting',
+    title: 'Bookkeeping, Accountancy & Reporting',
+    icon: BookOpen,
+    description: 'Meticulous bookkeeping, financial reporting, and system management to support informed, strategic business decisions.',
+    tagline: "Accurate financial insights for strategic decision-making.",
+    details: [
+        { title: 'Daily to Yearly Bookkeeping', description: 'Comprehensive recording of all financial transactions.' },
+        { title: 'Manual & Digital Systems', description: 'Expertise in both traditional and modern accounting platforms.' },
+        { title: 'Custom Reporting', description: 'Tailored financial reports for management and stakeholders.' },
+        { title: 'Compliance with Law', description: 'Ensuring all bookkeeping aligns with tax and corporate regulations.' },
+    ],
+    benefits: [
+        "Maintain pristine, audit-ready financial records at all times.",
+        "Receive clear, customized reports that drive business strategy.",
+        "Ensure full compliance with all financial and tax regulations.",
+        "Leverage both manual and digital systems for maximum efficiency."
+    ]
+  },
+  {
+    id: 'human-resource-consultancy',
+    title: 'Human Resource Consultancy',
+    icon: Users,
+    description: 'Strategic HR services including audits, policy design, system implementation, and staff development to boost workforce efficiency.',
+    tagline: "Building your most valuable asset: your people.",
+    details: [
+        { title: 'Job Analysis & Design', description: 'Defining roles and responsibilities to optimize team structure.' },
+        { title: 'Policy Development', description: 'Crafting HR policies that align with legal standards and company culture.' },
+        { title: 'HR Audits', description: 'Comprehensive reviews of HR functions for compliance and effectiveness.' },
+        { title: 'MIS System Setup', description: 'Implementing Management Information Systems for HR.' },
+        { title: 'Staff Training', description: 'Developing and delivering targeted training programs.' },
+    ],
+    benefits: [
+        "Optimize your organizational structure with clear roles and responsibilities.",
+        "Mitigate risk with legally sound and culturally aligned HR policies.",
+        "Enhance productivity through targeted staff development programs.",
+        "Improve HR efficiency with robust system implementation and audits."
+    ]
+  },
+  {
+    id: 'financial-management-consultancy',
+    title: 'Financial & Management Consultancy',
+    icon: TrendingUp,
+    description: 'In-depth operational analysis, technology integration, and financial planning to identify opportunities and mitigate risks.',
+    tagline: "Driving profitability and growth through financial intelligence.",
+    details: [
+        { title: 'Operational Analysis', description: 'Evaluating business operations to improve efficiency and profitability.' },
+        { title: 'Technology Integration', description: 'Advising on and implementing financial technology solutions.' },
+        { title: 'Financial Planning', description: 'Developing robust financial models and long-term plans.' },
+        { title: 'Trend & Risk Forecasting', description: 'Analyzing market data to predict future trends and identify risks.' },
+    ],
+    benefits: [
+        "Uncover hidden opportunities for efficiency and cost savings.",
+        "Make proactive decisions with accurate trend and risk forecasting.",
+        "Secure your company's future with robust long-term financial planning.",
+        "Leverage cutting-edge technology to streamline financial operations."
+    ]
+  },
+  {
+    id: 'capacity-building',
+    title: 'Capacity Building',
+    icon: Handshake,
+    description: 'Strengthening your organization from within through targeted team building, business development, and specialized tax training.',
+    tagline: "Empowering your team to drive organizational growth.",
+    details: [
+        { title: 'Internal Team Building', description: 'Programs to enhance collaboration and team effectiveness.' },
+        { title: 'Business Development', description: 'Strategies and training to foster sustainable growth.' },
+        { title: 'Tax Training', description: 'Specialized workshops on Withholding Tax and Sales Tax.' },
+        { title: 'Organizational Growth', description: 'Holistic approaches to scaling your organization.' },
+    ],
+    benefits: [
+        "Foster a collaborative and high-performing team culture.",
+        "Equip your staff with the skills needed for sustainable business development.",
+        "Improve internal tax compliance with specialized training programs.",
+        "Implement a holistic strategy for scalable, long-term growth."
+    ]
+  },
+  {
+    id: 'business-strategy',
+    title: 'Business Strategy Services',
+    icon: Lightbulb,
+    description: 'High-level strategic support including feasibility studies, investment counseling, and project financing to guide your vision.',
+    tagline: "Transforming vision into viable, successful ventures.",
+    details: [
+        { title: 'Feasibility Studies', description: 'In-depth analysis to assess the viability of new projects or ventures.' },
+        { title: 'Investment Counseling', description: 'Expert advice for making sound investment decisions.' },
+        { title: 'Project Financing', description: 'Assistance in securing funding for major projects.' },
+        { title: 'Strategic Planning', description: 'Facilitating long-term business planning and goal setting.' },
+    ],
+    benefits: [
+        "Validate your business ideas with comprehensive feasibility studies.",
+        "Make informed, confident investment decisions with expert counsel.",
+        "Secure the necessary capital to bring your major projects to life.",
+        "Develop a clear, actionable roadmap for long-term success."
+    ]
+  },
+  {
+    id: 'other-consultancies',
+    title: 'Other Consultancies',
+    icon: Cpu,
+    description: 'A range of specialized advisory services, including legal drafting, on-call advisory, and accounting software implementation.',
+    tagline: "Specialized support for your unique business needs.",
+    details: [
+        { title: 'Deed & Contract Drafting', description: 'Professional drafting and review of legal documents.' },
+        { title: 'Monthly & On-Call Legal Advisory', description: 'Retainer-based legal support for ongoing needs.' },
+        { title: 'Software Review & Training', description: 'Guidance on inventory and accounting software.' },
+    ],
+    benefits: [
+        "Protect your interests with professionally drafted legal agreements.",
+        "Access expert legal advice exactly when you need it.",
+        "Optimize your operations with the right software and training."
+    ]
+  },
+  {
+    id: 'trainings-courses',
+    title: 'Trainings & Taxation Courses',
+    icon: Presentation,
+    description: 'Nationally recognized training workshops and courses developed in collaboration with leading institutions like SMEDA and USAID.',
+    tagline: "Sharing knowledge to elevate industry standards.",
+    details: [
+        { title: 'National-Level Workshops', description: 'Leading seminars and workshops across Pakistan.' },
+        { title: 'SMEDA & NBDP Collaborations', description: 'Partnering with government bodies to deliver training.' },
+        { title: 'Training of Trainers (ToT)', description: 'Developing the skills of professional trainers.' },
+        { title: 'USAID/CNFA Programs', description: 'Delivering specialized online programs with international partners.' },
+    ],
+    benefits: [
+        "Access industry-leading knowledge from nationally recognized experts.",
+        "Gain practical skills through programs developed with leading institutions.",
+        "Benefit from our experience in training trainers and delivering large-scale workshops."
+    ]
+  },
+];
