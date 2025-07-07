@@ -17,6 +17,7 @@ import {
 import { Button } from './ui/button';
 import { ContactForm } from './ContactForm';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
+import { servicesData } from '@/lib/servicesData';
 
 const XIcon = () => (
   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-6 w-6">
@@ -47,13 +48,10 @@ const exploreLinks = [
   { href: '#contact', label: 'Contact' },
 ];
 
-const servicesLinks = [
-  { href: '/services#taxation-services', label: 'Taxation Services' },
-  { href: '/services#corporate-advisory', label: 'Corporate & Legal Advisory' },
-  { href: '/services#human-resource-consultancy', label: 'HR & Organizational Consulting' },
-  { href: '/services#financial-management-consultancy', label: 'Financial & Accounting' },
-  { href: '/services#trainings-courses', label: 'Capacity Building & Trainings' },
-];
+const servicesLinks = servicesData.map(service => ({
+    href: `/services/${service.id}`,
+    label: service.title,
+}));
 
 const socialLinks = [
   { href: 'https://www.linkedin.com/company/106120612/admin/dashboard/', icon: Linkedin, label: 'LinkedIn' },
@@ -112,7 +110,7 @@ const Footer = () => {
                   <ul className="space-y-3">
                     {servicesLinks.map(link => (
                       <li key={link.label}>
-                        <Link href={link.href} className="animated-gradient-underline inline-block text-lg transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
+                        <Link href={link.href} className="animated-gradient-underline inline-block text-base transition-all duration-300 hover:scale-110 hover:text-primary">{link.label}</Link>
                       </li>
                     ))}
                   </ul>
