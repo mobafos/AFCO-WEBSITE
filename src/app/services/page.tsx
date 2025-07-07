@@ -12,7 +12,6 @@ import ScrollToTopButton from '@/components/ScrollToTopButton';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import { servicesData } from '@/lib/servicesData';
 import TimelineCard from '@/components/TimelineCard';
-import Typewriter from '@/components/Typewriter';
 
 // Custom hook to detect when an element is visible on screen
 const useIntersectionObserver = (
@@ -78,9 +77,9 @@ const AnimatedCounter = ({ value, duration = 2000 }: { value: number; duration?:
 
 export default function ServicesPage() {
     const stats = [
-        { icon: Users, value: 5000, suffix: '+', label: 'Satisfied Clients' },
-        { icon: CheckCircle2, value: 1000, suffix: '+', label: 'Successful Cases' },
-        { icon: CalendarDays, value: 25, suffix: '+', label: 'Years of Practice' },
+        { value: 5000, suffix: '+', label: 'Satisfied\nClients' },
+        { value: 1000, suffix: '+', label: 'Successful\nCases' },
+        { value: 25, suffix: '+', label: 'Years of\nPractice' },
     ];
 
     const floatingIcons = [
@@ -98,7 +97,7 @@ export default function ServicesPage() {
       <Navbar />
       <main className="flex flex-col">
         {/* Hero Section */}
-        <section className="relative h-screen w-full flex flex-col justify-center items-center text-center overflow-hidden">
+        <section className="relative w-full flex flex-col justify-center items-center text-center overflow-hidden py-32 md:py-40">
             {/* Background elements are first in the DOM */}
             <div className="absolute top-0 left-0 w-full h-full">
               <video
@@ -125,14 +124,11 @@ export default function ServicesPage() {
             <div className="container mx-auto px-4 relative z-10">
               <div className="max-w-4xl mx-auto">
                  <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-bold mb-4 leading-tight">
-                        Explore Expert Services That<br/>
-                        <span className="text-primary">
-                          <Typewriter words={["Empower Your Business", "Drive Your Growth", "Ensure Compliance"]} />
-                        </span>
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold mb-6 leading-tight">
+                        Pakistan’s Most Trusted Experts in Tax, Legal & Corporate Advisory Services
                     </h1>
-                    <p className="mt-4 text-lg text-gray-300 max-w-3xl mx-auto">
-                        AFCO LLP delivers trusted legal, tax, HR, and corporate consultancy solutions — relied on by 5,000+ clients since 1998.
+                    <p className="mt-4 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                        Discover AFCO LLP’s complete range of professional services — trusted by 5,000+ clients worldwide for compliance, strategy, and sustainable growth.
                     </p>
                 </div>
               
@@ -140,15 +136,17 @@ export default function ServicesPage() {
                 <div className="mt-12 mb-12 max-w-4xl mx-auto opacity-0 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
                     <div className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-12">
                         {stats.map((stat, index) => (
-                            <div key={index} className="flex items-center gap-3">
-                                <stat.icon className="h-10 w-10 text-primary" />
-                                <div>
-                                    <p className="text-3xl font-bold text-white text-left">
+                           <React.Fragment key={index}>
+                                <div className="flex flex-col items-center text-center">
+                                    <p className="text-4xl md:text-5xl font-bold text-white">
                                         <AnimatedCounter value={stat.value} />{stat.suffix}
                                     </p>
-                                    <p className="text-sm text-gray-400 text-left">{stat.label}</p>
+                                    <p className="text-sm uppercase text-gray-300 mt-1 tracking-wider whitespace-pre-line">{stat.label}</p>
                                 </div>
-                            </div>
+                                {index < stats.length - 1 && (
+                                    <div className="w-24 h-px bg-white/20 sm:w-px sm:h-12" />
+                                )}
+                            </React.Fragment>
                         ))}
                     </div>
                 </div>
