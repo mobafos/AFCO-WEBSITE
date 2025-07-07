@@ -63,7 +63,7 @@ export default function ServiceDetailPage({ params: { slug } }: { params: { slug
       <Navbar />
       <main className="flex flex-col">
         {/* Header Section */}
-        <section className="relative py-24 sm:py-32 text-center bg-grid-white/[0.05]">
+        <section className="relative py-32 sm:py-40 text-center bg-grid-white/[0.05]">
           <div className="absolute inset-0 bg-gradient-to-b from-dark-navy via-dark-navy/80 to-dark-navy" />
           <div className="container mx-auto px-4 relative z-10 opacity-0 animate-fade-in-up">
             <div className="inline-block bg-primary/10 text-primary p-4 rounded-xl border border-primary/20 mb-6">
