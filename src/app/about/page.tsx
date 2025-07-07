@@ -23,9 +23,9 @@ export default function AboutPage() {
       <main>
         <AboutHero />
         <WhoWeAre />
+        <WhyChooseUs />
         <HistoryTimeline />
         <FoundingPartners />
-        <WhyChooseUs />
         <Achievements />
         <Affiliations />
         <TestimonialsSection />
