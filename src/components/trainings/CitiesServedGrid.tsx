@@ -36,10 +36,11 @@ const CitiesServedGrid = () => {
           </p>
         </motion.div>
         <TooltipProvider>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="flex flex-wrap justify-center -mx-3">
             {cities.map((city, index) => (
               <motion.div
                 key={city}
+                className="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 px-3 mb-6"
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.5 }}
