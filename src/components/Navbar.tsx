@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -135,15 +136,24 @@ const Navbar = () => {
                         onMouseEnter={() => setOpenServiceMenu(true)}
                         onMouseLeave={() => setOpenServiceMenu(false)}
                         className={cn(
-                          "backdrop-blur-md",
+                          "backdrop-blur-md p-1",
                           isScrolled
                             ? "bg-popover/90"
                             : "bg-dark-navy/90 border-white/20 text-white"
                         )}
                       >
                         {servicesData.map((service) => (
-                          <DropdownMenuItem key={service.id} asChild>
-                            <Link href={`/services/${service.id}`} className="cursor-pointer">
+                          <DropdownMenuItem
+                            key={service.id}
+                            asChild
+                            className={cn(
+                              "cursor-pointer transition-all duration-300 ease-in-out",
+                              "focus:outline-none",
+                              "hover:bg-gradient-to-r hover:from-lime-green hover:to-teal-green hover:!text-primary-foreground hover:scale-105 hover:shadow-xl hover:shadow-primary/20",
+                              "focus:bg-gradient-to-r focus:from-lime-green focus:to-teal-green focus:!text-primary-foreground focus:scale-105 focus:shadow-xl focus:shadow-primary/20"
+                            )}
+                          >
+                            <Link href={`/services/${service.id}`}>
                               {service.title}
                             </Link>
                           </DropdownMenuItem>
