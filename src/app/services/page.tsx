@@ -1,3 +1,4 @@
+'use client';
 
 import { Button } from '@/components/ui/button';
 import { FileText, Briefcase, Scale, BookOpen, Users, TrendingUp, Cpu, Handshake, Presentation, Lightbulb } from 'lucide-react';
