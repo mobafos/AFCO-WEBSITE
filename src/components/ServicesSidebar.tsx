@@ -19,7 +19,6 @@ interface ServicesSidebarProps {
 const ServicesSidebar: React.FC<ServicesSidebarProps> = ({ services }) => {
   const [activeId, setActiveId] = useState('');
   const observer = useRef<IntersectionObserver | null>(null);
-  const sidebarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Disconnect previous observer
@@ -56,7 +55,7 @@ const ServicesSidebar: React.FC<ServicesSidebarProps> = ({ services }) => {
   }, [services]);
 
   return (
-    <div ref={sidebarRef} className="bg-white/5 border border-primary/20 rounded-lg p-4 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20 max-h-[80vh] overflow-y-auto hide-scrollbar">
+    <div className="bg-white/5 border border-primary/20 rounded-lg p-4 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20 lg:max-h-[calc(100vh-12rem)] lg:overflow-y-auto hide-scrollbar">
       <h3 className="font-headline text-xl font-bold text-primary mb-4 px-2">
         Service Menu
       </h3>
