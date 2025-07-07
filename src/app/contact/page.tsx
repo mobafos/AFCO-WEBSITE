@@ -10,12 +10,34 @@ import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import { ContactForm } from '@/components/ContactForm';
 import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { AtSign, Building, Clock, Facebook, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { AtSign, Building, Clock, Facebook, Linkedin, Mail, MapPin, Phone, Send, Instagram, FileText } from 'lucide-react';
 
 const WhatsAppIcon = () => (
     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-6 w-6"><title>WhatsApp</title><path d="M12.04 2.004c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.77 3.05 1.18 4.79 1.18h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM12.04 20.15c-1.5 0-2.96-.39-4.29-1.13L3.81 20.2l1.2-3.94c-.85-1.38-1.32-2.97-1.32-4.63 0-4.54 3.69-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.55-3.69 8.24-8.24 8.24zm4.52-6.14c-.25-.12-1.47-.72-1.7-.82-.22-.1-.38-.12-.54.12-.16.25-.64.82-.79.98-.15.16-.3.18-.54.06-.25-.12-1.06-.39-2.02-1.25-.75-.66-1.25-1.48-1.4-1.73-.15-.25-.02-.38.1-.51.11-.11.25-.29.38-.43s.16-.25.24-.42c.08-.17.04-.31-.02-.43s-.54-1.29-.74-1.77c-.2-.48-.4-.41-.54-.42-.14-.01-.3 0-.46 0-.16 0-.42.06-.64.31-.22.25-.86.85-.86 2.07 0 1.22.88 2.4 1 2.56.12.16 1.76 2.68 4.28 3.77.6.26 1.08.42 1.45.53.64.2 1.22.17 1.69.1.5-.08 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
 );
+
+const XIcon = () => (
+    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-8 w-8"><title>X</title><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.153h7.57l5.465 6.926L18.901 1.153zM16.91 20.64h2.036L6.61 3.24H4.42l12.49 17.4z"/></svg>
+);
+
+const TikTokIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" className="h-8 w-8">
+    <path d="M232 64.006a72.08 72.08 0 0 1-47.3-17.7A71.52 71.52 0 0 1 160 6.006a8 8 0 0 0-8-8h-32a8 8 0 0 0-8 8v144a24 24 0 1 1-24-24 8 8 0 0 0 8-8v-32a8 8 0 0 0-8-8 72 72 0 1 0 72 72v-70.1a103.7 103.7 0 0 0 40 10.1 8 8 0 0 0 8-8v-32a8 8 0 0 0-8-8Z"/>
+  </svg>
+);
+
+const socials = [
+    { name: 'LinkedIn', icon: Linkedin, cta: 'View Profile', href: 'https://www.linkedin.com/company/106120612/admin/dashboard/', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-[#0077b5]' },
+    { name: 'Facebook', icon: Facebook, cta: 'Follow Us', href: 'https://www.facebook.com/afcollp/', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-[#1877F2]' },
+    { name: 'Instagram', icon: Instagram, cta: 'Follow Us', href: 'https://www.instagram.com/afco.isb/', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-[#E4405F]' },
+    { name: 'TikTok', icon: TikTokIcon, cta: 'Watch Now', href: 'https://www.tiktok.com/@afco.isb', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-[#ff0050]' },
+    { name: 'X (Twitter)', icon: XIcon, cta: 'Follow Us', href: 'https://x.com/asif_afco?lang=en', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-white' },
+    { name: 'WhatsApp', icon: WhatsAppIcon, cta: 'Chat Now', href: 'https://api.whatsapp.com/send/?phone=92516124100', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-[#25D366]' },
+    { name: 'Company Profile', icon: FileText, cta: 'Download', href: 'https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing', colorClass: 'hover:border-accent hover:shadow-accent/30', iconColor: 'group-hover:text-accent' },
+];
+
 
 const teamContacts = [
     {
@@ -37,6 +59,19 @@ const teamContacts = [
 const FADE_UP = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.1,
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  }),
 };
 
 export default function ContactPage() {
@@ -179,6 +214,53 @@ export default function ContactPage() {
                                             </div>
                                         </div>
                                     </Card>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+                
+                {/* Stay Connected Section */}
+                <section className="py-20 sm:py-28 bg-dark-navy/95">
+                    <div className="container mx-auto px-4">
+                        <motion.div
+                            className="text-center mb-16"
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true, amount: 0.3 }}
+                            variants={FADE_UP}
+                        >
+                            <h2 className="text-4xl md:text-5xl font-headline font-bold">
+                                <span className="text-accent">Stay Connected </span>
+                                <span className="text-primary">with AFCO</span>
+                            </h2>
+                            <p className="text-lg text-gray-300 mt-4 max-w-2xl mx-auto">
+                                Follow, chat, or explore our presence across platforms — be part of the journey.
+                            </p>
+                            <div className="mt-4 h-1 w-24 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
+                        </motion.div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-center max-w-6xl mx-auto">
+                            {socials.map((social, index) => (
+                                <motion.div
+                                    key={social.name}
+                                    custom={index}
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: true, amount: 0.3 }}
+                                    variants={cardVariants}
+                                >
+                                    <a href={social.href} target="_blank" rel="noopener noreferrer" className="group block h-full">
+                                        <Card className={`h-full bg-white/5 border border-white/10 text-center transition-all duration-300 ${social.colorClass} hover:border-2 hover:-translate-y-2 flex flex-col justify-between p-8 rounded-2xl shadow-lg`}>
+                                            <div className="flex-grow flex flex-col items-center justify-center">
+                                                <social.icon className={`h-12 w-12 mb-4 text-white transition-all duration-300 group-hover:scale-110 ${social.iconColor}`} />
+                                                <h3 className="text-2xl font-headline font-bold text-white">{social.name}</h3>
+                                            </div>
+                                            <Button variant="outline" className="w-full mt-6 border-primary/50 text-white bg-transparent transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary">
+                                                {social.cta}
+                                            </Button>
+                                        </Card>
+                                    </a>
                                 </motion.div>
                             ))}
                         </div>
