@@ -83,12 +83,12 @@ export default function ServicesPage() {
     ];
 
     const floatingIcons = [
-      { icon: Scale, className: 'absolute top-[10%] left-[5%] h-16 w-16 text-white/5 animate-float-1' },
-      { icon: Calculator, className: 'absolute top-[20%] right-[10%] h-12 w-12 text-white/5 animate-float-2' },
-      { icon: Briefcase, className: 'absolute bottom-[15%] left-[15%] h-14 w-14 text-white/5 animate-float-3' },
-      { icon: DollarSign, className: 'absolute bottom-[25%] right-[20%] h-10 w-10 text-white/5 animate-float-1' },
-      { icon: BarChart, className: 'absolute top-[50%] left-[20%] h-12 w-12 text-white/5 animate-float-2' },
-      { icon: FileText, className: 'absolute top-[60%] right-[5%] h-16 w-16 text-white/5 animate-float-3' },
+      { icon: Scale, className: 'absolute top-[10%] left-[5%] h-16 w-16 text-primary/20 animate-float-1' },
+      { icon: Calculator, className: 'absolute top-[20%] right-[10%] h-12 w-12 text-primary/20 animate-float-2' },
+      { icon: Briefcase, className: 'absolute bottom-[15%] left-[15%] h-14 w-14 text-primary/20 animate-float-3' },
+      { icon: DollarSign, className: 'absolute bottom-[25%] right-[20%] h-10 w-10 text-primary/20 animate-float-1' },
+      { icon: BarChart, className: 'absolute top-[50%] left-[20%] h-12 w-12 text-primary/20 animate-float-2' },
+      { icon: FileText, className: 'absolute top-[60%] right-[5%] h-16 w-16 text-primary/20 animate-float-3' },
     ];
 
 
@@ -100,6 +100,14 @@ export default function ServicesPage() {
         <section className="relative w-full flex flex-col justify-center items-center text-center py-32 md:py-40">
             {/* Background elements are first in the DOM */}
             <div className="absolute top-0 left-0 w-full h-full">
+              <video
+                src="https://videos.pexels.com/video-files/8136060/8136060-uhd_2732_1440_25fps.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              />
               <div className="absolute inset-0 bg-dark-navy/60" />
               <div
                 className="absolute inset-0"
