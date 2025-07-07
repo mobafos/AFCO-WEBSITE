@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -162,7 +163,7 @@ export default function ServicesPage() {
 
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-4 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
                     <Button asChild className="py-3 px-10 text-base bg-primary text-primary-foreground hover:bg-accent font-bold transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary/40">
-                        <Link href="#contact">Contact Us</Link>
+                        <Link href="/contact">Contact Us</Link>
                     </Button>
                     <Button asChild className="py-3 px-10 text-base bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground font-bold transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary/40">
                         <a href="https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
@@ -218,7 +219,7 @@ export default function ServicesPage() {
                     Let our experts guide you. We provide personalized consultations to understand your unique needs and recommend the most effective solutions for your business.
                  </p>
                  <Button asChild size="lg" className="sh02 bg-primary text-primary-foreground hover:bg-accent font-bold text-lg py-4 px-8 rounded-md shadow-lg transition-colors">
-                    <Link href="/#contact">Talk to an Expert</Link>
+                    <Link href="/contact">Talk to an Expert</Link>
                  </Button>
             </div>
         </section>

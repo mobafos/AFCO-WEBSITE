@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -22,7 +23,6 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Send } from 'lucide-react';
-import { servicesData } from '@/lib/servicesData';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -30,8 +30,8 @@ const formSchema = z.object({
   }),
   email: z.string().email({ message: 'A valid email is required.' }),
   phone: z.string().min(1, { message: 'Phone number is required.' }),
-  service: z.string({
-    required_error: 'Please select a service.',
+  subject: z.string({
+    required_error: 'Please select a subject.',
   }),
   message: z
     .string()
@@ -52,6 +52,7 @@ export function ContactForm() {
       name: '',
       email: '',
       phone: '',
+      subject: '',
       message: '',
     },
   });
@@ -74,7 +75,7 @@ export function ContactForm() {
           render={({ field }) => (
             <FormItem>
               <FormControl>
-                <Input placeholder="Name" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" />
+                <Input placeholder="Full Name" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -110,21 +111,21 @@ export function ContactForm() {
         
         <FormField
           control={form.control}
-          name="service"
+          name="subject"
           render={({ field }) => (
             <FormItem>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger className="bg-white/10 border-white/20 text-gray-400">
-                    <SelectValue placeholder="Select a service" />
+                    <SelectValue placeholder="Select a subject" />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {servicesData.map((service) => (
-                    <SelectItem key={service.id} value={service.title}>
-                      {service.title}
-                    </SelectItem>
-                  ))}
+                    <SelectItem value="Tax Inquiry">Tax Inquiry</SelectItem>
+                    <SelectItem value="Legal Consultation">Legal Consultation</SelectItem>
+                    <SelectItem value="Training & Courses">Training & Courses</SelectItem>
+                    <SelectItem value="Corporate Advisory">Corporate Advisory</SelectItem>
+                    <SelectItem value="Other">Other</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -139,7 +140,7 @@ export function ContactForm() {
               <FormControl>
                 <Textarea
                   placeholder="Your Message"
-                  className="resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[260px]"
+                  className="resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[160px]"
                   {...field}
                 />
               </FormControl>

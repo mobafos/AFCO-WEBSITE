@@ -74,7 +74,7 @@ const Navbar = () => {
     { href: '/', label: 'Home', icon: Home },
     { href: '/services', label: 'Services', icon: Briefcase },
     { href: '/about', label: 'About', icon: Info },
-    { href: '#contact', label: 'Contact', icon: Mail },
+    { href: '/contact', label: 'Contact', icon: Mail },
   ];
 
   const socialLinks = [
@@ -175,7 +175,7 @@ const Navbar = () => {
 
         {/* Right Side: CTA Button and Mobile Menu */}
         <div className="flex-1 flex items-center justify-end gap-2">
-            <Link href="#contact" className={cn("hidden lg:inline-flex", isScrolled && "mr-8")}>
+            <Link href="/contact" className={cn("hidden lg:inline-flex", isScrolled && "mr-8")}>
               <Button
                 size={isScrolled ? "default" : "lg"}
                 variant="default"
@@ -285,7 +285,7 @@ const Navbar = () => {
                         <div className="mt-auto flex flex-col gap-4">
                             <div className="opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${200 + navLinks.length * 50}ms` }}>
                                 <SheetClose asChild>
-                                    <Link href="#contact">
+                                    <Link href="/contact">
                                         <Button className="btn-pulse-rounded w-full h-auto py-3 leading-tight whitespace-normal text-center bg-primary text-primary-foreground font-bold text-base sm:text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:bg-primary hover:shadow-[0_0_20px_5px_hsl(var(--primary)/0.5)] relative">
                                             <span>Book A Consultation</span>
                                         </Button>

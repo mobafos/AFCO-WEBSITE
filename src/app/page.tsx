@@ -74,7 +74,7 @@ export default function Home() {
                   size="lg"
                   className="sh02 bg-[#256a7b] text-white hover:bg-[#256a7b]/90 font-bold text-lg py-4 px-8 rounded-md w-full sm:w-auto transition-all duration-300 hover:scale-110 hover:shadow-[0_0_15px_5px_#256a7b66]"
                 >
-                  <Link href="#contact">Contact Us</Link>
+                  <Link href="/contact">Contact Us</Link>
                 </Button>
               </div>
 

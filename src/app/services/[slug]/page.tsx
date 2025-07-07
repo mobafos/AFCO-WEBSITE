@@ -116,7 +116,7 @@ export default function ServiceDetailPage({ params: { slug } }: { params: { slug
                         <CardContent>
                              <p className="text-gray-300 mb-6">Let our experts handle the complexity, so you can focus on your business.</p>
                              <Button asChild size="lg" className="btn-pulse-rounded w-full">
-                                 <Link href="/#contact">Schedule a Consultation</Link>
+                                 <Link href="/contact">Schedule a Consultation</Link>
                              </Button>
                         </CardContent>
                     </Card>

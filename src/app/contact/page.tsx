@@ -1,0 +1,219 @@
+
+'use client';
+
+import { motion } from 'framer-motion';
+import Image from 'next/image';
+import Link from 'next/link';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import FloatingSocialMenu from '@/components/FloatingSocialMenu';
+import ScrollToTopButton from '@/components/ScrollToTopButton';
+import { ContactForm } from '@/components/ContactForm';
+import { Card } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { AtSign, Building, Clock, Facebook, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+
+const WhatsAppIcon = () => (
+    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-6 w-6"><title>WhatsApp</title><path d="M12.04 2.004c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.77 3.05 1.18 4.79 1.18h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM12.04 20.15c-1.5 0-2.96-.39-4.29-1.13L3.81 20.2l1.2-3.94c-.85-1.38-1.32-2.97-1.32-4.63 0-4.54 3.69-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.55-3.69 8.24-8.24 8.24zm4.52-6.14c-.25-.12-1.47-.72-1.7-.82-.22-.1-.38-.12-.54.12-.16.25-.64.82-.79.98-.15.16-.3.18-.54.06-.25-.12-1.06-.39-2.02-1.25-.75-.66-1.25-1.48-1.4-1.73-.15-.25-.02-.38.1-.51.11-.11.25-.29.38-.43s.16-.25.24-.42c.08-.17.04-.31-.02-.43s-.54-1.29-.74-1.77c-.2-.48-.4-.41-.54-.42-.14-.01-.3 0-.46 0-.16 0-.42.06-.64.31-.22.25-.86.85-.86 2.07 0 1.22.88 2.4 1 2.56.12.16 1.76 2.68 4.28 3.77.6.26 1.08.42 1.45.53.64.2 1.22.17 1.69.1.5-.08 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+);
+
+const teamContacts = [
+    {
+        name: 'Asif Fareed',
+        title: 'Senior Managing Partner',
+        phone: '0333-5216978',
+        email: 'asif@afcollp.com',
+        photoUrl: 'https://i.ibb.co/vxwYq9Nt/4.jpg'
+    },
+    {
+        name: 'Mohsin Ali Syed',
+        title: 'Manager Tax & Admin',
+        phone: '051-6124100',
+        email: 'mohsin@afcollp.com',
+        photoUrl: 'https://i.ibb.co/wFHcpVFj/10.jpg'
+    }
+];
+
+const FADE_UP = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+};
+
+export default function ContactPage() {
+    return (
+        <div className="bg-dark-navy text-white">
+            <Navbar />
+            <main>
+                {/* Hero Section */}
+                <section className="relative py-32 md:py-48 text-center overflow-hidden">
+                    <div className="absolute inset-0 z-0">
+                        <Image src="https://images.unsplash.com/photo-1554755229-ca4470e22232?q=80&w=2940&auto=format&fit=crop" alt="Abstract background" fill className="object-cover opacity-20" data-ai-hint="abstract texture" />
+                        <div className="absolute inset-0 bg-gradient-to-b from-dark-navy via-dark-navy/80 to-dark-navy" />
+                        <div className="absolute inset-0 bg-grid-white/[0.05]" />
+                    </div>
+                    <div className="container mx-auto px-4 relative z-10">
+                        <motion.h1
+                            className="text-5xl md:text-7xl font-headline font-bold mb-4"
+                            variants={FADE_UP}
+                            initial="hidden"
+                            animate="visible"
+                        >
+                            Let's Connect
+                        </motion.h1>
+                        <motion.p
+                            className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto"
+                            variants={FADE_UP}
+                            initial="hidden"
+                            animate="visible"
+                            transition={{ delay: 0.2 }}
+                        >
+                            We’re here to support, guide, and grow with you. Reach out, and let's start the conversation.
+                        </motion.p>
+                    </div>
+                </section>
+                
+                {/* Main Contact Section */}
+                <motion.section 
+                    className="container mx-auto px-4 -mt-24 pb-20 sm:pb-28 relative z-20"
+                    variants={FADE_UP}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                >
+                    <Card className="bg-white/5 backdrop-blur-lg border border-white/10 shadow-2xl shadow-primary/10 rounded-2xl overflow-hidden">
+                        <div className="grid grid-cols-1 lg:grid-cols-5">
+                            {/* Left Side: Form */}
+                            <div className="lg:col-span-3 p-6 sm:p-8">
+                                <h2 className="text-3xl font-headline font-bold text-primary mb-4 flex items-center gap-3">
+                                    <Send />
+                                    Send Us a Message
+                                </h2>
+                                <p className="text-gray-300 mb-6">Have a question? Fill out the form below, and we'll get back to you shortly.</p>
+                                <ContactForm />
+                            </div>
+
+                            {/* Right Side: Info */}
+                            <div className="lg:col-span-2 bg-black/20 p-6 sm:p-8 lg:border-l lg:border-white/10 flex flex-col">
+                                <h2 className="text-3xl font-headline font-bold text-accent mb-4 flex items-center gap-3">
+                                    <Building />
+                                    Contact Details
+                                </h2>
+                                <div className="space-y-5 text-gray-300 flex-grow">
+                                    <div className="flex items-start gap-4">
+                                        <MapPin className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                                        <span>Office No. 10, 2nd Floor, Awan Plaza, G-8 Markaz, Islamabad, Pakistan.</span>
+                                    </div>
+                                    <div className="flex items-start gap-4">
+                                        <Phone className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                                        <div>
+                                            <a href="tel:0512264013" className="hover:text-primary">051-2264013</a>
+                                            <span className="mx-2">/</span>
+                                            <a href="tel:03215222267" className="hover:text-primary">0321-5222267</a>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-start gap-4">
+                                        <Mail className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                                         <div>
+                                            <a href="mailto:info@afcollp.com" className="hover:text-primary block">info@afcollp.com</a>
+                                            <a href="mailto:support@afcollp.com" className="hover:text-primary block">support@afcollp.com</a>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-start gap-4">
+                                        <Clock className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                                        <div>
+                                            <p>Mon–Fri: 9:00 AM – 5:30 PM</p>
+                                            <p>Saturday: 9:00 AM – 1:00 PM</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <Separator className="my-6 bg-white/10" />
+                                <div className="text-center">
+                                    <h3 className="text-lg font-semibold text-white mb-3">Follow Us</h3>
+                                    <div className="flex justify-center items-center gap-4">
+                                        <a href="https://www.linkedin.com/company/106120612/admin/dashboard/" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-all duration-300 scale-100 hover:scale-110"><Linkedin className="h-5 w-5" /></a>
+                                        <a href="https://www.facebook.com/afcollp/" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-all duration-300 scale-100 hover:scale-110"><Facebook className="h-5 w-5" /></a>
+                                        <a href="https://api.whatsapp.com/send/?phone=92516124100" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full text-white hover:bg-primary hover:text-primary-foreground transition-all duration-300 scale-100 hover:scale-110"><WhatsAppIcon /></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </Card>
+                </motion.section>
+
+                {/* Team Contacts Section */}
+                <section className="py-20 sm:py-28 bg-dark-navy">
+                    <div className="container mx-auto px-4">
+                        <motion.div 
+                            className="text-center mb-16"
+                            variants={FADE_UP}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
+                            <h2 className="text-4xl md:text-5xl font-headline font-bold">
+                                <span className="text-primary">Direct Contact </span>
+                                <span className="text-accent">With Our Team</span>
+                            </h2>
+                            <p className="text-lg text-gray-300 mt-4 max-w-2xl mx-auto">
+                                Reach out to our key personnel for specialized inquiries.
+                            </p>
+                        </motion.div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                            {teamContacts.map((member, index) => (
+                                <motion.div
+                                    key={member.name}
+                                    variants={FADE_UP}
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: true, amount: 0.3 }}
+                                    transition={{ delay: 0.1 * index }}
+                                >
+                                    <Card className="group h-full bg-white/5 border-primary/20 text-center transition-all duration-300 hover:bg-primary/10 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2 p-6 flex flex-col sm:flex-row items-center gap-6">
+                                        <Image src={member.photoUrl} alt={`Photo of ${member.name}`} width={100} height={100} className="rounded-full object-cover border-4 border-white/10 shadow-lg" data-ai-hint="professional portrait" />
+                                        <div className="text-center sm:text-left">
+                                            <h3 className="text-xl font-headline font-bold text-white">{member.name}</h3>
+                                            <p className="text-accent font-semibold mb-3">{member.title}</p>
+                                            <div className="flex items-center justify-center sm:justify-start gap-4 text-sm text-gray-300">
+                                                <a href={`tel:${member.phone}`} className="flex items-center gap-1.5 hover:text-primary"><Phone className="h-4 w-4" /> {member.phone}</a>
+                                                <a href={`mailto:${member.email}`} className="flex items-center gap-1.5 hover:text-primary"><AtSign className="h-4 w-4" /> Email</a>
+                                            </div>
+                                        </div>
+                                    </Card>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+
+                {/* Map Section */}
+                <motion.section 
+                    className="py-20 sm:py-28"
+                    variants={FADE_UP}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                >
+                    <div className="container mx-auto px-4">
+                        <div className="relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl shadow-primary/10">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3319.358424629918!2d73.0491761!3d33.6996732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfc9d1457283%3A0x7976c2572227f418!2sAsif%20Farid%20%26%20Company%20LLP%20(Tax%20Practitioners%2C%20Legal%20%26%20Corporate%20Advisors)!5e0!3m2!1sen!2s!4v1751719198275!5m2!1sen!2s"
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0 }}
+                                allowFullScreen={true}
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                                title="AFCO Office Location"
+                                className="grayscale-[0.8] invert-[0.9] contrast-[0.9]"
+                            ></iframe>
+                        </div>
+                    </div>
+                </motion.section>
+            </main>
+            <Footer />
+            <FloatingSocialMenu />
+            <ScrollToTopButton />
+        </div>
+    );
+}

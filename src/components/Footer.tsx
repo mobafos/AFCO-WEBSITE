@@ -18,6 +18,7 @@ import { Button } from './ui/button';
 import { ContactForm } from './ContactForm';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
 import { servicesData } from '@/lib/servicesData';
+import { teamData } from '@/lib/teamData'; // Import teamData to find the Team page link
 
 const XIcon = () => (
   <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-6 w-6">
@@ -44,8 +45,8 @@ const exploreLinks = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
   { href: '/about', label: 'About' },
-  { href: '/about#team', label: 'Team' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/team', label: 'Team' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 const servicesLinks = servicesData.map(service => ({

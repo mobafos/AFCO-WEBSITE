@@ -9,6 +9,8 @@ import ScrollToTopButton from '@/components/ScrollToTopButton';
 import { teamData } from '@/lib/teamData';
 import { TeamCard } from '@/components/team/TeamCard';
 import { Separator } from '@/components/ui/separator';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -114,6 +116,21 @@ export default function TeamPage() {
 
         </div>
         
+        {/* CTA Section */}
+        <section className="bg-gradient-to-r from-primary/10 to-accent/10 py-20">
+            <div className="container mx-auto px-4 text-center">
+                 <h2 className="text-3xl md:text-4xl font-headline font-bold text-white mb-4">
+                    Ready to Work With the Best?
+                 </h2>
+                 <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
+                    Our team is ready to provide the expert guidance your business deserves. Let's build a successful future together.
+                 </p>
+                 <Button asChild size="lg" className="sh02 bg-primary text-primary-foreground hover:bg-accent font-bold text-lg py-4 px-8 rounded-md shadow-lg transition-colors">
+                    <Link href="/contact">Schedule a Consultation</Link>
+                 </Button>
+            </div>
+        </section>
+
         <Footer />
       </main>
       <FloatingSocialMenu />
