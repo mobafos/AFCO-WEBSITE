@@ -138,7 +138,7 @@ export default function PrivacyPolicyPage() {
 
               <Section title="Contact Us" icon={Mail}>
                  <p>For questions, feedback, or concerns regarding your data or this policy:</p>
-                 <Card className="mt-4 bg-white/5 border-white/10 p-6 space-y-3">
+                 <Card className="mt-4 bg-white/5 border-white/10 p-6 space-y-3 text-white">
                      <p className="flex items-start gap-3">
                         <MapPin className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
                         <span><strong>Asif Farid & Company LLP (AFCO)</strong><br/>Office No. 10, 2nd Floor, Awan Plaza, G - 8 Markaz, Islamabad - Pakistan.</span>
