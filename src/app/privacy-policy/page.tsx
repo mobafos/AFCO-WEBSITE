@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Mail, Phone, MapPin, Database, Handshake, ExternalLink, RefreshCw, Cookie, UserCheck } from 'lucide-react';
+import { ShieldCheck, Mail, Phone, MapPin, Database, Handshake, ExternalLink, RefreshCw, Cookie, UserCheck, Users } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 
