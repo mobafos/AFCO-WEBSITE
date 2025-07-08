@@ -228,7 +228,7 @@ const Footer = () => {
           <p className="mt-2">
             <Link href="/privacy-policy" className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-105 hover:text-primary">Privacy Policy</Link>
             <span className="mx-2">|</span>
-            <Link href="#" className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-105 hover:text-primary">Terms of Use</Link>
+            <Link href="/terms-of-use" className="animated-gradient-underline inline-block transition-all duration-300 hover:scale-105 hover:text-primary">Terms of Use</Link>
           </p>
         </div>
       </div>
