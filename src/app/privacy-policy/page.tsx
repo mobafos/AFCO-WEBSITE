@@ -1,4 +1,3 @@
-
 'use client';
 
 import Navbar from '@/components/Navbar';
@@ -40,7 +39,7 @@ export default function PrivacyPolicyPage() {
     <div className="bg-dark-navy text-white">
       <Navbar />
       <main>
-        <section className="relative py-40 md:py-56 text-center overflow-hidden bg-grid-white/[0.05]">
+        <section className="relative pt-36 pb-16 md:pt-44 text-center overflow-hidden bg-grid-white/[0.05]">
            <div className="absolute inset-0 bg-gradient-to-b from-dark-navy via-dark-navy/80 to-dark-navy" />
            <div className="container mx-auto px-4 relative z-10">
               <motion.div variants={FADE_UP_VARIANT} initial="hidden" animate="visible">
@@ -53,7 +52,7 @@ export default function PrivacyPolicyPage() {
            </div>
         </section>
 
-        <section className="py-20 sm:py-28">
+        <section className="pt-16 sm:pt-20 pb-20 sm:pb-28">
           <div className="container mx-auto px-4 max-w-4xl">
               <motion.p 
                 className="text-lg text-center text-gray-300 mb-16"
