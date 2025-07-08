@@ -43,8 +43,8 @@ export default function PrivacyPolicyPage() {
            <div className="container mx-auto px-4 relative z-10">
               <motion.div variants={FADE_UP_VARIANT} initial="hidden" animate="visible">
                 <ShieldCheck className="h-16 w-16 mx-auto text-primary mb-6" />
-                <h1 className="text-5xl md:text-7xl font-headline font-bold text-white">Privacy Policy</h1>
-                <p className="mt-4 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                <h1 className="text-5xl md:text-7xl font-headline font-bold text-white mb-4">Privacy Policy</h1>
+                <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
                     At Asif Farid & Company LLP (AFCO), your privacy is our priority.
                 </p>
               </motion.div>
