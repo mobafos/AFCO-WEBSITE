@@ -2,13 +2,15 @@
 'use client';
 
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import { motion } from 'framer-motion';
 import { FileText, Info, CheckSquare, Verified, Copyright, AlertTriangle, ClipboardCheck, ExternalLink, ShieldAlert, Lock, RefreshCw, Gavel, Mail, Phone, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
+import dynamic from 'next/dynamic';
+
+const Footer = dynamic(() => import('@/components/Footer'));
 
 const FADE_UP_VARIANT = {
   hidden: { opacity: 0, y: 20 },

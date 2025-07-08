@@ -3,7 +3,6 @@
 
 import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import { teamData } from '@/lib/teamData';
@@ -11,6 +10,9 @@ import { TeamCard } from '@/components/team/TeamCard';
 import { Separator } from '@/components/ui/separator';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import dynamic from 'next/dynamic';
+
+const Footer = dynamic(() => import('@/components/Footer'));
 
 const containerVariants = {
   hidden: { opacity: 0 },

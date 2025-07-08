@@ -6,13 +6,15 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
-import TestimonialsSection from '@/components/TestimonialsSection';
-import CitiesServedGrid from '@/components/trainings/CitiesServedGrid';
 import { Award, Briefcase, Presentation, Video, Users, CheckCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import dynamic from 'next/dynamic';
+
+const TestimonialsSection = dynamic(() => import('@/components/TestimonialsSection'));
+const CitiesServedGrid = dynamic(() => import('@/components/trainings/CitiesServedGrid'));
+const Footer = dynamic(() => import('@/components/Footer'));
 
 const trainingServices = [
   {

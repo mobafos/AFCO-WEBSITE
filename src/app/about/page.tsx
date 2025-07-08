@@ -1,21 +1,23 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
-import TestimonialsSection from '@/components/TestimonialsSection';
-import ClientLogos from '@/components/ClientLogos';
-
-// New About Page Components
 import AboutHero from '@/components/about/AboutHero';
-import WhoWeAre from '@/components/about/WhoWeAre';
-import HistoryTimeline from '@/components/about/HistoryTimeline';
-import WhyChooseUs from '@/components/about/WhyChooseUs';
-import Achievements from '@/components/about/Achievements';
-import Affiliations from '@/components/about/Affiliations';
-import VisualJourney from '@/components/about/VisualJourney';
-import FoundersQuote from '@/components/about/FoundersQuote';
+
+// Dynamically import sections below the hero
+const WhoWeAre = dynamic(() => import('@/components/about/WhoWeAre'));
+const WhyChooseUs = dynamic(() => import('@/components/about/WhyChooseUs'));
+const HistoryTimeline = dynamic(() => import('@/components/about/HistoryTimeline'));
+const Achievements = dynamic(() => import('@/components/about/Achievements'));
+const Affiliations = dynamic(() => import('@/components/about/Affiliations'));
+const TestimonialsSection = dynamic(() => import('@/components/TestimonialsSection'));
+const VisualJourney = dynamic(() => import('@/components/about/VisualJourney'));
+const FoundersQuote = dynamic(() => import('@/components/about/FoundersQuote'));
+const ClientLogos = dynamic(() => import('@/components/ClientLogos'));
+const Footer = dynamic(() => import('@/components/Footer'));
+
 
 export default function AboutPage() {
   return (

@@ -4,13 +4,15 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import { ContactForm } from '@/components/ContactForm';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { AtSign, Building, Clock, Facebook, Linkedin, Mail, MapPin, Phone, Send, Instagram, FileText } from 'lucide-react';
+import dynamic from 'next/dynamic';
+
+const Footer = dynamic(() => import('@/components/Footer'));
 
 const WhatsAppIcon = (props: React.ComponentProps<'svg'>) => (
     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" {...props}><title>WhatsApp</title><path d="M12.04 2.004c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.77 3.05 1.18 4.79 1.18h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM12.04 20.15c-1.5 0-2.96-.39-4.29-1.13L3.81 20.2l1.2-3.94c-.85-1.38-1.32-2.97-1.32-4.63 0-4.54 3.69-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.55-3.69 8.24-8.24 8.24zm4.52-6.14c-.25-.12-1.47-.72-1.7-.82-.22-.1-.38-.12-.54.12-.16.25-.64.82-.79.98-.15.16-.3.18-.54.06-.25-.12-1.06-.39-2.02-1.25-.75-.66-1.25-1.48-1.4-1.73-.15-.25-.02-.38.1-.51.11-.11.25-.29.38-.43s.16-.25.24-.42c.08-.17.04-.31-.02-.43s-.54-1.29-.74-1.77c-.2-.48-.4-.41-.54-.42-.14-.01-.3 0-.46 0-.16 0-.42.06-.64.31-.22.25-.86.85-.86 2.07 0 1.22.88 2.4 1 2.56.12.16 1.76 2.68 4.28 3.77.6.26 1.08.42 1.45.53.64.2 1.22.17 1.69.1.5-.08 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
@@ -84,11 +86,11 @@ export default function ContactPage() {
                 {/* Hero Section */}
                 <section className="relative py-40 md:py-56 text-center overflow-hidden">
                     <div className="absolute inset-0 z-0">
-                        <Image src="https://images.unsplash.com/photo-1554755229-ca4470e22232?q=80&w=2940&auto=format&fit=crop" alt="Abstract background" fill className="object-cover opacity-20" data-ai-hint="abstract texture" />
+                        <Image src="https://images.unsplash.com/photo-1554755229-ca4470e22232?q=80&w=2940&auto=format&fit=crop" alt="Abstract background" fill priority className="object-cover opacity-20" data-ai-hint="abstract texture" />
                         <div className="absolute inset-0 bg-gradient-to-b from-dark-navy via-dark-navy/80 to-dark-navy" />
                         <div className="absolute inset-0 bg-grid-white/[0.05]" />
                     </div>
-                    <div className="container mx-auto px-4 relative z-10">
+                    <div className="container mx-auto px-4 relative z-10 pt-16">
                         <motion.h1
                             className="text-5xl md:text-7xl font-headline font-bold mb-4"
                             variants={FADE_UP}

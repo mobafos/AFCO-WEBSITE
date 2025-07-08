@@ -6,12 +6,15 @@ import { Button } from '@/components/ui/button';
 import { FileText, Users, CalendarDays, Briefcase, Calculator, Scale, BarChart, CheckCircle2, ArrowDown, DollarSign, Download } from 'lucide-react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import ServicesSidebar from '@/components/ServicesSidebar';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import { servicesData } from '@/lib/servicesData';
-import TimelineCard from '@/components/TimelineCard';
+import dynamic from 'next/dynamic';
+
+const Footer = dynamic(() => import('@/components/Footer'));
+const ServicesSidebar = dynamic(() => import('@/components/ServicesSidebar'));
+const TimelineCard = dynamic(() => import('@/components/TimelineCard'));
+
 
 // Custom hook to detect when an element is visible on screen
 const useIntersectionObserver = (

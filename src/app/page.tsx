@@ -1,20 +1,23 @@
 
+import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import StatItem from '@/components/StatItem';
 import { Button } from '@/components/ui/button';
-import ClientLogos from '@/components/ClientLogos';
 import Link from 'next/link';
 import SideInfoPanel from '@/components/SideInfoPanel';
 import AnimatedHeadline from '@/components/AnimatedHeadline';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
-import ServicesSection from '@/components/ServicesSection';
-import AboutSection from '@/components/AboutSection';
-import TimelineSection from '@/components/TimelineSection';
-import TestimonialsSection from '@/components/TestimonialsSection';
-import TeamSection from '@/components/TeamSection';
-import Footer from '@/components/Footer';
-import RollingGallery from '@/components/RollingGallery';
+
+// Lazy-load components that are below the fold
+const ClientLogos = dynamic(() => import('@/components/ClientLogos'));
+const ServicesSection = dynamic(() => import('@/components/ServicesSection'));
+const TimelineSection = dynamic(() => import('@/components/TimelineSection'));
+const AboutSection = dynamic(() => import('@/components/AboutSection'));
+const TestimonialsSection = dynamic(() => import('@/components/TestimonialsSection'));
+const TeamSection = dynamic(() => import('@/components/TeamSection'));
+const RollingGallery = dynamic(() => import('@/components/RollingGallery'));
+const Footer = dynamic(() => import('@/components/Footer'));
 
 export default function Home() {
   return (
