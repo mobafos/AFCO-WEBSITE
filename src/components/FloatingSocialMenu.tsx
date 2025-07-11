@@ -34,7 +34,7 @@ const ShareIcon = () => (
 
 const socialLinks = [
   {
-    href: 'https://drive.google.com/file/d/1MxNULh1eYAjfcDkbDQPJVuk5eOX_Z1bz/view?usp=sharing',
+    href: 'https://drive.google.com/file/d/1ely3yd7-9fXjo3o8QK83O2CricXhOaAv/view?usp=sharing',
     icon: FileText,
     label: 'Company Profile',
   },
