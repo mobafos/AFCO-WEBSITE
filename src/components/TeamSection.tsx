@@ -1,49 +1,10 @@
 
+'use client';
+
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Briefcase, Crown, Star } from 'lucide-react';
-
-const partners = [
-  {
-    name: 'M. Farid Khan (Late)',
-    title: 'Founder & Principal Partner',
-    photoUrl: 'https://i.ibb.co/4ZkHG2sB/1.jpg',
-    description: 'Founder of AFCO, known for his integrity and visionary leadership.',
-  },
-  {
-    name: 'Asif Fareed',
-    title: 'Senior Managing Partner',
-    photoUrl: 'https://i.ibb.co/vxwYq9Nt/4.jpg',
-    description: 'Senior Partner and expert in tax, legal, and corporate matters.',
-  },
-  {
-    name: 'Atif Fareed',
-    title: 'Partner',
-    photoUrl: 'https://i.ibb.co/SDh4jygF/2.jpg',
-    description: 'Finance-focused partner with strength in strategy and analysis.',
-  },
-  {
-    name: 'Shazia Mushtaq',
-    title: 'Partner',
-    photoUrl: 'https://i.ibb.co/Fbbt4x0w/3.jpg',
-    description: 'Partner supporting growth with an education and consulting background.',
-  },
-];
-
-const teamMembers = [
-  { name: 'Mohsin Ali Syed', title: 'Manager Tax & Admin', photoUrl: 'https://i.ibb.co/wFHcpVFj/10.jpg', shortName: 'Mohsin' },
-  { name: 'Sheraz Akram', title: 'Tax & Accounts Specialist', photoUrl: 'https://i.ibb.co/Q7rqrt5h/8.jpg', shortName: 'Sheraz' },
-  { name: 'Hafiz Irfan Shabber Kayani', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/Pv86QCcK/5.jpg', shortName: 'Irfan' },
-  { name: 'Rizwan Shabber Kayani', title: 'Legal & Regulatory Advisor', photoUrl: 'https://i.ibb.co/SHvhnsd/9.jpg', shortName: 'Rizwan' },
-  { name: 'Ch. Saad Bin Shafique', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/jvDV32n6/4.jpg', shortName: 'Saad' },
-  { name: 'Aazam Khan', title: 'Associate', photoUrl: 'https://i.ibb.co/1YR1Mz8s/2.jpg', shortName: 'Aazam' },
-  { name: 'Hamdoon Ibrahim Joiya', title: 'Legal Associate', photoUrl: 'https://i.ibb.co/XrMtYQQB/3.jpg', shortName: 'Hamdoon' },
-  { name: 'Zulqarnain Abbasi', title: 'Tax & Corporate Division Associate', photoUrl: 'https://i.ibb.co/S4S1gTyk/1.jpg', shortName: 'Zulqarnain' },
-  { name: 'Ms. Sadeem Abbasi', title: 'Communication Executive', photoUrl: 'https://i.ibb.co/tw09W93k/11.jpg', shortName: 'Sadeem' },
-  { name: 'Muhammad Imtiaz Khan', title: 'Accounts Manager', photoUrl: 'https://i.ibb.co/fwmDm0B/7.jpg', shortName: 'Imtiaz' },
-  { name: 'Mujahid Abbas Gondal', title: 'Tax and Corporate Intern', photoUrl: 'https://i.ibb.co/bj4HLYh8/6.jpg', shortName: 'Mujahid' },
-  { name: 'Back Office Team', title: 'Administrative & Operational Team', photoUrl: 'https://i.ibb.co/0yTzSgpL/12.jpg', shortName: 'Back Office Team' },
-];
+import { teamData } from '@/lib/teamData';
 
 const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
   'Founder & Principal Partner': { icon: Crown, text: 'Founder' },
@@ -52,6 +13,9 @@ const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
 };
 
 const TeamSection = () => {
+  const leadership = teamData.filter(m => m.category === 'leadership');
+  const coreTeam = teamData.filter(m => m.category === 'core');
+
   return (
     <section id="team" className="relative bg-dark-navy text-white py-20 sm:py-28 overflow-hidden">
         {/* Abstract background shapes */}
@@ -82,7 +46,7 @@ const TeamSection = () => {
                 <div className="absolute top-1/2 left-0 w-full h-0.5 bg-white/20 hidden md:block" />
 
                 <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {partners.map((partner, index) => {
+                    {leadership.map((partner, index) => {
                         const BadgeIcon = badgeMap[partner.title]?.icon || Briefcase;
                         return (
                             <div 
@@ -131,7 +95,7 @@ const TeamSection = () => {
                     <span className="text-primary">Team</span>
                </h3>
                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
-                    {teamMembers.map((member, index) => (
+                    {coreTeam.map((member, index) => (
                         <div
                             key={index}
                             className="group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up"
@@ -148,7 +112,7 @@ const TeamSection = () => {
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl transition-opacity duration-300 opacity-0 group-hover:opacity-100" />
                                 <div className="absolute bottom-4 left-0 right-0 text-center text-white opacity-0 transition-all duration-300 transform translate-y-4 group-hover:opacity-100 group-hover:translate-y-0">
-                                    <p className="inline-block bg-gradient-to-r from-primary to-accent px-3 py-1 text-sm font-bold text-primary-foreground rounded-md shadow-lg">Meet {member.shortName}</p>
+                                    <p className="inline-block bg-gradient-to-r from-primary to-accent px-3 py-1 text-sm font-bold text-primary-foreground rounded-md shadow-lg">Meet {member.name.split(' ')[0]}</p>
                                 </div>
                             </div>
                             <div className="mt-4">
