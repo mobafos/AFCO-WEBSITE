@@ -144,10 +144,10 @@ export const teamData: TeamMember[] = [
     category: 'core',
   },
   {
-    name: 'Back Office Team',
-    title: 'Operations Staff',
-    description: 'Our dedicated back office staff supports daily operations, compliance, documentation, and client service — ensuring everything runs smoothly at AFCO.',
-    photoUrl: 'https://i.ibb.co/0yTzSgpL/12.jpg',
+    name: 'Aiman Mukhtar',
+    title: 'TRAINEE ITP',
+    description: 'Aiman is a trainee ITP, assisting with tax filings and compliance procedures.',
+    photoUrl: 'https://i.postimg.cc/GhYQwQTG/New-staff.jpg',
     category: 'core',
   },
 ];
