@@ -1,3 +1,4 @@
+
 'use client';
 
 import dynamic from 'next/dynamic';
@@ -10,6 +11,7 @@ import AboutHero from '@/components/about/AboutHero';
 const WhoWeAre = dynamic(() => import('@/components/about/WhoWeAre'));
 const WhyChooseUs = dynamic(() => import('@/components/about/WhyChooseUs'));
 const HistoryTimeline = dynamic(() => import('@/components/about/HistoryTimeline'));
+const TeamSection = dynamic(() => import('@/components/TeamSection'));
 const Achievements = dynamic(() => import('@/components/about/Achievements'));
 const Affiliations = dynamic(() => import('@/components/about/Affiliations'));
 const TestimonialsSection = dynamic(() => import('@/components/TestimonialsSection'));
@@ -28,6 +30,7 @@ export default function AboutPage() {
         <WhoWeAre />
         <WhyChooseUs />
         <HistoryTimeline />
+        <TeamSection />
         <Achievements />
         <Affiliations />
         <TestimonialsSection />
