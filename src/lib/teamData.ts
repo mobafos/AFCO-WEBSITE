@@ -27,7 +27,7 @@ export const teamData: TeamMember[] = [
     name: 'Atif Fareed',
     title: 'Partner',
     description: "Atif Fareed, Partner at Asif Farid and Company LLP, brings extensive expertise in taxation, corporate affairs, and financial consultancy. With a strategic mindset and a client-focused approach, he plays a key role in guiding businesses through complex regulatory landscapes. His dedication to professional excellence and ethical standards has made him a trusted advisor for clients seeking reliable solutions in a dynamic business environment.",
-    photoUrl: 'https://i.ibb.co/SDh4jygF/2.jpg',
+    photoUrl: 'https://i.postimg.cc/VsJmzSRz/2.jpg',
     category: 'leadership',
   },
   {
