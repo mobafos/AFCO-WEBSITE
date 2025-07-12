@@ -8,13 +8,14 @@ import { teamData } from '@/lib/teamData';
 
 const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
   'Founder & Principal Partner': { icon: Crown, text: 'Founder' },
-  'Senior Managing Partner': { icon: Star, text: 'Senior Partner' },
+  'MANAGING PARTNER / DIRECTOR': { icon: Briefcase, text: 'Partner' },
+  'PARTNER / DIRECTOR': { icon: Briefcase, text: 'Partner' },
   'Partner': { icon: Briefcase, text: 'Partner' },
 };
 
 const TeamSection = () => {
   const leadership = teamData.filter(m => m.category === 'leadership');
-  const coreTeam = teamData.filter(m => m.category === 'core');
+  const coreTeam = teamData.filter(m => m.category === 'core').slice(0, 8); // Take first 8 core members for homepage
 
   return (
     <section id="team" className="relative bg-dark-navy text-white py-20 sm:py-28 overflow-hidden">
@@ -48,6 +49,8 @@ const TeamSection = () => {
                 <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {leadership.map((partner, index) => {
                         const BadgeIcon = badgeMap[partner.title]?.icon || Briefcase;
+                        const badgeText = badgeMap[partner.title]?.text;
+
                         return (
                             <div 
                                 key={partner.name}
@@ -73,14 +76,16 @@ const TeamSection = () => {
                                     <h4 className="text-2xl font-headline font-bold text-white">{partner.name}</h4>
                                     <p className="font-semibold text-primary mb-3">{partner.title}</p>
                                     
-                                    <div className="mb-4">
-                                        <span className="flex items-center gap-1.5 bg-primary/10 text-primary font-bold text-xs px-2.5 py-1 rounded-full border border-primary/20">
-                                            <BadgeIcon className="h-3.5 w-3.5" />
-                                            <span>{badgeMap[partner.title]?.text}</span>
-                                        </span>
-                                    </div>
+                                    {badgeText && (
+                                        <div className="mb-4">
+                                            <span className="flex items-center gap-1.5 bg-primary/10 text-primary font-bold text-xs px-2.5 py-1 rounded-full border border-primary/20">
+                                                <BadgeIcon className="h-3.5 w-3.5" />
+                                                <span>{badgeText}</span>
+                                            </span>
+                                        </div>
+                                    )}
                                     
-                                    <p className="text-gray-300 text-sm italic">"{partner.description}"</p>
+                                    <p className="text-gray-300 text-sm italic flex-grow flex items-center">"{partner.description}"</p>
                                 </div>
                             </div>
                         )
