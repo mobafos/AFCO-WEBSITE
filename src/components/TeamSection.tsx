@@ -15,7 +15,7 @@ const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
 
 const TeamSection = () => {
   const leadership = teamData.filter(m => m.category === 'leadership');
-  const coreTeam = teamData.filter(m => m.category === 'core').slice(0, 8); // Take first 8 core members for homepage
+  const coreTeam = teamData.filter(m => m.category === 'core');
 
   return (
     <section id="team" className="relative bg-dark-navy text-white py-20 sm:py-28 overflow-hidden">
