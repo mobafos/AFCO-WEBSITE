@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -34,7 +35,7 @@ const ShareIcon = () => (
 
 const socialLinks = [
   {
-    href: 'https://drive.google.com/file/d/1ely3yd7-9fXjo3o8QK83O2CricXhOaAv/view?usp=sharing',
+    href: 'https://drive.google.com/file/d/1rWRfwX1xSxNQJKqxxWdOqVbP0fNEhjnQ/view?usp=sharing',
     icon: FileText,
     label: 'Company Profile',
   },
