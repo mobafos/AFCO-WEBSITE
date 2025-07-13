@@ -130,10 +130,10 @@ export const teamData: TeamMember[] = [
     category: 'core',
   },
   {
-    name: 'Abid Hussain',
-    title: 'OFFICE ASSISTANT',
-    description: 'Provides essential administrative and operational support to the firm.',
-    photoUrl: 'https://i.ibb.co/LhS5GfRr/3.jpg',
+    name: 'Aiman Mukhtar',
+    title: 'TRAINEE ITP',
+    description: 'Aiman is a trainee ITP, assisting with tax filings and compliance procedures.',
+    photoUrl: 'https://i.postimg.cc/GhYQwQTG/New-staff.jpg',
     category: 'core',
   },
   {
@@ -144,10 +144,10 @@ export const teamData: TeamMember[] = [
     category: 'core',
   },
   {
-    name: 'Aiman Mukhtar',
-    title: 'TRAINEE ITP',
-    description: 'Aiman is a trainee ITP, assisting with tax filings and compliance procedures.',
-    photoUrl: 'https://i.postimg.cc/GhYQwQTG/New-staff.jpg',
+    name: 'Abid Hussain',
+    title: 'OFFICE ASSISTANT',
+    description: 'Provides essential administrative and operational support to the firm.',
+    photoUrl: 'https://i.ibb.co/LhS5GfRr/3.jpg',
     category: 'core',
   },
 ];
