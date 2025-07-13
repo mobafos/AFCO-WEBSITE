@@ -169,7 +169,7 @@ export default function ServicesPage() {
                         <Link href="/contact">Contact Us</Link>
                     </Button>
                     <Button asChild className="py-3 px-10 text-base bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground font-bold transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary/40">
-                        <a href="https://drive.google.com/file/d/1rWRfwX1xSxNQJKqxxWdOqVbP0fNEhjnQ/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                        <a href="https://drive.google.com/file/d/1sxAL2w0AUmQiDlaIaQuNhXh5yUlf74Yb/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                             <Download className="mr-2 h-5 w-5" />
                             Company Profile
                         </a>

@@ -170,7 +170,7 @@ const AboutSection = () => {
             
              <div className="pt-4">
                <Button asChild size="lg" className="btn-ripple group sh02 bg-primary text-primary-foreground hover:bg-accent font-bold text-lg py-4 px-8 rounded-md shadow-lg transition-colors whitespace-normal h-auto">
-                 <Link href="https://drive.google.com/file/d/1rWRfwX1xSxNQJKqxxWdOqVbP0fNEhjnQ/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                 <Link href="https://drive.google.com/file/d/1sxAL2w0AUmQiDlaIaQuNhXh5yUlf74Yb/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                   <FileText className="mr-2 h-5 w-5" />
                    View Our Company Profile
                  </Link>
