@@ -30,7 +30,7 @@ export default function AboutPage() {
         <WhoWeAre />
         <WhyChooseUs />
         <HistoryTimeline />
-        <TeamSection />
+        <TeamSection showDescriptions={true} />
         <Achievements />
         <Affiliations />
         <TestimonialsSection />
