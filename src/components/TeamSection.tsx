@@ -115,7 +115,7 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                                     className="rounded-xl object-cover shadow-lg transition-all duration-300 group-hover:shadow-primary/40 group-hover:shadow-2xl group-hover:scale-110"
                                     data-ai-hint="professional portrait team"
                                 />
-                                <div className="absolute inset-0 bg-black/80 rounded-xl flex items-center justify-center p-4 text-center text-white opacity-0 transition-all duration-300 group-hover:opacity-100">
+                                <div className="absolute inset-0 bg-primary/90 rounded-xl flex items-center justify-center p-4 text-center text-primary-foreground opacity-0 transition-all duration-300 group-hover:opacity-100">
                                     <p className="text-xs">{member.description}</p>
                                 </div>
                             </div>
