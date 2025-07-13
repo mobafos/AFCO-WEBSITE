@@ -57,7 +57,7 @@ const servicesLinks = servicesData.map(service => ({
 const socialLinks = [
   { href: 'https://www.linkedin.com/company/106120612/admin/dashboard/', icon: Linkedin, label: 'LinkedIn' },
   { href: 'https://www.tiktok.com/@afco.isb', icon: TikTokIcon, label: 'TikTok' },
-  { href: 'https://x.com/asif_afco?lang=en', icon: XIcon, label: 'X' },
+  { href: 'https://www.x.com/afcollp', icon: XIcon, label: 'X' },
   { href: 'https://www.facebook.com/afcollp/', icon: Facebook, label: 'Facebook' },
   { href: 'https://www.instagram.com/afco.isb/', icon: Instagram, label: 'Instagram' },
   { href: 'https://api.whatsapp.com/send/?phone=92516124100', icon: WhatsAppIcon, label: 'WhatsApp' },

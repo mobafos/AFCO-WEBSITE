@@ -82,7 +82,7 @@ const Navbar = () => {
     { href: 'https://www.tiktok.com/@afco.isb', icon: TikTokIcon, label: 'TikTok' },
     { href: 'https://www.instagram.com/afco.isb/', icon: Instagram, label: 'Instagram' },
     { href: 'https://www.facebook.com/afcollp/', icon: Facebook, label: 'Facebook' },
-    { href: 'https://x.com/asif_afco?lang=en', icon: XSocialIcon, label: 'X' },
+    { href: 'https://www.x.com/afcollp', icon: XSocialIcon, label: 'X' },
   ];
 
 

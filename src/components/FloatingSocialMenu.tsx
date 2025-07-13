@@ -65,7 +65,7 @@ const socialLinks = [
     label: 'LinkedIn',
   },
   {
-    href: 'https://x.com/asif_afco?lang=en',
+    href: 'https://www.x.com/afcollp',
     icon: XIcon,
     label: 'X',
   },

@@ -34,7 +34,7 @@ const socials = [
     { name: 'Facebook', icon: Facebook, cta: 'Follow Us', href: 'https://www.facebook.com/afcollp/', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-[#1877F2]' },
     { name: 'Instagram', icon: Instagram, cta: 'Follow Us', href: 'https://www.instagram.com/afco.isb/', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-[#E4405F]' },
     { name: 'TikTok', icon: TikTokIcon, cta: 'Watch Now', href: 'https://www.tiktok.com/@afco.isb', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-white' },
-    { name: 'X (Twitter)', icon: XIcon, cta: 'Follow Us', href: 'https://x.com/asif_afco?lang=en', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-white' },
+    { name: 'X (Twitter)', icon: XIcon, cta: 'Follow Us', href: 'https://www.x.com/afcollp', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-white' },
     { name: 'WhatsApp', icon: WhatsAppIcon, cta: 'Chat Now', href: 'https://api.whatsapp.com/send/?phone=92516124100', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-white' },
     { name: 'Company Profile', icon: FileText, cta: 'Download', href: 'https://drive.google.com/file/d/1sxAL2w0AUmQiDlaIaQuNhXh5yUlf74Yb/view?usp=drive_link', colorClass: 'hover:border-accent hover:shadow-accent/30', iconColor: 'group-hover:text-accent' },
 ];
