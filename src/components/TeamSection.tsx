@@ -13,7 +13,7 @@ const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
   'Partner': { icon: Briefcase, text: 'Partner' },
 };
 
-const TeamSection = () => {
+const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }) => {
   const leadership = teamData.filter(m => m.category === 'leadership');
   const coreTeam = teamData.filter(m => m.category === 'core');
 
@@ -85,7 +85,9 @@ const TeamSection = () => {
                                         </div>
                                     )}
                                     
-                                    <p className="text-gray-300 text-sm italic flex-grow flex items-center">"{partner.description}"</p>
+                                    {showDescriptions && (
+                                      <p className="text-gray-300 text-sm italic flex-grow flex items-center">"{partner.description}"</p>
+                                    )}
                                 </div>
                             </div>
                         )

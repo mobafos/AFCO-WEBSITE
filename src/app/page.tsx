@@ -102,7 +102,7 @@ export default function Home() {
         <TimelineSection />
         <AboutSection />
         <TestimonialsSection />
-        <TeamSection />
+        <TeamSection showDescriptions={false} />
         <RollingGallery autoplay={true} pauseOnHover={true} />
         <Footer />
       </main>
