@@ -2,6 +2,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
@@ -10,7 +11,6 @@ import { TeamCard } from '@/components/team/TeamCard';
 import { Separator } from '@/components/ui/separator';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import dynamic from 'next/dynamic';
 
 const Footer = dynamic(() => import('@/components/Footer'));
 

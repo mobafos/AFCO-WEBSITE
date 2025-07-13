@@ -1,6 +1,7 @@
 
 'use client';
 
+import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
@@ -8,7 +9,6 @@ import { motion } from 'framer-motion';
 import { FileText, Info, CheckSquare, Verified, Copyright, AlertTriangle, ClipboardCheck, ExternalLink, ShieldAlert, Lock, RefreshCw, Gavel, Mail, Phone, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
-import dynamic from 'next/dynamic';
 
 const Footer = dynamic(() => import('@/components/Footer'));
 

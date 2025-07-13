@@ -35,7 +35,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${merriweather.variable} ${dancingScript.variable}`}>
-      <head />
+      <head>
+          <link rel="preconnect" href="https://videos.pexels.com" />
+          <link rel="preconnect" href="https://images.pexels.com" />
+          <link rel="preconnect" href="https://images.unsplash.com" />
+          <link rel="preconnect" href="https://i.ibb.co" />
+          <link rel="preconnect" href="https://i.postimg.cc" />
+          <link rel="preconnect" href="https://scontent.fisb12-1.fna.fbcdn.net" />
+          <link rel="preconnect" href="https://cdn.leonardo.ai" />
+      </head>
       <body className="font-body antialiased">
         {children}
         <Toaster />
