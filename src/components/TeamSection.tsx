@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Briefcase, Crown } from 'lucide-react';
 import { teamData } from '@/lib/teamData';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
 
 const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
   'Founder & Principal Partner': { icon: Crown, text: 'Founder' },
@@ -101,43 +100,31 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                     <span className="text-primary">Team</span>
                </h3>
                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
-                    <TooltipProvider>
                     {coreTeam.map((member, index) => (
                         <div
                             key={index}
                             className="relative flex flex-col items-center text-center opacity-0 animate-fade-in-up"
                             style={{ animationDelay: `${200 + index * 75}ms` }}
                         >
-                            <Tooltip>
-                                <TooltipTrigger asChild>
-                                    <div className="group relative w-40 h-40 sm:w-48 sm:h-48 cursor-pointer">
-                                        <Image
-                                            src={member.photoUrl}
-                                            alt={`${member.name} - ${member.title}`}
-                                            width={200}
-                                            height={200}
-                                            className="rounded-xl object-cover shadow-lg transition-all duration-300 group-hover:shadow-primary/40 group-hover:shadow-2xl group-hover:scale-110"
-                                            data-ai-hint="professional portrait team"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl transition-opacity duration-300 opacity-0 group-hover:opacity-100" />
-                                        <div className="absolute bottom-4 left-0 right-0 text-center text-white opacity-0 transition-all duration-300 transform translate-y-4 group-hover:opacity-100 group-hover:translate-y-0">
-                                            <p className="inline-block bg-gradient-to-r from-primary to-accent px-3 py-1 text-sm font-bold text-primary-foreground rounded-md shadow-lg">Meet {member.name.split(' ')[0]}</p>
-                                        </div>
-                                    </div>
-                                </TooltipTrigger>
-                                {member.description && (
-                                    <TooltipContent side="top" className="max-w-xs text-center bg-background text-foreground border-primary">
-                                        <p>{member.description}</p>
-                                    </TooltipContent>
-                                )}
-                            </Tooltip>
+                            <div className="group relative w-40 h-40 sm:w-48 sm:h-48 cursor-pointer">
+                                <Image
+                                    src={member.photoUrl}
+                                    alt={`${member.name} - ${member.title}`}
+                                    width={200}
+                                    height={200}
+                                    className="rounded-xl object-cover shadow-lg transition-all duration-300 group-hover:shadow-primary/40 group-hover:shadow-2xl group-hover:scale-110"
+                                    data-ai-hint="professional portrait team"
+                                />
+                                <div className="absolute inset-0 bg-black/80 rounded-xl flex items-center justify-center p-4 text-center text-white opacity-0 transition-all duration-300 group-hover:opacity-100">
+                                    <p className="text-xs">{member.description}</p>
+                                </div>
+                            </div>
                             <div className="mt-4">
                                 <h5 className="text-lg font-bold font-headline text-white">{member.name}</h5>
                                 <p className="text-sm text-primary">{member.title}</p>
                             </div>
                         </div>
                     ))}
-                    </TooltipProvider>
                 </div>
             </div>
         </div>
