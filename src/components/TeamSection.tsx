@@ -125,9 +125,11 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                                         </div>
                                     </div>
                                 </TooltipTrigger>
-                                <TooltipContent side="top" className="max-w-xs text-center">
-                                    <p>{member.description}</p>
-                                </TooltipContent>
+                                {member.description && (
+                                    <TooltipContent side="top" className="max-w-xs text-center bg-background text-foreground border-primary">
+                                        <p>{member.description}</p>
+                                    </TooltipContent>
+                                )}
                             </Tooltip>
                             <div className="mt-4">
                                 <h5 className="text-lg font-bold font-headline text-white">{member.name}</h5>
