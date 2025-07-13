@@ -44,7 +44,7 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                     <span className="text-primary">Leadership</span>
                 </h3>
                 {/* Connecting Line - decorative */}
-                <div className="absolute top-1/2 left-0 w-full h-0.5 bg-white/20 hidden md:block" />
+                <div className="absolute top-[100px] left-0 w-full h-0.5 bg-white/20 hidden md:block" />
 
                 <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {leadership.map((partner, index) => {
