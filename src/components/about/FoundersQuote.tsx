@@ -36,7 +36,7 @@ const FoundersQuote = () => {
               <div className="relative mb-4">
                 <Image
                   src="https://i.ibb.co/Gv249thf/ABU.jpg"
-                  alt="Muhammad Farid Khan (Late), Founder of AFCO"
+                  alt="Portrait of Muhammad Farid Khan (Late), Founder of AFCO"
                   width={240}
                   height={240}
                   className="rounded-2xl object-cover border-4 border-primary/50 shadow-2xl shadow-primary/20"

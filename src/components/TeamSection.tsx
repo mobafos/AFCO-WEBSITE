@@ -62,7 +62,7 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                                 )}>
                                     <Image
                                         src={partner.photoUrl}
-                                        alt={`${partner.name} - ${partner.title}`}
+                                        alt={`Portrait of ${partner.name}, ${partner.title}`}
                                         width={140}
                                         height={140}
                                         className={cn(
@@ -109,7 +109,7 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                             <div className="group relative w-40 h-40 sm:w-48 sm:h-48 cursor-pointer">
                                 <Image
                                     src={member.photoUrl}
-                                    alt={`${member.name} - ${member.title}`}
+                                    alt={`Portrait of ${member.name}, ${member.title}`}
                                     width={200}
                                     height={200}
                                     className="rounded-xl object-cover shadow-lg transition-all duration-300 group-hover:shadow-primary/40 group-hover:shadow-2xl group-hover:scale-110"

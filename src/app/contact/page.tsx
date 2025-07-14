@@ -87,7 +87,7 @@ export default function ContactPage() {
                 {/* Hero Section */}
                 <section className="relative py-40 md:py-56 text-center overflow-hidden">
                     <div className="absolute inset-0 z-0">
-                        <Image src="https://images.unsplash.com/photo-1554755229-ca4470e22232?q=80&w=2940&auto=format&fit=crop" alt="Abstract background" fill priority className="object-cover opacity-20" data-ai-hint="abstract texture" />
+                        <Image src="https://images.unsplash.com/photo-1554755229-ca4470e22232?q=80&w=2940&auto=format&fit=crop" alt="Abstract texture background representing connectivity" fill priority className="object-cover opacity-20" data-ai-hint="abstract texture" />
                         <div className="absolute inset-0 bg-gradient-to-b from-dark-navy via-dark-navy/80 to-dark-navy" />
                         <div className="absolute inset-0 bg-grid-white/[0.05]" />
                     </div>

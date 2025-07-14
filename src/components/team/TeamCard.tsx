@@ -31,7 +31,7 @@ export const TeamCard: React.FC<TeamCardProps> = ({ name, title, description, ph
         <div className="relative mb-4">
           <Image
             src={photoUrl}
-            alt={`Photo of ${name}`}
+            alt={`Portrait of ${name}`}
             width={isLeadership ? 140 : 120}
             height={isLeadership ? 140 : 120}
             className="rounded-full object-cover border-4 border-white/10 shadow-xl filter grayscale transition-all duration-500 group-hover:grayscale-0"
