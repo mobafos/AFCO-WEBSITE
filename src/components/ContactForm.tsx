@@ -24,7 +24,6 @@ import { useToast } from '@/hooks/use-toast';
 import { Send, Loader2 } from 'lucide-react';
 import { servicesData } from '@/lib/servicesData';
 import { cn } from '@/lib/utils';
-import { sendContactEmail } from '@/app/actions/sendEmail';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -45,6 +44,31 @@ const formSchema = z.object({
     }),
 });
 
+/**
+ * Simulates sending an email by logging to the console.
+ * In a real static site, this would be replaced with a client-side email service
+ * like Formspree, Resend from the client, or a similar service.
+ *
+ * @param data The form data.
+ * @returns A promise that resolves to an object with success status and a message.
+ */
+async function simulateSendEmail(data: z.infer<typeof formSchema>) {
+    console.log('--- New Contact Form Submission (Client-Side Simulation) ---');
+    console.log(`Name: ${data.name}`);
+    console.log(`Email: ${data.email}`);
+    console.log(`Phone: ${data.phone}`);
+    console.log(`Service: ${data.service}`);
+    console.log(`Message:\n${data.message}`);
+    console.log('-----------------------------------------------------------');
+
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Simulate a successful submission
+    return { success: true, message: 'Message sent successfully!' };
+}
+
+
 export function ContactForm({ textareaClassName }: { textareaClassName?: string }) {
   const { toast } = useToast();
 
@@ -62,7 +86,7 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
   const { isSubmitting } = form.formState;
 
   async function onSubmit(data: z.infer<typeof formSchema>) {
-    const result = await sendContactEmail(data);
+    const result = await simulateSendEmail(data);
 
     if (result.success) {
       toast({

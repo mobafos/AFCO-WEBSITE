@@ -1,81 +1,209 @@
-'use server';
+'use client';
 
-import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { Send, Loader2 } from 'lucide-react';
+import { servicesData } from '@/lib/servicesData';
+import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().min(1),
-  service: z.string(),
-  message: z.string().min(10).max(500),
+  name: z.string().min(2, {
+    message: 'Name must be at least 2 characters.',
+  }),
+  email: z.string().email({ message: 'A valid email is required.' }),
+  phone: z.string().min(1, { message: 'Phone number is required.' }),
+  service: z.string({
+    required_error: 'Please select a service.',
+  }),
+  message: z
+    .string()
+    .min(10, {
+      message: 'Message must be at least 10 characters.',
+    })
+    .max(500, {
+      message: 'Message must not be longer than 500 characters.',
+    }),
 });
 
 /**
- * Server action to handle contact form submission.
- * In a real application, this would use a service like Resend, SendGrid, or Nodemailer to send an email.
- * For now, it logs the data to the console and simulates a successful submission.
+ * Simulates sending an email by logging to the console.
+ * In a real static site, this would be replaced with a client-side email service
+ * like Formspree, Resend from the client, or a similar service.
  *
  * @param data The form data.
- * @returns An object with success status and a message.
+ * @returns A promise that resolves to an object with success status and a message.
  */
-export async function sendContactEmail(data: z.infer<typeof formSchema>) {
-  const parsedData = formSchema.safeParse(data);
+async function simulateSendEmail(data: z.infer<typeof formSchema>) {
+    console.log('--- New Contact Form Submission (Client-Side Simulation) ---');
+    console.log(`Name: ${data.name}`);
+    console.log(`Email: ${data.email}`);
+    console.log(`Phone: ${data.phone}`);
+    console.log(`Service: ${data.service}`);
+    console.log(`Message:\n${data.message}`);
+    console.log('-----------------------------------------------------------');
 
-  if (!parsedData.success) {
-    return { success: false, message: 'Invalid form data. Please check your entries and try again.' };
-  }
-
-  const { name, email, service, message, phone } = parsedData.data;
-
-  // --- Email Sending Logic ---
-  // In a production environment, you would integrate a transactional email service here.
-  // The following console logs simulate what would be sent.
-  console.log('--- New Contact Form Submission ---');
-  console.log(`Recipient: info@afcollp.com`);
-  console.log(`From: "${name}" <noreply@yourdomain.com>`); // Use a no-reply address from your domain
-  console.log(`Reply-To: ${email}`);
-  console.log(`Subject: New Inquiry via AFCO Website: ${service}`);
-  console.log('--- Email Body ---');
-  console.log(`Name: ${name}`);
-  console.log(`Email: ${email}`);
-  console.log(`Phone: ${phone}`);
-  console.log(`Service: ${service}`);
-  console.log(`Message:\n${message}`);
-  console.log('------------------------------------');
-  
-  // To implement actual email sending, you could use a library like 'resend' or 'nodemailer'.
-  // Example with Resend:
-  /*
-  import { Resend } from 'resend';
-  const resend = new Resend(process.env.RESEND_API_KEY);
-
-  try {
-    await resend.emails.send({
-      from: 'AFCO Website <onboarding@resend.dev>', // Your verified domain on Resend
-      to: 'info@afcollp.com',
-      reply_to: email,
-      subject: `New Inquiry: ${service}`,
-      html: `
-        <h1>New Contact Form Submission</h1>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone}</p>
-        <p><strong>Service:</strong> ${service}</p>
-        <hr />
-        <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
-      `,
-    });
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Simulate a successful submission
     return { success: true, message: 'Message sent successfully!' };
-  } catch (error) {
-    console.error('Email sending failed:', error);
-    return { success: false, message: 'Failed to send message. Please try again later.' };
+}
+
+
+export function ContactForm({ textareaClassName }: { textareaClassName?: string }) {
+  const { toast } = useToast();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      phone: '',
+      service: '',
+      message: '',
+    },
+  });
+
+  const { isSubmitting } = form.formState;
+
+  async function onSubmit(data: z.infer<typeof formSchema>) {
+    const result = await simulateSendEmail(data);
+
+    if (result.success) {
+      toast({
+        title: 'Message Sent!',
+        description: 'Thank you for your inquiry. We will get back to you soon.',
+      });
+      form.reset();
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Oh no! Something went wrong.',
+        description: result.message,
+      });
+    }
   }
-  */
 
-  // Simulate network delay
-  await new Promise(resolve => setTimeout(resolve, 1000));
-
-  // Return a success response for the demo
-  return { success: true, message: 'Message sent successfully!' };
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 text-left">
+        <FormField
+          control={form.control}
+          name="name"
+          render={({ field }) => (
+            <FormItem>
+              <FormControl>
+                <Input placeholder="Full Name" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" disabled={isSubmitting} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormControl>
+                    <Input placeholder="Email Address" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" disabled={isSubmitting} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="phone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormControl>
+                    <Input type="tel" placeholder="Phone Number" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" disabled={isSubmitting} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        </div>
+        
+        <FormField
+          control={form.control}
+          name="service"
+          render={({ field }) => (
+            <FormItem>
+              <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isSubmitting}>
+                <FormControl>
+                  <SelectTrigger className="bg-white/10 border-white/20 text-gray-400">
+                    <SelectValue placeholder="Select a service" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    {servicesData.map((service) => (
+                      <SelectItem key={service.id} value={service.title}>
+                        {service.title}
+                      </SelectItem>
+                    ))}
+                    <SelectItem value="Other">Other</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="message"
+          render={({ field }) => (
+            <FormItem>
+              <FormControl>
+                <Textarea
+                  placeholder="Your Message"
+                  className={cn(
+                    "resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[160px]",
+                    textareaClassName
+                  )}
+                  {...field}
+                  disabled={isSubmitting}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <Button type="submit" className="w-full bg-primary text-primary-foreground font-bold hover:bg-primary/90" disabled={isSubmitting}>
+          {isSubmitting ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Sending...
+            </>
+          ) : (
+            <>
+              Send Message
+              <Send className="ml-2 h-4 w-4" />
+            </>
+          )}
+        </Button>
+      </form>
+    </Form>
+  );
 }
