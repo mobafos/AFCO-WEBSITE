@@ -5,9 +5,9 @@ import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
-import AboutHero from '@/components/about/AboutHero';
 
 // Dynamically import sections below the hero
+const AboutHero = dynamic(() => import('@/components/about/AboutHero'));
 const WhoWeAre = dynamic(() => import('@/components/about/WhoWeAre'));
 const WhyChooseUs = dynamic(() => import('@/components/about/WhyChooseUs'));
 const HistoryTimeline = dynamic(() => import('@/components/about/HistoryTimeline'));
