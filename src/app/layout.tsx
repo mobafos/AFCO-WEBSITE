@@ -36,6 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${merriweather.variable} ${dancingScript.variable}`}>
       <head>
+          <link rel="icon" href="https://i.postimg.cc/nzcFPtFL/292442625-410001657817455-3781671294845774051-n-Edited.png" />
           <link rel="preload" href={inter.style.fontFamily} as="font" type="font/woff2" crossOrigin="anonymous" />
           <link rel="preload" href={merriweather.style.fontFamily} as="font" type="font/woff2" crossOrigin="anonymous" />
           <link rel="preload" href={dancingScript.style.fontFamily} as="font" type="font/woff2" crossOrigin="anonymous" />

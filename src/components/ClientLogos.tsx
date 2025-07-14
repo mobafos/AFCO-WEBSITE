@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useRef, useEffect, useCallback } from 'react';
@@ -90,7 +91,7 @@ const ClientLogos: React.FC = () => {
         <div className="flex items-center gap-16 px-8">
           {logos.map((url, index) => (
             <div key={index} className="flex-shrink-0 flex items-center justify-center h-32">
-              <Image src={url} alt={`Client logo ${index + 1}`} width={240} height={100} className="object-contain" />
+              <Image src={url} alt={`Client logo ${index + 1}`} width={240} height={100} className="object-contain" data-ai-hint="company logo" />
             </div>
           ))}
         </div>

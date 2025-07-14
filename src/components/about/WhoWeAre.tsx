@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -55,7 +56,7 @@ const WhoWeAre = () => {
             <div className="relative h-96 lg:h-full min-h-[400px] rounded-lg overflow-hidden shadow-2xl shadow-primary/20">
               <Image
                 src="https://images.pexels.com/photos/7144251/pexels-photo-7144251.jpeg"
-                alt="AFCO team working in a modern office"
+                alt="AFCO team collaborating in a modern, professional office setting."
                 fill
                 className="object-cover transition-transform duration-500 hover:scale-105"
                 data-ai-hint="office meeting"
