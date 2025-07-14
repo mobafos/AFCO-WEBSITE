@@ -24,7 +24,7 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: 'AFCO Landing Page',
+  title: 'Home - AFCO LLP',
   description: 'AFCO - Legalized Since 2002',
 };
 
