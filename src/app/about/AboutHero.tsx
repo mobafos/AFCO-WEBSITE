@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Download, Scale, Briefcase, FileText, Landmark, Users } from 'lucide-react';
 import Link from 'next/link';
-import StatItem from '../StatItem';
+import StatItem from '@/components/StatItem';
 
 const AboutHero = () => {
   const headline1 = "About Asif Farid & Company LLP (AFCO) – Pakistan’s Most Trusted Tax, Legal & Corporate Advisors".split(" ");
