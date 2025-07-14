@@ -1,3 +1,4 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
@@ -25,7 +26,20 @@ const dancingScript = Dancing_Script({
 
 export const metadata: Metadata = {
   title: 'Home - AFCO LLP',
-  description: 'AFCO - Legalized Since 2002',
+  description: 'Expert tax, corporate, and legal advisory services in Pakistan. Trusted by over 5000+ clients since 1998 for compliance, strategy, and growth.',
+  openGraph: {
+    title: 'Asif Farid & Co. LLP | Tax | Corporate & Legal Consultants',
+    description: 'Expert tax, corporate, and legal advisory services in Pakistan. Trusted by over 5000+ clients since 1998 for compliance, strategy, and growth.',
+    images: [
+      {
+        url: 'https://i.ibb.co/VYXPZ921/Untitled-design.png',
+        width: 1200,
+        height: 630,
+        alt: 'Asif Farid & Co. LLP Logo',
+      },
+    ],
+    type: 'website',
+  },
 };
 
 export default function RootLayout({
