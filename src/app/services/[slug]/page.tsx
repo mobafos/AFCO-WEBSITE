@@ -18,14 +18,18 @@ const Footer = dynamic(() => import('@/components/Footer'));
 export async function generateMetadata({ params: { slug } }: { params: { slug: string } }): Promise<Metadata> {
   const service = servicesData.find(s => s.id === slug);
   if (!service) {
-    return { title: 'Service Not Found - AFCO LLP' };
+    return { title: 'Service Not Found' };
   }
   return {
-    title: `${service.title} - AFCO LLP`,
+    title: `${service.title}`,
     description: service.tagline,
     openGraph: {
-        title: `${service.title} - AFCO LLP`,
+        title: `${service.title} | AFCO LLP`,
         description: service.tagline,
+        url: `/services/${service.id}`,
+    },
+    alternates: {
+      canonical: `/services/${service.id}`,
     },
   };
 }

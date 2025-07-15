@@ -25,7 +25,11 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: 'Home - AFCO LLP',
+  metadataBase: new URL('https://www.afcollp.com'),
+  title: {
+    default: 'Home - AFCO LLP | Tax, Corporate & Legal Advisors',
+    template: '%s - AFCO LLP',
+  },
   description: 'Expert tax, corporate, and legal advisory services in Pakistan. Trusted by over 5000+ clients since 1998 for compliance, strategy, and growth.',
   openGraph: {
     title: 'Asif Farid & Co. LLP | Tax | Corporate & Legal Consultants',
@@ -39,6 +43,17 @@ export const metadata: Metadata = {
       },
     ],
     type: 'website',
+    url: '/',
+    siteName: 'AFCO LLP',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Asif Farid & Co. LLP | Tax | Corporate & Legal Consultants',
+    description: 'Expert tax, corporate, and legal advisory services in Pakistan.',
+    images: ['https://i.ibb.co/VYXPZ921/Untitled-design.png'],
+  },
+  alternates: {
+    canonical: '/',
   },
 };
 
@@ -47,6 +62,45 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'Asif Farid & Company LLP (AFCO)',
+    url: 'https://www.afcollp.com',
+    logo: 'https://i.ibb.co/VYXPZ921/Untitled-design.png',
+    telephone: '+92-51-6124100',
+    email: 'info@afcollp.com',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Office No. 10, 2nd Floor, Awan Plaza, G - 8 Markaz',
+      addressLocality: 'Islamabad',
+      addressCountry: 'PK',
+    },
+    sameAs: [
+      'https://www.facebook.com/afcollp/',
+      'https://www.x.com/afcollp',
+      'https://www.linkedin.com/company/106120612/',
+      'https://www.instagram.com/afco.isb/',
+      'https://www.tiktok.com/@afco.isb'
+    ],
+    potentialAction: [
+      {
+        '@type': 'SearchAction',
+        target: 'https://www.afcollp.com/services?q={search_term_string}',
+        'query-input': 'required name=search_term_string',
+      },
+    ],
+    hasOffer: {
+        "@type": "Offer",
+        "itemOffered": [
+          { "@type": "Service", "name": "Taxation Services", "url": "https://www.afcollp.com/services/taxation-services" },
+          { "@type": "Service", "name": "Corporate Advisory", "url": "https://www.afcollp.com/services/corporate-advisory" },
+          { "@type": "Service", "name": "Trainings & Courses", "url": "https://www.afcollp.com/services/trainings-courses" }
+        ]
+    }
+  };
+
+
   return (
     <html lang="en" className={`${inter.variable} ${merriweather.variable} ${dancingScript.variable}`}>
       <head>
@@ -61,6 +115,10 @@ export default function RootLayout({
           <link rel="preconnect" href="https://i.postimg.cc" />
           <link rel="preconnect" href="https://scontent.fisb12-1.fna.fbcdn.net" />
           <link rel="preconnect" href="https://cdn.leonardo.ai" />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          />
       </head>
       <body className="font-body antialiased">
         {children}
