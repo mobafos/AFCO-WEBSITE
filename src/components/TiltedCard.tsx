@@ -86,7 +86,7 @@ const TiltedCard: FC<TiltedCardProps> = ({
             alt=""
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-110"
-            objectPosition={imageObjectPosition}
+            style={{ objectPosition: imageObjectPosition }}
             data-ai-hint="taxation legal"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/20" />

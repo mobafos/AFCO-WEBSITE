@@ -8,6 +8,7 @@ import SideInfoPanel from '@/components/SideInfoPanel';
 import AnimatedHeadline from '@/components/AnimatedHeadline';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
+import Image from 'next/image';
 
 // Lazy-load components that are below the fold
 const ClientLogos = dynamic(() => import('@/components/ClientLogos'));
