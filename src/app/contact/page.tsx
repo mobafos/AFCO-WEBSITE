@@ -44,7 +44,7 @@ const socials = [
 const teamContacts = [
     {
         name: 'Asif Fareed',
-        title: 'Senior Managing Partner',
+        title: 'Managing Partner/Director',
         phone: '0333-5216978',
         email: 'asif@afcollp.com',
         photoUrl: 'https://i.ibb.co/vxwYq9Nt/4.jpg',
