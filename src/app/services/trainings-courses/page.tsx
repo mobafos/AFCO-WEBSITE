@@ -56,6 +56,7 @@ const collaborations = [
   { name: 'Collaborator 3', logo: 'https://i.ibb.co/TBQmbKgf/3.png' },
   { name: 'Collaborator 4', logo: 'https://i.ibb.co/6cM8wp62/4.png' },
   { name: 'Collaborator 5', logo: 'https://i.ibb.co/GQ77rX1B/5.png' },
+  { name: 'Collaborator 6', logo: 'https://i.ibb.co/tT256LDx/RCCI.png' },
 ];
 
 const CollaborationsCarousel = () => {
