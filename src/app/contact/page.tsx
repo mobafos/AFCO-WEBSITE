@@ -307,6 +307,7 @@ export default function ContactPage() {
                                         {member.socials && (
                                             <div className="w-full pt-4 mt-2 border-t border-white/10">
                                                 <div className="flex justify-center sm:justify-start items-center gap-4">
+                                                     <p className="text-sm font-semibold text-gray-300">Follow Us:</p>
                                                     {member.socials.map((social) => (
                                                         <a
                                                             key={social.name}
@@ -409,6 +410,8 @@ export default function ContactPage() {
         </div>
     );
 }
+
+    
 
     
 
