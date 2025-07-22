@@ -266,7 +266,9 @@ export default function ContactPage() {
                                 >
                                     <Card className="group h-full bg-white/5 border-2 border-primary/20 text-left transition-all duration-300 hover:border-primary hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2 p-6 flex flex-col items-start gap-6">
                                         <div className="flex flex-col sm:flex-row items-center w-full gap-6 text-center sm:text-left">
-                                            <Image src={member.photoUrl} alt={`Photo of ${member.name}`} width={120} height={120} className="rounded-full object-cover border-4 border-white/10 shadow-lg group-hover:scale-105 transition-transform duration-300 flex-shrink-0" data-ai-hint="professional portrait" />
+                                            <div className="relative w-[120px] h-[160px] rounded-3xl overflow-hidden border-4 border-white/10 shadow-lg group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+                                                <Image src={member.photoUrl} alt={`Photo of ${member.name}`} fill className="object-cover" data-ai-hint="professional portrait" />
+                                            </div>
                                             <div className="flex-grow">
                                                 <h3 className="text-2xl font-headline font-bold text-white">{member.name}</h3>
                                                 <p className="text-accent font-semibold mb-3">{member.title}</p>
@@ -299,9 +301,11 @@ export default function ContactPage() {
                                                 </div>
                                             </a>
                                         </div>
+                                        <Button asChild className="w-full mt-auto sh02 bg-primary text-primary-foreground font-bold hover:bg-accent text-base py-3">
+                                             <a href={`mailto:${member.email}`}>Contact {member.name.split(' ')[0]}</a>
+                                        </Button>
                                         {member.socials && (
-                                            <div className="w-full pt-4 border-t border-white/10">
-                                                <p className="text-gray-400 text-sm mb-3 text-center sm:text-left">Follow on social media</p>
+                                            <div className="w-full pt-4 mt-2 border-t border-white/10">
                                                 <div className="flex justify-center sm:justify-start items-center gap-4">
                                                     {member.socials.map((social) => (
                                                         <a
@@ -318,9 +322,6 @@ export default function ContactPage() {
                                                 </div>
                                             </div>
                                         )}
-                                        <Button asChild className="w-full mt-auto sh02 bg-primary text-primary-foreground font-bold hover:bg-accent text-base py-3">
-                                             <a href={`mailto:${member.email}`}>Contact {member.name.split(' ')[0]}</a>
-                                        </Button>
                                     </Card>
                                 </motion.div>
                             ))}
@@ -408,5 +409,7 @@ export default function ContactPage() {
         </div>
     );
 }
+
+    
 
     
