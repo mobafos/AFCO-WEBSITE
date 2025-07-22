@@ -14,6 +14,7 @@ const affiliations = [
   { name: 'SECP', logo: 'https://i.ibb.co/XZTLVCWR/6.png' },
   { name: 'ICCI', logo: 'https://i.ibb.co/ycsgkJQs/7.png' },
   { name: 'Rawalpindi Bar Association', logo: 'https://i.ibb.co/21f68kGR/8.png' },
+  { name: 'Collaborator 5', logo: 'https://i.ibb.co/GQ77rX1B/5.png' },
 ];
 
 const Affiliations = () => {
