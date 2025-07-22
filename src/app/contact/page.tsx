@@ -50,6 +50,11 @@ const teamContacts = [
         photoUrl: 'https://i.ibb.co/vxwYq9Nt/4.jpg',
         statusText: 'Schedule a Call',
         statusColor: '#10B981', // Tailwind green-500
+        socials: [
+            { name: 'Facebook', icon: Facebook, href: 'https://www.facebook.com/Asif.fareed.adv' },
+            { name: 'Instagram', icon: Instagram, href: 'https://www.instagram.com/asif.fareed.adv/' },
+            { name: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/asif-fareed-62619563/' },
+        ],
     },
     {
         name: 'Mohsin Ali Syed',
@@ -59,6 +64,11 @@ const teamContacts = [
         photoUrl: 'https://i.ibb.co/wFHcpVFj/10.jpg',
         statusText: 'Responds in office hours',
         statusColor: '#f59e0b', // Tailwind amber-500
+        socials: [
+            { name: 'Facebook', icon: Facebook, href: 'https://www.facebook.com/m0hsinalisyed' },
+            { name: 'Instagram', icon: Instagram, href: 'https://www.instagram.com/mohsinalisyed' },
+            { name: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/mohsinalisyed/' },
+        ],
     }
 ];
 
@@ -289,6 +299,25 @@ export default function ContactPage() {
                                                 </div>
                                             </a>
                                         </div>
+                                        {member.socials && (
+                                            <div className="w-full pt-4 border-t border-white/10">
+                                                <p className="text-gray-400 text-sm mb-3 text-center sm:text-left">Follow on social media</p>
+                                                <div className="flex justify-center sm:justify-start items-center gap-4">
+                                                    {member.socials.map((social) => (
+                                                        <a
+                                                            key={social.name}
+                                                            href={social.href}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="text-gray-400 hover:text-primary transition-colors duration-300"
+                                                        >
+                                                            <social.icon className="h-6 w-6" />
+                                                            <span className="sr-only">{social.name}</span>
+                                                        </a>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        )}
                                         <Button asChild className="w-full mt-auto sh02 bg-primary text-primary-foreground font-bold hover:bg-accent text-base py-3">
                                              <a href={`mailto:${member.email}`}>Contact {member.name.split(' ')[0]}</a>
                                         </Button>
@@ -379,3 +408,5 @@ export default function ContactPage() {
         </div>
     );
 }
+
+    
