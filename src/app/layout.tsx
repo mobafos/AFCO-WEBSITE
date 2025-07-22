@@ -105,9 +105,8 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${merriweather.variable} ${dancingScript.variable}`}>
       <head>
           <link rel="icon" href="https://i.postimg.cc/nzcFPtFL/292442625-410001657817455-3781671294845774051-n-Edited.png" />
-          <link rel="preload" href={inter.style.fontFamily} as="font" type="font/woff2" crossOrigin="anonymous" />
-          <link rel="preload" href={merriweather.style.fontFamily} as="font" type="font/woff2" crossOrigin="anonymous" />
-          <link rel="preload" href={dancingScript.style.fontFamily} as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="preload" href="/_next/static/media/2aaf0723e720e8e9-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="preload" href="/_next/static/media/c9a5bc6a7c948fb0-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
           <link rel="preconnect" href="https://videos.pexels.com" />
           <link rel="preconnect" href="https://images.pexels.com" />
           <link rel="preconnect" href="https://images.unsplash.com" />
