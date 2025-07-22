@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef, useCallback, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -32,6 +32,9 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
 }) => {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const animationFrameId = useRef<number>();
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
 
   const duplicatedItems = [...galleryItems, ...galleryItems];
 
@@ -58,6 +61,37 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
     }
   }, []);
 
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!scrollerRef.current) return;
+    stopScrolling();
+    setIsDragging(true);
+    setStartX(e.pageX - scrollerRef.current.offsetLeft);
+    setScrollLeft(scrollerRef.current.scrollLeft);
+    scrollerRef.current.style.cursor = 'grabbing';
+  };
+
+  const handleMouseLeave = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    if (scrollerRef.current) scrollerRef.current.style.cursor = 'grab';
+    startScrolling();
+  };
+
+  const handleMouseUp = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    if (scrollerRef.current) scrollerRef.current.style.cursor = 'grab';
+    startScrolling();
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDragging || !scrollerRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollerRef.current.offsetLeft;
+    const walk = (x - startX) * 2; //scroll-fast
+    scrollerRef.current.scrollLeft = scrollLeft - walk;
+  };
+  
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
@@ -67,7 +101,7 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
     };
 
     const handleMouseLeave = () => {
-      if (pauseOnHover) startScrolling();
+      if (pauseOnHover && !isDragging) startScrolling();
     };
 
     startScrolling();
@@ -79,7 +113,7 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
       scroller.removeEventListener('mouseenter', handleMouseEnter);
       scroller.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [startScrolling, stopScrolling, pauseOnHover]);
+  }, [startScrolling, stopScrolling, pauseOnHover, isDragging]);
 
   return (
     <section className={cn('bg-dark-navy py-20 sm:py-28', className)}>
@@ -95,12 +129,22 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
             </div>
             <div
                 ref={scrollerRef}
-                className="w-full overflow-x-auto hide-scrollbar [mask-image:linear-gradient(to_right,transparent,white_5%,white_95%,transparent)]"
+                onMouseDown={handleMouseDown}
+                onMouseLeave={handleMouseLeave}
+                onMouseUp={handleMouseUp}
+                onMouseMove={handleMouseMove}
+                onTouchStart={(e) => handleMouseDown(e as any)}
+                onTouchMove={(e) => handleMouseMove(e as any)}
+                onTouchEnd={handleMouseUp}
+                className={cn(
+                    "w-full overflow-x-auto hide-scrollbar [mask-image:linear-gradient(to_right,transparent,white_5%,white_95%,transparent)]",
+                    "cursor-grab select-none"
+                )}
             >
                 <div className="flex gap-4 sm:gap-8">
                     {duplicatedItems.map((item, index) => (
-                        <div key={`${item.id}-${index}`} className="flex-shrink-0 w-[260px] h-[360px] sm:w-[300px] sm:h-[400px] group">
-                           <Link href={item.url} target="_blank" rel="noopener noreferrer" className="block relative w-full h-full rounded-lg overflow-hidden shadow-lg">
+                        <div key={`${item.id}-${index}`} className="flex-shrink-0 w-[260px] h-[360px] sm:w-[300px] sm:h-[400px] group pointer-events-none">
+                           <Link href={item.url} target="_blank" rel="noopener noreferrer" className="block relative w-full h-full rounded-lg overflow-hidden shadow-lg pointer-events-auto">
                                 <Image
                                     src={item.img}
                                     alt={`Gallery image ${item.id}`}
@@ -120,3 +164,6 @@ const RollingGallery: React.FC<RollingGalleryProps> = ({
 };
 
 export default RollingGallery;
+
+
+    
