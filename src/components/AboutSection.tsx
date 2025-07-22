@@ -105,7 +105,7 @@ const affiliations = [
   { name: 'Punjab Bar Council' },
   { name: 'Rawalpindi Bar & High Court Bar Associations' },
   { name: 'SECP' },
-  { name: 'RCCI' },
+  { name: 'ICCI' },
 ];
 
 const whyChooseUsPoints = [
