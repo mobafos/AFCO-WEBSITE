@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef, useCallback, useState } from 'react';
 import Image from 'next/image';
 import AnimatedSection from './AnimatedSection';
+import { cn } from '@/lib/utils';
 
 const affiliations = [
   { name: 'Prime Advisory Network Ltd. (UK)', logo: 'https://i.ibb.co/cK1CqQpJ/1.png' },
@@ -11,38 +12,70 @@ const affiliations = [
   { name: 'IHCBA', logo: 'https://i.ibb.co/8LYgPNKq/4.png' },
   { name: 'Punjab Bar Council', logo: 'https://i.ibb.co/gMhnNhGt/5.png' },
   { name: 'SECP', logo: 'https://i.ibb.co/XZTLVCWR/6.png' },
-  { name: 'RCCI', logo: 'https://i.ibb.co/ycsgkJQs/7.png' },
+  { name: 'ICCI', logo: 'https://i.ibb.co/ycsgkJQs/7.png' },
   { name: 'Rawalpindi Bar Association', logo: 'https://i.ibb.co/21f68kGR/8.png' },
 ];
 
 const Affiliations = () => {
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const animationFrameId = useRef<number>();
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
 
   const duplicatedLogos = [...affiliations, ...affiliations];
 
-  const animateScroll = useCallback(() => {
-    if (scrollerRef.current) {
-      const scroller = scrollerRef.current;
-      scroller.scrollLeft += 1; // Adjust speed here
-      if (scroller.scrollLeft >= scroller.scrollWidth / 2) {
-        scroller.scrollLeft = 0;
-      }
-    }
-    animationFrameId.current = requestAnimationFrame(animateScroll);
-  }, []);
-
   const startScrolling = useCallback(() => {
-    if (animationFrameId.current) return;
-    animationFrameId.current = requestAnimationFrame(animateScroll);
-  }, [animateScroll]);
+    if (intervalRef.current) return;
+    intervalRef.current = setInterval(() => {
+      if (scrollerRef.current && !isDragging) {
+        const scroller = scrollerRef.current;
+        if (scroller.scrollLeft >= scroller.scrollWidth / 2) {
+          scroller.scrollLeft = 0;
+        } else {
+          scroller.scrollLeft += 1;
+        }
+      }
+    }, 25);
+  }, [isDragging]);
 
   const stopScrolling = useCallback(() => {
-    if (animationFrameId.current) {
-      cancelAnimationFrame(animationFrameId.current);
-      animationFrameId.current = undefined;
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
     }
   }, []);
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!scrollerRef.current) return;
+    stopScrolling();
+    setIsDragging(true);
+    setStartX(e.pageX - scrollerRef.current.offsetLeft);
+    setScrollLeft(scrollerRef.current.scrollLeft);
+    scrollerRef.current.style.cursor = 'grabbing';
+  };
+
+  const handleMouseLeave = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    if (scrollerRef.current) scrollerRef.current.style.cursor = 'grab';
+    startScrolling();
+  };
+
+  const handleMouseUp = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    if (scrollerRef.current) scrollerRef.current.style.cursor = 'grab';
+    startScrolling();
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDragging || !scrollerRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollerRef.current.offsetLeft;
+    const walk = (x - startX) * 2;
+    scrollerRef.current.scrollLeft = scrollLeft - walk;
+  };
 
   useEffect(() => {
     const scroller = scrollerRef.current;
@@ -50,16 +83,20 @@ const Affiliations = () => {
 
     startScrolling();
     scroller.addEventListener('mouseenter', stopScrolling);
-    scroller.addEventListener('mouseleave', startScrolling);
+    scroller.addEventListener('mouseleave', () => {
+      if (!isDragging) startScrolling();
+    });
 
     return () => {
       stopScrolling();
       if (scroller) {
         scroller.removeEventListener('mouseenter', stopScrolling);
-        scroller.removeEventListener('mouseleave', startScrolling);
+        scroller.removeEventListener('mouseleave', () => {
+          if (!isDragging) startScrolling();
+        });
       }
     };
-  }, [startScrolling, stopScrolling]);
+  }, [startScrolling, stopScrolling, isDragging]);
 
   return (
     <section className="py-12 sm:py-16 bg-dark-navy">
@@ -78,11 +115,21 @@ const Affiliations = () => {
         <AnimatedSection delay={0.2}>
           <div 
             ref={scrollerRef}
-            className="relative w-full overflow-x-auto hide-scrollbar [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]"
+            onMouseDown={handleMouseDown}
+            onMouseLeave={handleMouseLeave}
+            onMouseUp={handleMouseUp}
+            onMouseMove={handleMouseMove}
+            onTouchStart={(e) => handleMouseDown(e as any)}
+            onTouchMove={(e) => handleMouseMove(e as any)}
+            onTouchEnd={handleMouseUp}
+            className={cn(
+              "relative w-full overflow-x-auto hide-scrollbar [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]",
+              "cursor-grab select-none"
+            )}
           >
             <div className="flex items-center gap-4">
               {duplicatedLogos.map((aff, index) => (
-                <div key={`${aff.name}-${index}`} className="flex-shrink-0">
+                <div key={`${aff.name}-${index}`} className="flex-shrink-0 pointer-events-none">
                   <Image 
                     src={aff.logo} 
                     alt={`${aff.name} Logo`} 
