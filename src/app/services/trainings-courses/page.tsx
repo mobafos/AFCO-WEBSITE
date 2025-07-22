@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -11,6 +11,7 @@ import ScrollToTopButton from '@/components/ScrollToTopButton';
 import { Award, Briefcase, Presentation, Video, Users, CheckCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import dynamic from 'next/dynamic';
+import { cn } from '@/lib/utils';
 
 const TestimonialsSection = dynamic(() => import('@/components/TestimonialsSection'));
 const CitiesServedGrid = dynamic(() => import('@/components/trainings/CitiesServedGrid'));
@@ -59,14 +60,105 @@ const collaborations = [
 
 const CollaborationsCarousel = () => {
   const duplicatedLogos = [...collaborations, ...collaborations];
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+
+  const startScrolling = useCallback(() => {
+    if (intervalRef.current) return;
+    intervalRef.current = setInterval(() => {
+      if (scrollerRef.current && !isDragging) {
+        const scroller = scrollerRef.current;
+        if (scroller.scrollLeft >= scroller.scrollWidth / 2) {
+          scroller.scrollLeft = 0;
+        } else {
+          scroller.scrollLeft += 1;
+        }
+      }
+    }, 25);
+  }, [isDragging]);
+
+  const stopScrolling = useCallback(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  }, []);
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!scrollerRef.current) return;
+    stopScrolling();
+    setIsDragging(true);
+    setStartX(e.pageX - scrollerRef.current.offsetLeft);
+    setScrollLeft(scrollerRef.current.scrollLeft);
+    scrollerRef.current.style.cursor = 'grabbing';
+  };
+
+  const handleMouseLeave = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    if (scrollerRef.current) scrollerRef.current.style.cursor = 'grab';
+    startScrolling();
+  };
+
+  const handleMouseUp = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    if (scrollerRef.current) scrollerRef.current.style.cursor = 'grab';
+    startScrolling();
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDragging || !scrollerRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollerRef.current.offsetLeft;
+    const walk = (x - startX) * 2;
+    scrollerRef.current.scrollLeft = scrollLeft - walk;
+  };
+  
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+
+    if (scroller) {
+      startScrolling();
+      scroller.addEventListener('mouseenter', stopScrolling);
+      scroller.addEventListener('mouseleave', () => {
+          if (!isDragging) startScrolling();
+      });
+      
+      return () => {
+          stopScrolling();
+          if (scroller) {
+            scroller.removeEventListener('mouseenter', stopScrolling);
+            scroller.removeEventListener('mouseleave', () => {
+                if (!isDragging) startScrolling();
+            });
+          }
+      };
+    }
+  }, [startScrolling, stopScrolling, isDragging]);
+
 
   return (
     <div
-      className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]"
+      ref={scrollerRef}
+      onMouseDown={handleMouseDown}
+      onMouseLeave={handleMouseLeave}
+      onMouseUp={handleMouseUp}
+      onMouseMove={handleMouseMove}
+      onTouchStart={(e) => handleMouseDown(e as any)}
+      onTouchMove={(e) => handleMouseMove(e as any)}
+      onTouchEnd={handleMouseUp}
+      className={cn(
+        "relative w-full overflow-x-auto hide-scrollbar [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]",
+        "cursor-grab select-none"
+      )}
     >
-      <div className="flex items-center gap-12 animate-scroll-x hover:[animation-play-state:paused]">
+      <div className="flex items-center gap-12">
         {duplicatedLogos.map((item, index) => (
-          <div key={`${item.name}-${index}`} className="flex-shrink-0">
+          <div key={`${item.name}-${index}`} className="flex-shrink-0 pointer-events-none">
             <Image
               src={item.logo}
               alt={`${item.name} logo`}
