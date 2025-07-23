@@ -53,7 +53,7 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
       
       <Input
         placeholder="Full Name"
-        name="name" // Added name attribute
+        name="name"
         className="bg-white/10 border-white/20 placeholder:text-gray-400"
         required
       />
@@ -62,14 +62,14 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
         <Input
           placeholder="Email Address"
           type="email"
-          name="email" // Added name attribute
+          name="email"
           className="bg-white/10 border-white/20 placeholder:text-gray-400"
           required
         />
         <Input
           type="tel"
           placeholder="Phone Number"
-          name="phone" // Added name attribute
+          name="phone"
           className="bg-white/10 border-white/20 placeholder:text-gray-400"
           required
         />
@@ -77,7 +77,7 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
 
       <Textarea
         placeholder="Your Message"
-        name="message" // Added name attribute
+        name="message"
         className={cn(
           "resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[160px]",
           textareaClassName
@@ -86,11 +86,12 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
       />
       
        <select
-          name="service" // Added name attribute
+          name="service"
           required
+          defaultValue=""
           className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-white/10 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-gray-400"
        >
-          <option value="" disabled selected>Select a service</option>
+          <option value="" disabled>Select a service</option>
           {servicesData.map((service) => (
             <option key={service.id} value={service.title} className="text-black">
               {service.title}
