@@ -30,18 +30,6 @@ import React from 'react';
 // This is the correct implementation based on the user's request.
 // It keeps the form's structure and styling while using Web3Forms.
 export function ContactForm({ textareaClassName }: { textareaClassName?: string }) {
-  const [isSubmitting, setIsSubmitting] = React.useState(false);
-  
-  // This function will be called when the form is submitted.
-  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault(); // Prevent default form submission
-    setIsSubmitting(true);
-    
-    // We can show a success message or handle errors here in the future
-    // For now, it will just submit to Web3Forms and they will handle the thank you page.
-
-    event.currentTarget.submit(); // Manually submit the form
-  };
 
   return (
     <form
@@ -50,6 +38,7 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
       className="space-y-4 text-left"
     >
       <input type="hidden" name="access_key" value="b69254f4-b671-4558-8e37-fda21668f5e5" />
+      <input type="hidden" name="subject" value="New Contact Form Submission from AFCO Website" />
       
       <Input
         placeholder="Full Name"
@@ -74,16 +63,6 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
           required
         />
       </div>
-
-      <Textarea
-        placeholder="Your Message"
-        name="message"
-        className={cn(
-          "resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[160px]",
-          textareaClassName
-        )}
-        required
-      />
       
        <select
           name="service"
@@ -99,6 +78,16 @@ export function ContactForm({ textareaClassName }: { textareaClassName?: string 
           ))}
           <option value="Other" className="text-black">Other</option>
        </select>
+
+      <Textarea
+        placeholder="Your Message"
+        name="message"
+        className={cn(
+          "resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[160px]",
+          textareaClassName
+        )}
+        required
+      />
 
       <Button
         type="submit"
