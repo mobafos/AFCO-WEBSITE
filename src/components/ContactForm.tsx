@@ -24,6 +24,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Send, Loader2 } from 'lucide-react';
 import { servicesData } from '@/lib/servicesData';
 import { cn } from '@/lib/utils';
+import React from 'react';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -44,166 +45,92 @@ const formSchema = z.object({
     }),
 });
 
-/**
- * Simulates sending an email by logging to the console.
- * In a real static site, this would be replaced with a client-side email service
- * like Formspree, Resend from the client, or a similar service.
- *
- * @param data The form data.
- * @returns A promise that resolves to an object with success status and a message.
- */
-async function simulateSendEmail(data: z.infer<typeof formSchema>) {
-    console.log('--- New Contact Form Submission (Client-Side Simulation) ---');
-    console.log(`Name: ${data.name}`);
-    console.log(`Email: ${data.email}`);
-    console.log(`Phone: ${data.phone}`);
-    console.log(`Service: ${data.service}`);
-    console.log(`Message:\n${data.message}`);
-    console.log('-----------------------------------------------------------');
-
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Simulate a successful submission
-    return { success: true, message: 'Message sent successfully!' };
-}
-
-
 export function ContactForm({ textareaClassName }: { textareaClassName?: string }) {
-  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      phone: '',
-      service: '',
-      message: '',
-    },
-  });
-
-  const { isSubmitting } = form.formState;
-
-  async function onSubmit(data: z.infer<typeof formSchema>) {
-    const result = await simulateSendEmail(data);
-
-    if (result.success) {
-      toast({
-        title: 'Message Sent!',
-        description: 'Thank you for your inquiry. We will get back to you soon.',
-      });
-      form.reset();
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'Oh no! Something went wrong.',
-        description: result.message,
-      });
-    }
-  }
+  // This function is no longer needed as we are using a direct form post.
+  // The logic is kept here for context but is not used.
+  // async function onSubmit(data: z.infer<typeof formSchema>) { ... }
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 text-left">
-        <FormField
-          control={form.control}
-          name="name"
-          render={({ field }) => (
-            <FormItem>
-              <FormControl>
-                <Input placeholder="Full Name" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" disabled={isSubmitting} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+    <form
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      className="space-y-4 text-left"
+      onSubmit={() => setIsSubmitting(true)}
+    >
+      <input type="hidden" name="access_key" value="b69254f4-b671-4558-8e37-fda21668f5e5" />
+
+      {/* The form inputs are kept as-is, but are now standard inputs instead of FormFields */}
+      <Input
+        placeholder="Full Name"
+        name="name"
+        className="bg-white/10 border-white/20 placeholder:text-gray-400"
+        disabled={isSubmitting}
+        required
+      />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Input
+          placeholder="Email Address"
+          name="email"
+          type="email"
+          className="bg-white/10 border-white/20 placeholder:text-gray-400"
+          disabled={isSubmitting}
+          required
         />
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <Input placeholder="Email Address" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" disabled={isSubmitting} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="phone"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <Input type="tel" placeholder="Phone Number" {...field} className="bg-white/10 border-white/20 placeholder:text-gray-400" disabled={isSubmitting} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-        </div>
-        
-        <FormField
-          control={form.control}
-          name="service"
-          render={({ field }) => (
-            <FormItem>
-              <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isSubmitting}>
-                <FormControl>
-                  <SelectTrigger className="bg-white/10 border-white/20 text-gray-400">
-                    <SelectValue placeholder="Select a service" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                    {servicesData.map((service) => (
-                      <SelectItem key={service.id} value={service.title}>
-                        {service.title}
-                      </SelectItem>
-                    ))}
-                    <SelectItem value="Other">Other</SelectItem>
-                </SelectContent>
-              </Select>
-              <FormMessage />
-            </FormItem>
-          )}
+        <Input
+          type="tel"
+          placeholder="Phone Number"
+          name="phone"
+          className="bg-white/10 border-white/20 placeholder:text-gray-400"
+          disabled={isSubmitting}
+          required
         />
-        <FormField
-          control={form.control}
-          name="message"
-          render={({ field }) => (
-            <FormItem>
-              <FormControl>
-                <Textarea
-                  placeholder="Your Message"
-                  className={cn(
-                    "resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[160px]",
-                    textareaClassName
-                  )}
-                  {...field}
-                  disabled={isSubmitting}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <Button type="submit" className="w-full bg-primary text-primary-foreground font-bold hover:bg-primary/90" disabled={isSubmitting}>
-          {isSubmitting ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Sending...
-            </>
-          ) : (
-            <>
-              Send Message
-              <Send className="ml-2 h-4 w-4" />
-            </>
-          )}
-        </Button>
-      </form>
-    </Form>
+      </div>
+
+      <Select name="service" required disabled={isSubmitting}>
+        <SelectTrigger className="bg-white/10 border-white/20 text-gray-400">
+          <SelectValue placeholder="Select a service" />
+        </SelectTrigger>
+        <SelectContent>
+          {servicesData.map((service) => (
+            <SelectItem key={service.id} value={service.title}>
+              {service.title}
+            </SelectItem>
+          ))}
+          <SelectItem value="Other">Other</SelectItem>
+        </SelectContent>
+      </Select>
+
+      <Textarea
+        placeholder="Your Message"
+        name="message"
+        className={cn(
+          "resize-none bg-white/10 border-white/20 placeholder:text-gray-400 min-h-[160px]",
+          textareaClassName
+        )}
+        disabled={isSubmitting}
+        required
+      />
+
+      <Button
+        type="submit"
+        className="w-full bg-primary text-primary-foreground font-bold hover:bg-primary/90"
+        disabled={isSubmitting}
+      >
+        {isSubmitting ? (
+          <>
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            Sending...
+          </>
+        ) : (
+          <>
+            Send Message
+            <Send className="ml-2 h-4 w-4" />
+          </>
+        )}
+      </Button>
+    </form>
   );
 }
