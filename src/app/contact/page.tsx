@@ -225,10 +225,18 @@ export default function ContactPage() {
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
                             >
-                                <div className="relative w-full h-full min-h-[300px] flex items-center justify-center">
-                                    <div className="absolute inset-0 bg-white/5 rounded-xl border border-primary/20"></div>
-                                    <Building className="h-48 w-48 text-primary/30" />
-                                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
+                                <div className="relative w-full h-full min-h-[450px] overflow-hidden rounded-xl border border-primary/20 shadow-2xl">
+                                    <iframe 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3319.352605958545!2d73.0492682!3d33.6998238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfc9d1457283%3A0x7976c2572227f418!2sAsif%20Farid%20%26%20Company!5e0!3m2!1sen!2s!4v1753365339830!5m2!1sen!2s" 
+                                        width="100%" 
+                                        height="100%" 
+                                        style={{ border: 0 }} 
+                                        allowFullScreen={true}
+                                        loading="lazy" 
+                                        referrerPolicy="no-referrer-when-downgrade"
+                                        title="AFCO LLP Location"
+                                        className="grayscale-[0.8] invert-[0.9] contrast-[0.9]"
+                                    ></iframe>
                                 </div>
                             </motion.div>
                         </div>
@@ -416,3 +424,4 @@ export default function ContactPage() {
     
 
     
+
