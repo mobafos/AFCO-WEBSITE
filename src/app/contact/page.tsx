@@ -1,4 +1,3 @@
-
 'use client';
 
 import { motion } from 'framer-motion';
@@ -385,32 +384,6 @@ export default function ContactPage() {
                         </div>
                     </div>
                 </section>
-
-
-                {/* Map Section */}
-                <motion.section 
-                    className="py-20 sm:py-28"
-                    variants={FADE_UP}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                >
-                    <div className="container mx-auto px-4">
-                        <div className="relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl shadow-primary/10">
-                            <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3319.358424629918!2d73.0491761!3d33.6996732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfc9d1457283%3A0x7976c2572227f418!2sAsif%20Farid%20%26%20Company%20LLP%20(Tax%20Practitioners%2C%20Legal%20%26%20Corporate%20Advisors)!5e0!3m2!1sen!2s!4v1751719198275!5m2!1sen!2s"
-                                width="100%"
-                                height="100%"
-                                style={{ border: 0 }}
-                                allowFullScreen={true}
-                                loading="lazy"
-                                referrerPolicy="no-referrer-when-downgrade"
-                                title="AFCO Office Location"
-                                className="grayscale-[0.8] invert-[0.9] contrast-[0.9]"
-                            ></iframe>
-                        </div>
-                    </div>
-                </motion.section>
             </main>
             <Footer />
             <FloatingSocialMenu />
@@ -424,4 +397,3 @@ export default function ContactPage() {
     
 
     
-
