@@ -103,25 +103,32 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                     {coreTeam.map((member, index) => (
                         <div
                             key={index}
-                            className="group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up transition-transform duration-300 ease-in-out hover:scale-105"
+                            className="group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up transition-all duration-300 ease-in-out hover:scale-105"
                             style={{ animationDelay: `${200 + index * 75}ms` }}
                         >
-                            <div className="relative bg-[#1a1a1a] w-full pt-8">
+                            {/* Backplate */}
+                            <div className="absolute inset-x-[-8px] inset-y-[-8px] rounded-lg bg-teal-green/10 flex">
+                                <div className="w-[calc(100%-4px)] h-full"></div>
+                                <div className="w-1 h-full bg-lime-green/50"></div>
+                            </div>
+                            
+                            {/* Card Content */}
+                            <div className="relative bg-white/5 w-full pt-8 transition-colors duration-300 group-hover:bg-lime-green">
                                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-24 bg-dark-navy z-0"></div>
-                                <div className="relative w-[200px] h-[200px] mx-auto z-10">
+                                <div className="relative w-[150px] h-[150px] mx-auto z-10">
                                     <Image
                                         src={member.photoUrl}
                                         alt={`Portrait of ${member.name}, ${member.title}`}
-                                        width={200}
-                                        height={200}
+                                        width={150}
+                                        height={150}
                                         className="object-cover w-full h-full p-2 border border-primary/50 bg-dark-navy transition-transform duration-300 group-hover:scale-110"
                                         data-ai-hint="professional portrait team"
                                     />
                                      <div className="absolute inset-x-2 -bottom-4 h-4 bg-dark-navy z-20"></div>
                                 </div>
-                                <div className="absolute inset-x-0 bottom-0 h-10 bg-white/5 transition-colors duration-300 group-hover:bg-primary"></div>
+                                <div className="absolute inset-x-0 bottom-0 h-10 bg-white/5 transition-colors duration-300 group-hover:bg-lime-green"></div>
                             </div>
-                            <div className="bg-white/5 w-full text-center p-6 pt-10 transition-colors duration-300 group-hover:bg-primary">
+                            <div className="bg-white/5 w-full text-center p-6 pt-10 transition-colors duration-300 group-hover:bg-lime-green">
                                 <h5 className="text-lg font-bold font-headline text-white group-hover:text-primary-foreground">{member.name}</h5>
                                 <p className="text-sm text-primary mb-2 group-hover:text-primary-foreground/80">{member.title}</p>
                                 {showDescriptions && (
