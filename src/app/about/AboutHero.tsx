@@ -35,6 +35,7 @@ const AboutHero = () => {
           loop
           muted
           playsInline
+          poster="https://images.pexels.com/videos/4417681/pexels-photo-4417681.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/60" />

@@ -1,3 +1,4 @@
+
 'use client';
 import { Trophy, Users, ShieldCheck, Presentation, Globe, Factory, Smile, Repeat, Timer } from 'lucide-react';
 import AnimatedSection from './AnimatedSection';

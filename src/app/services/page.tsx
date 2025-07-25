@@ -109,6 +109,7 @@ export default function ServicesPage() {
                 loop
                 muted
                 playsInline
+                poster="https://images.pexels.com/videos/8136060/pexels-photo-8136060.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-dark-navy/60" />

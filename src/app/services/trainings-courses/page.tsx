@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -195,6 +196,7 @@ export default function TrainingsPage() {
                     loop
                     muted
                     playsInline
+                    poster="https://images.pexels.com/videos/3253412/pexels-photo-3253412.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
                     className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-dark-navy/70" />

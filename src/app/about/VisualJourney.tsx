@@ -1,5 +1,6 @@
+
 import AnimatedSection from './AnimatedSection';
-import Masonry from '../Masonry';
+import Masonry from '@/components/Masonry';
 
 const galleryItems = [
     { id: '1', img: 'https://i.postimg.cc/TPtpZZtz/1.jpg', url: '#', hint: 'office meeting', height: 800 },

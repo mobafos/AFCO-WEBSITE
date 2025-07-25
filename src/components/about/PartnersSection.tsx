@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { teamData } from '@/lib/teamData';
 import { cn } from '@/lib/utils';
-import AnimatedSection from './AnimatedSection';
+import AnimatedSection from '@/app/about/AnimatedSection';
 
 const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: boolean }) => {
   const textVariants = {

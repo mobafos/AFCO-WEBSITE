@@ -35,6 +35,7 @@ export default function Home() {
               loop
               muted
               playsInline
+              poster="https://images.pexels.com/videos/16555148/pexels-photo-16555148.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-black/60" />
