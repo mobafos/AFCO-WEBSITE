@@ -103,10 +103,10 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                     {coreTeam.map((member, index) => (
                         <div
                             key={index}
-                            className="relative flex flex-col items-center text-center opacity-0 animate-fade-in-up"
+                            className="group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up transition-transform duration-300 ease-in-out hover:scale-105"
                             style={{ animationDelay: `${200 + index * 75}ms` }}
                         >
-                            <div className="relative bg-[#1a1a1a] w-full pt-8 group">
+                            <div className="relative bg-[#1a1a1a] w-full pt-8">
                                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-24 bg-dark-navy z-0"></div>
                                 <div className="relative w-[200px] h-[200px] mx-auto z-10">
                                     <Image
@@ -119,13 +119,13 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                                     />
                                      <div className="absolute inset-x-2 -bottom-4 h-4 bg-dark-navy z-20"></div>
                                 </div>
-                                <div className="absolute inset-x-0 bottom-0 h-10 bg-white/5"></div>
+                                <div className="absolute inset-x-0 bottom-0 h-10 bg-white/5 transition-colors duration-300 group-hover:bg-primary"></div>
                             </div>
-                            <div className="bg-white/5 w-full text-center p-6 pt-10">
-                                <h5 className="text-lg font-bold font-headline text-white">{member.name}</h5>
-                                <p className="text-sm text-primary mb-2">{member.title}</p>
+                            <div className="bg-white/5 w-full text-center p-6 pt-10 transition-colors duration-300 group-hover:bg-primary">
+                                <h5 className="text-lg font-bold font-headline text-white group-hover:text-primary-foreground">{member.name}</h5>
+                                <p className="text-sm text-primary mb-2 group-hover:text-primary-foreground/80">{member.title}</p>
                                 {showDescriptions && (
-                                    <p className="text-xs text-gray-400">{member.description}</p>
+                                    <p className="text-xs text-gray-400 group-hover:text-primary-foreground/70">{member.description}</p>
                                 )}
                             </div>
                         </div>
