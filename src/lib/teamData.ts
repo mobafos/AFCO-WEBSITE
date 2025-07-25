@@ -12,7 +12,7 @@ export const teamData: TeamMember[] = [
   {
     name: 'M. Farid Khan (Late)',
     title: 'Founder & Principal Partner',
-    description: 'A visionary and foundational figure, Mr. Muhammad Farid Khan established AFCO on the principles of unwavering integrity. His profound expertise in taxation and finance shaped the firm’s legacy, creating a culture of excellence and client commitment that continues to define us.',
+    description: "As the visionary Founding Father of Asif Farid & Company LLP (AFCO), the late Mr. Muhammad Farid Khan laid the cornerstone of the firm with unmatched dedication, integrity, and foresight. With deep expertise spanning accounting, financial services, corporate litigation, compliance, and business consultancy, he provided not only technical leadership but also moral and ethical direction. His unwavering commitment to excellence and his hands-on mentorship cultivated a highly professional and principled culture within the firm — one rooted in discipline, client-first values, and legal precision. The professional environment he created continues to shape AFCO's reputation as one of the most trusted advisory firms in Pakistan, and his legacy remains an enduring pillar of the company’s success.",
     photoUrl: 'https://i.postimg.cc/1XsYgGzD/1.png',
     category: 'leadership',
   },
