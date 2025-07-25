@@ -15,6 +15,7 @@ const ClientLogos = dynamic(() => import('@/components/ClientLogos'));
 const ServicesSection = dynamic(() => import('@/components/ServicesSection'));
 const TimelineSection = dynamic(() => import('@/components/TimelineSection'));
 const AboutSection = dynamic(() => import('@/components/AboutSection'));
+const PartnersSection = dynamic(() => import('@/components/about/PartnersSection'));
 const TestimonialsSection = dynamic(() => import('@/components/TestimonialsSection'));
 const TeamSection = dynamic(() => import('@/components/TeamSection'));
 const RollingGallery = dynamic(() => import('@/components/RollingGallery'));
@@ -103,6 +104,7 @@ export default function Home() {
         <TimelineSection />
         <AboutSection />
         <TestimonialsSection />
+        <PartnersSection />
         <TeamSection showDescriptions={false} />
         <RollingGallery autoplay={true} pauseOnHover={true} />
         <Footer />
