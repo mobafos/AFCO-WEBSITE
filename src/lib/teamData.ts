@@ -26,7 +26,7 @@ export const teamData: TeamMember[] = [
   {
     name: 'Atif Fareed',
     title: 'Partner / Director',
-    description: 'With qualifications including ACCA, MBF, and CA Articles, Atif Fareed specializes in financial analysis, strategic planning, and performance management. He provides critical business support, focusing on budgeting, forecasting, and operational efficiency to drive client growth.',
+    description: 'Atif Fareed, a Partner at Asif Farid & Company LLP (AFCO), is a qualified Income Tax Practitioner with a strong academic background that includes ACCA (UK), Masters in Banking & Finance (MBF), and completion of Chartered Accountancy (CA) Articles. With a focus on strategic financial management, he specializes in the oversight of accounting systems, budgeting, and in-depth financial analysis to support data-driven decision-making for businesses of all sizes. His expertise extends to navigating complex taxation frameworks and offering actionable insights that improve operational efficiency and compliance. Known for his client-centered approach and professional integrity, Atif plays a pivotal role in providing tailored financial and corporate advisory solutions, helping clients succeed in today’s fast-changing regulatory and economic environment.',
     photoUrl: 'https://i.postimg.cc/CMsQ3Qv7/3.png',
     category: 'leadership',
   },
