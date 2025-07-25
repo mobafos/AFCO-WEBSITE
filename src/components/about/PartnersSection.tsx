@@ -21,19 +21,26 @@ const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: bool
   return (
     <AnimatedSection className="w-full">
       <div className={cn(
-        "grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-16 items-center",
-        reverse && "md:grid-flow-row-dense"
+        "group relative grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-16 items-center p-4 transition-all duration-500 ease-in-out",
+        "hover:scale-105 hover:z-10"
       )}>
+        {/* Background Hover Effect */}
+        <div className={cn(
+            "absolute inset-0 rounded-2xl transition-all duration-500 ease-in-out opacity-0 group-hover:opacity-100",
+            reverse ? "bg-gradient-to-l" : "bg-gradient-to-r",
+            "from-lime-green/20 via-teal-green/20 to-lime-green/20"
+        )}></div>
+
         {/* Image Column */}
         <motion.div
           variants={imageVariants}
           className={cn(
-            "relative w-full h-[450px] md:h-[550px]",
-            reverse ? "md:col-start-4 md:col-span-2" : "md:col-span-2"
+            "relative w-full h-[450px] md:h-[550px] z-10",
+            "md:col-span-2",
+            reverse ? "md:col-start-4" : ""
           )}
         >
-          <div className="absolute inset-0 rounded-2xl bg-primary/10 blur-2xl"></div>
-          <div className="relative h-full w-full rounded-2xl overflow-hidden border-4 border-primary/20 shadow-2xl shadow-primary/20">
+          <div className="relative h-full w-full rounded-2xl overflow-hidden border-4 border-primary/20 shadow-2xl shadow-primary/20 transition-all duration-300 group-hover:border-primary">
             <Image
               src={partner.photoUrl}
               alt={`Portrait of ${partner.name}`}
@@ -50,7 +57,7 @@ const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: bool
         <motion.div
           variants={textVariants}
           className={cn(
-            "md:col-span-3 flex flex-col justify-center",
+            "relative md:col-span-3 flex flex-col justify-center z-10",
             reverse ? "md:col-start-1 md:row-start-1" : ""
           )}
         >
@@ -60,6 +67,14 @@ const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: bool
             {partner.description}
           </p>
         </motion.div>
+
+        {/* Lightsaber Connector */}
+        <div className={cn(
+          "absolute top-1/2 -translate-y-1/2 h-0.5 w-1/4 bg-primary/70 blur-[2px] opacity-50 transition-all duration-500",
+          "group-hover:w-1/2 group-hover:opacity-100 group-hover:blur-[3px] group-hover:h-1 group-hover:bg-primary group-hover:shadow-[0_0_15px_3px_hsl(var(--primary)/0.7)]",
+          reverse ? "left-1/4" : "right-1/4",
+          "hidden md:block" // Hide on mobile
+        )}></div>
       </div>
     </AnimatedSection>
   );
@@ -84,7 +99,7 @@ const PartnersSection = () => {
           </div>
         </AnimatedSection>
 
-        <div className="space-y-20 md:space-y-32">
+        <div className="space-y-20 md:space-y-16">
           {founder && <PartnerRow partner={founder} reverse={false} />}
           {partner1 && <PartnerRow partner={partner1} reverse={true} />}
           {partner2 && <PartnerRow partner={partner2} reverse={false} />}
