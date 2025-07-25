@@ -68,13 +68,6 @@ const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: bool
           </p>
         </motion.div>
 
-        {/* Lightsaber Connector */}
-        <div className={cn(
-          "absolute top-1/2 -translate-y-1/2 h-0.5 w-1/4 bg-primary/70 blur-[2px] opacity-50 transition-all duration-500",
-          "group-hover:w-1/2 group-hover:opacity-100 group-hover:blur-[3px] group-hover:h-1 group-hover:bg-primary group-hover:shadow-[0_0_15px_3px_hsl(var(--primary)/0.7)]",
-          reverse ? "left-1/4" : "right-1/4",
-          "hidden md:block" // Hide on mobile
-        )}></div>
       </div>
     </AnimatedSection>
   );
