@@ -106,12 +106,12 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                   {managers.map((member, index) => (
                     <div
                       key={index}
-                      className="group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up transition-all duration-300 ease-in-out w-full max-w-[320px] md:max-w-[340px]"
+                      className="group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up transition-all duration-300 ease-in-out w-full max-w-[280px]"
                       style={{ animationDelay: `${index * 100}ms` }}
                     >
                       <div className="relative w-full mb-4">
                         <div className="relative w-[85%] mx-auto p-1.5 bg-gradient-to-br from-primary to-accent transition-all duration-300 group-hover:from-accent group-hover:to-primary group-hover:scale-105">
-                           <div className="relative h-[280px] w-full">
+                           <div className="relative h-[240px] w-full">
                                 <Image
                                     src={member.photoUrl}
                                     alt={`Portrait of ${member.name}, ${member.title}`}
