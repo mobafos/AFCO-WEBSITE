@@ -114,7 +114,7 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                                         alt={`Portrait of ${member.name}, ${member.title}`}
                                         width={200}
                                         height={200}
-                                        className="object-cover w-full h-full p-2 border border-primary/50 bg-dark-navy"
+                                        className="object-cover w-full h-full p-2 border border-primary/50 bg-dark-navy transition-transform duration-300 group-hover:scale-110"
                                         data-ai-hint="professional portrait team"
                                     />
                                      <div className="absolute inset-x-2 -bottom-4 h-4 bg-dark-navy z-20"></div>
