@@ -19,7 +19,7 @@ export const teamData: TeamMember[] = [
   {
     name: 'Asif Fareed',
     title: 'Managing Partner / Director',
-    description: 'Asif Fareed serves as the Managing Partner at AFCO, bringing over 20 years of multidisciplinary expertise in taxation, corporate law, and financial consultancy. A qualified Adv High Court and a SECP-registered intermediary, he is widely recognized for his proficiency in tax planning, filing of tax returns, and handling complex compliance matters. He regularly represents clients before taxation authorities including IRO, CIR, CIR (Appeals), ATIR, and even at the High Court level. As a corporate trainer, he has conducted numerous workshops and seminars across Pakistan on Income Tax, Sales Tax, and Withholding Tax. His academic background includes CMA (Finalist), MBA in Finance, LLB, and completion of CA Articles, equipping him with the analytical and legal insight necessary for high-level strategic advisory. He has also held prominent positions such as Secretary-General of the Rawalpindi Islamabad Tax Bar Association (RITBA) and is the current Chairman of the Tax Bar Committee at the Islamabad High Court Bar Association (IHCBA) — underscoring his active leadership in Pakistan’s legal and tax community.',
+    description: 'Asif Fareed serves as the Managing Partner at AFCO, bringing over 20 years of multidisciplinary expertise in taxation, corporate law, and financial consultancy. A qualified Adv High Court and a SECP-registered intermediary, he is widely recognized for his proficiency in tax planning, filing of tax returns, and handling complex compliance matters. He regularly represents clients before taxation authorities including IRO, CIR, CIR (Appeals), ATIR, and even at the High Court level. As a certified corporate trainer, he has conducted numerous workshops and seminars across Pakistan on Income Tax, Sales Tax, and Withholding Tax. His academic background includes CMA (Finalist), MBA in Finance, LLB, and completion of CA Articles, equipping him with the analytical and legal insight necessary for high-level strategic advisory. He has also held prominent positions such as Secretary-General of the Rawalpindi Islamabad Tax Bar Association (RITBA) and is the current Chairman of the Tax Bar Committee at the Islamabad High Court Bar Association (IHCBA) — underscoring his active leadership in Pakistan’s legal and tax community.',
     photoUrl: 'https://i.postimg.cc/tJkvFs1w/2.png',
     category: 'leadership',
   },
@@ -33,7 +33,7 @@ export const teamData: TeamMember[] = [
   {
     name: 'Shazia Mushtaq',
     title: 'Partner',
-    description: 'Leveraging her extensive educational background (B.A., B.Ed., M.A.), Shazia Mushtaq provides key strategic support to our internal operations. She is instrumental in developing and executing our internal training programs, fostering organizational growth and team development.',
+    description: 'Mrs. Shazia Mushtaq, Partner at Asif Farid & Company LLP (AFCO), brings a strong background in education and consultancy. She holds academic degrees in B.A., B.Ed., and M.A. (Education), and plays a key role in driving organizational development and providing strategic support. Her expertise in training, communication, and educational planning enhances the firm’s capacity to deliver client-focused solutions with clarity, structure, and long-term impact.',
     photoUrl: 'https://i.postimg.cc/TY24fJF6/4.png',
     category: 'leadership',
   },
