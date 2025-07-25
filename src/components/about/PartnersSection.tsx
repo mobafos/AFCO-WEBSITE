@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -78,7 +77,7 @@ const PartnersSection = () => {
   const [founder, partner1, partner2, partner3] = partners;
 
   return (
-    <section className="py-20 sm:py-28 bg-dark-navy/95 overflow-hidden">
+    <section className="py-20 sm:py-28 bg-dark-navy overflow-hidden">
       <div className="container mx-auto px-4">
         <AnimatedSection>
           <div className="text-center mb-16 sm:mb-20">
