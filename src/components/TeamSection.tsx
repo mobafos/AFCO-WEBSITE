@@ -99,31 +99,34 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                     <span className="text-white">Our Core </span>
                     <span className="text-primary">Team</span>
                </h3>
-               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-16">
                     {coreTeam.map((member, index) => (
                         <div
                             key={index}
                             className="relative flex flex-col items-center text-center opacity-0 animate-fade-in-up"
                             style={{ animationDelay: `${200 + index * 75}ms` }}
                         >
-                            <div className="group relative w-40 h-40 sm:w-48 sm:h-48 cursor-pointer">
-                                <Image
-                                    src={member.photoUrl}
-                                    alt={`Portrait of ${member.name}, ${member.title}`}
-                                    width={200}
-                                    height={200}
-                                    className="rounded-xl object-cover shadow-lg transition-all duration-300 group-hover:shadow-primary/40 group-hover:shadow-2xl group-hover:scale-110"
-                                    data-ai-hint="professional portrait team"
-                                />
-                                {showDescriptions && (
-                                    <div className="absolute inset-0 bg-primary/90 rounded-xl flex items-center justify-center p-4 text-center text-primary-foreground opacity-0 transition-all duration-300 group-hover:opacity-100">
-                                        <p className="text-xs">{member.description}</p>
-                                    </div>
-                                )}
+                            <div className="relative bg-[#1a1a1a] w-full pt-8 group">
+                                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-24 bg-dark-navy z-0"></div>
+                                <div className="relative w-[200px] h-[200px] mx-auto z-10">
+                                    <Image
+                                        src={member.photoUrl}
+                                        alt={`Portrait of ${member.name}, ${member.title}`}
+                                        width={200}
+                                        height={200}
+                                        className="object-cover w-full h-full p-2 border border-primary/50 bg-dark-navy"
+                                        data-ai-hint="professional portrait team"
+                                    />
+                                     <div className="absolute inset-x-2 -bottom-4 h-4 bg-dark-navy z-20"></div>
+                                </div>
+                                <div className="absolute inset-x-0 bottom-0 h-10 bg-white/5"></div>
                             </div>
-                            <div className="mt-4">
+                            <div className="bg-white/5 w-full text-center p-6 pt-10">
                                 <h5 className="text-lg font-bold font-headline text-white">{member.name}</h5>
-                                <p className="text-sm text-primary">{member.title}</p>
+                                <p className="text-sm text-primary mb-2">{member.title}</p>
+                                {showDescriptions && (
+                                    <p className="text-xs text-gray-400">{member.description}</p>
+                                )}
                             </div>
                         </div>
                     ))}
