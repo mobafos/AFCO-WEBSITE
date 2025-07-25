@@ -137,11 +137,15 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                   ))}
                 </div>
 
-               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-16">
+               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-16 justify-items-center">
                     {coreTeam.map((member, index) => (
                         <div
                             key={index}
-                            className="group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up transition-all duration-300 ease-in-out hover:scale-105"
+                            className={cn(
+                                "group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up transition-all duration-300 ease-in-out hover:scale-105",
+                                "w-full max-w-xs", // Ensure cards don't grow too large
+                                (index === coreTeam.length - 1 && coreTeam.length % 4 !== 0) && 'lg:col-start-2'
+                            )}
                             style={{ animationDelay: `${200 + index * 75}ms` }}
                         >
                             {/* Backplate */}

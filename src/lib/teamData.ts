@@ -124,6 +124,13 @@ export const teamData: TeamMember[] = [
     category: 'core',
   },
   {
+    name: 'Ahmed Hassan Haider',
+    title: 'Intern Tax and Corporate',
+    description: 'Supports documentation SECP submissions and compliance processes.',
+    photoUrl: 'https://i.ibb.co/xKGp6V9y/1.jpg',
+    category: 'core',
+  },
+  {
     name: 'Aiman Mukhtar',
     title: 'Trainee Income Tax',
     description: 'Assists with tax filing client communication and compliance support.',
@@ -135,13 +142,6 @@ export const teamData: TeamMember[] = [
     title: 'Trainee Tax and Legal',
     description: 'Assists with tax procedures case preparation and legal support.',
     photoUrl: 'https://i.ibb.co/6RMrS5TR/4.jpg',
-    category: 'core',
-  },
-  {
-    name: 'Ahmed Hassan Haider',
-    title: 'Intern Tax and Corporate',
-    description: 'Supports documentation SECP submissions and compliance processes.',
-    photoUrl: 'https://i.ibb.co/xKGp6V9y/1.jpg',
     category: 'core',
   },
   {
