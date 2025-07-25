@@ -4,7 +4,7 @@ export interface TeamMember {
   title: string;
   description: string;
   photoUrl: string;
-  category: 'leadership' | 'core';
+  category: 'leadership' | 'manager' | 'core';
 }
 
 export const teamData: TeamMember[] = [
@@ -37,6 +37,28 @@ export const teamData: TeamMember[] = [
     photoUrl: 'https://i.ibb.co/Fbbt4x0w/3.jpg',
     category: 'leadership',
   },
+  // Managers
+  {
+    name: 'Mohsin Ali Syed',
+    title: 'Manager Tax and Admin',
+    description: 'ITP. BBA Finance MBA Supply Chain. Manages tax compliance, administration, and operational support.',
+    photoUrl: 'https://i.ibb.co/wFHcpVFj/10.jpg',
+    category: 'manager',
+  },
+  {
+    name: 'Hafiz Irfan Shabber Kayani',
+    title: 'Manager Legal and Corporate',
+    description: 'Advocate High Court. BSc LLB. Focused on corporate tax civil and criminal law.',
+    photoUrl: 'https://i.ibb.co/Pv86QCcK/5.jpg',
+    category: 'manager',
+  },
+  {
+    name: 'Sheraz Akram',
+    title: 'Manager Tax and Corporate',
+    description: 'ITP. BBA Finance ICMA. Specializes in financial reporting bookkeeping and tax litigation.',
+    photoUrl: 'https://i.ibb.co/Q7rqrt5h/8.jpg',
+    category: 'manager',
+  },
   // Core Team
   {
     name: 'Rizwan Shabber Kayani',
@@ -46,31 +68,10 @@ export const teamData: TeamMember[] = [
     category: 'core',
   },
   {
-    name: 'Mohsin Ali Syed',
-    title: 'Manager Tax and Admin',
-    description: 'ITP. BBA Finance MBA Supply Chain. Manages tax compliance, administration, and operational support.',
-    photoUrl: 'https://i.ibb.co/wFHcpVFj/10.jpg',
-    category: 'core',
-  },
-  {
-    name: 'Hafiz Irfan Shabber Kayani',
-    title: 'Manager Legal and Corporate',
-    description: 'Advocate High Court. BSc LLB. Focused on corporate tax civil and criminal law.',
-    photoUrl: 'https://i.ibb.co/Pv86QCcK/5.jpg',
-    category: 'core',
-  },
-  {
     name: 'Ch. Saad Bin Shafique',
     title: 'Legal Associate',
     description: 'Advocate High Court. BCom LLB. Works on civil and criminal litigation and legal drafting.',
     photoUrl: 'https://i.ibb.co/jvDV32n6/4.jpg',
-    category: 'core',
-  },
-  {
-    name: 'Sheraz Akram',
-    title: 'Manager Tax and Corporate',
-    description: 'ITP. BBA Finance ICMA. Specializes in financial reporting bookkeeping and tax litigation.',
-    photoUrl: 'https://i.ibb.co/Q7rqrt5h/8.jpg',
     category: 'core',
   },
   {

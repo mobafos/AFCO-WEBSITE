@@ -15,6 +15,7 @@ const badgeMap: { [key: string]: { icon: React.ElementType, text: string } } = {
 
 const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }) => {
   const leadership = teamData.filter(m => m.category === 'leadership');
+  const managers = teamData.filter(m => m.category === 'manager');
   const coreTeam = teamData.filter(m => m.category === 'core');
 
   return (
@@ -93,12 +94,49 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                 </div>
             </div>
 
-            {/* Tier 2: Core Team Gallery */}
+            {/* Tier 2: Core Team */}
             <div>
                <h3 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">
                     <span className="text-white">Our Core </span>
                     <span className="text-primary">Team</span>
                </h3>
+
+                {/* Managers */}
+                <div className="flex flex-wrap justify-center gap-x-6 gap-y-16 mb-20">
+                  {managers.map((member, index) => (
+                    <div
+                      key={index}
+                      className="group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up transition-all duration-300 ease-in-out w-full max-w-[320px] md:max-w-[340px]"
+                      style={{ animationDelay: `${index * 100}ms` }}
+                    >
+                      <div className="relative w-full mb-4">
+                        <div className="relative w-[85%] mx-auto p-1.5 bg-gradient-to-br from-primary to-accent transition-all duration-300 group-hover:from-accent group-hover:to-primary group-hover:scale-105">
+                           <div className="relative h-[280px] w-full">
+                                <Image
+                                    src={member.photoUrl}
+                                    alt={`Portrait of ${member.name}, ${member.title}`}
+                                    fill
+                                    className="object-cover object-top"
+                                    data-ai-hint="professional portrait team"
+                                />
+                           </div>
+                           <div className="absolute -top-2 -left-2 w-1/3 h-1 bg-primary transition-all duration-300 group-hover:bg-accent"></div>
+                           <div className="absolute -top-2 -left-2 w-1 h-1/3 bg-primary transition-all duration-300 group-hover:bg-accent"></div>
+                           <div className="absolute -bottom-2 -right-2 w-1/3 h-1 bg-accent transition-all duration-300 group-hover:bg-primary"></div>
+                           <div className="absolute -bottom-2 -right-2 w-1 h-1/3 bg-accent transition-all duration-300 group-hover:bg-primary"></div>
+                        </div>
+                      </div>
+                      <div className="w-full text-center px-4">
+                          <h5 className="text-2xl font-bold font-headline text-white">{member.name}</h5>
+                          <p className="text-base text-primary mb-2">{member.title}</p>
+                          {showDescriptions && (
+                              <p className="text-sm text-gray-400">{member.description}</p>
+                          )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-16">
                     {coreTeam.map((member, index) => (
                         <div
@@ -115,13 +153,13 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                             {/* Card Content */}
                             <div className="relative bg-white/5 w-full pt-8 transition-colors duration-300 group-hover:bg-lime-green">
                                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-24 bg-dark-navy z-0"></div>
-                                <div className="relative w-[150px] h-[150px] mx-auto z-10">
+                                <div className="relative w-[150px] h-[150px] mx-auto z-10 transition-transform duration-300 group-hover:scale-110">
                                     <Image
                                         src={member.photoUrl}
                                         alt={`Portrait of ${member.name}, ${member.title}`}
                                         width={150}
                                         height={150}
-                                        className="object-cover w-full h-full p-2 border border-primary/50 bg-dark-navy transition-transform duration-300 group-hover:scale-110"
+                                        className="object-cover w-full h-full p-2 border border-primary/50 bg-dark-navy"
                                         data-ai-hint="professional portrait team"
                                     />
                                      <div className="absolute inset-x-2 -bottom-4 h-4 bg-dark-navy z-20"></div>
