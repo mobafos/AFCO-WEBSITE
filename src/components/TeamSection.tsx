@@ -143,8 +143,8 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                             key={index}
                             className={cn(
                                 "group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up transition-all duration-300 ease-in-out hover:scale-105",
-                                "w-full max-w-xs", // Ensure cards don't grow too large
-                                (index === coreTeam.length - 1 && coreTeam.length % 4 !== 0) && 'lg:col-start-2'
+                                "w-full max-w-xs",
+                                (index === coreTeam.length - 1 && coreTeam.length % 4 !== 0) && 'lg:col-start-2 lg:col-span-2 justify-self-center'
                             )}
                             style={{ animationDelay: `${200 + index * 75}ms` }}
                         >
@@ -163,7 +163,7 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                                         alt={`Portrait of ${member.name}, ${member.title}`}
                                         width={150}
                                         height={150}
-                                        className="object-cover w-full h-full p-2 border border-primary/50 bg-dark-navy"
+                                        className="object-cover w-full h-full p-2 border border-primary/50 bg-dark-navy transition-transform duration-300 group-hover:scale-110"
                                         data-ai-hint="professional portrait team"
                                     />
                                      <div className="absolute inset-x-2 -bottom-4 h-4 bg-dark-navy z-20"></div>
