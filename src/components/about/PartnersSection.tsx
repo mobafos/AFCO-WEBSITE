@@ -1,0 +1,94 @@
+
+'use client';
+
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+import { teamData } from '@/lib/teamData';
+import { cn } from '@/lib/utils';
+import AnimatedSection from './AnimatedSection';
+
+const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: boolean }) => {
+  const textVariants = {
+    hidden: { opacity: 0, x: reverse ? 100 : -100 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut' } },
+  };
+
+  const imageVariants = {
+    hidden: { opacity: 0, x: reverse ? -100 : 100 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut' } },
+  };
+
+  return (
+    <AnimatedSection className="w-full">
+      <div className={cn(
+        "grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-center",
+        reverse && "md:grid-flow-row-dense"
+      )}>
+        {/* Image Column */}
+        <motion.div
+          variants={imageVariants}
+          className={cn(
+            "relative w-full h-96 md:h-[500px] rounded-lg overflow-hidden shadow-2xl",
+            reverse ? "md:col-start-4 md:col-span-2" : "md:col-span-2"
+          )}
+        >
+          <Image
+            src={partner.photoUrl}
+            alt={`Portrait of ${partner.name}`}
+            fill
+            className="object-cover"
+            data-ai-hint="professional portrait"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-dark-navy/40 via-transparent to-transparent" />
+        </motion.div>
+
+        {/* Text Column */}
+        <motion.div
+          variants={textVariants}
+          className={cn(
+            "md:col-span-3 flex flex-col justify-center",
+            reverse ? "md:col-start-1 md:row-start-1" : ""
+          )}
+        >
+          <h3 className="text-4xl lg:text-5xl font-headline font-bold text-white">{partner.name}</h3>
+          <p className="text-xl font-semibold text-primary mt-1 mb-4">{partner.title}</p>
+          <p className="text-lg text-gray-300 leading-relaxed">
+            {partner.description}
+          </p>
+        </motion.div>
+      </div>
+    </AnimatedSection>
+  );
+};
+
+const PartnersSection = () => {
+  const partners = teamData.filter(m => m.category === 'leadership');
+  const [founder, partner1, partner2, partner3] = partners;
+
+  return (
+    <section className="py-20 sm:py-28 bg-dark-navy/95">
+      <div className="container mx-auto px-4">
+        <AnimatedSection>
+          <div className="text-center mb-16 sm:mb-20">
+            <h2 className="text-5xl md:text-6xl font-headline font-bold">
+              <span className="text-primary">Meet Our </span>
+              <span className="text-accent">Partners</span>
+            </h2>
+            <p className="text-gray-300 mt-4 text-xl max-w-3xl mx-auto">
+              The driving force behind our firm's success and strategic vision.
+            </p>
+          </div>
+        </AnimatedSection>
+
+        <div className="space-y-20 md:space-y-28">
+          {founder && <PartnerRow partner={founder} reverse={false} />}
+          {partner1 && <PartnerRow partner={partner1} reverse={true} />}
+          {partner2 && <PartnerRow partner={partner2} reverse={false} />}
+          {partner3 && <PartnerRow partner={partner3} reverse={true} />}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default PartnersSection;
