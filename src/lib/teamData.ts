@@ -102,13 +102,6 @@ export const teamData: TeamMember[] = [
     photoUrl: 'https://i.ibb.co/tw09W93k/11.jpg',
     category: 'core',
   },
-   {
-    name: 'Riyan Ali Ch.',
-    title: 'Intern Corporate Tax',
-    description: 'Supports documentation client submissions and coordination.',
-    photoUrl: 'https://i.ibb.co/t6ngMV9/2.jpg',
-    category: 'core',
-  },
   {
     name: 'Ahmed Hassan Haider',
     title: 'Intern Tax and Corporate',
