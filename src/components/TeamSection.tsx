@@ -73,7 +73,7 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                   ))}
                 </div>
 
-               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-16 justify-items-center">
+               <div className="flex flex-wrap justify-center gap-x-6 gap-y-16">
                     {coreTeam.map((member, index) => (
                         <div
                             key={member.name}
