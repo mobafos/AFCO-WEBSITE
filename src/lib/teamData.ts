@@ -52,13 +52,6 @@ export const teamData: TeamMember[] = [
     photoUrl: 'https://i.ibb.co/Pv86QCcK/5.jpg',
     category: 'manager',
   },
-  {
-    name: 'Sheraz Akram',
-    title: 'Manager Tax and Corporate',
-    description: 'ITP. BBA Finance ICMA. Specializes in financial reporting bookkeeping and tax litigation.',
-    photoUrl: 'https://i.ibb.co/Q7rqrt5h/8.jpg',
-    category: 'manager',
-  },
   // Core Team
   {
     name: 'Rizwan Shabber Kayani',
