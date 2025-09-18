@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -19,12 +18,6 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
 
   return (
     <section id="team" className="relative bg-dark-navy text-white py-20 sm:py-28 overflow-hidden">
-        {/* Abstract background shapes */}
-        <div className="absolute inset-0 -z-10 opacity-10" aria-hidden="true">
-            <div className="absolute top-0 left-0 w-96 h-96 bg-primary/20 rounded-full filter blur-3xl"></div>
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/20 rounded-full filter blur-3xl"></div>
-        </div>
-
         <div className="container mx-auto px-4 z-10">
             {/* Section Header */}
             <div className="text-center mb-16 sm:mb-20">
@@ -86,8 +79,7 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                             key={member.name}
                             className={cn(
                                 "group relative flex flex-col items-center text-center transition-all duration-300 ease-in-out hover:scale-105",
-                                "w-full max-w-xs",
-                                (index === coreTeam.length - 1 && coreTeam.length % 4 !== 0 && coreTeam.length % 3 !== 0 && coreTeam.length % 2 !== 0) && 'sm:col-span-2 md:col-span-3 lg:col-span-4'
+                                "w-full max-w-xs"
                             )}
                         >
                             {/* Backplate */}
