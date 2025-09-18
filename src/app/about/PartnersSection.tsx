@@ -2,22 +2,11 @@
 'use client';
 
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { teamData } from '@/lib/teamData';
 import { cn } from '@/lib/utils';
 import AnimatedSection from './AnimatedSection';
+import { teamData } from '@/lib/teamData';
 
 const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: boolean }) => {
-  const textVariants = {
-    hidden: { opacity: 0, x: reverse ? 100 : -100 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut' } },
-  };
-
-  const imageVariants = {
-    hidden: { opacity: 0, scale: 0.9, x: reverse ? -50 : 50 },
-    visible: { opacity: 1, scale: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut', delay: 0.2 } },
-  };
-
   return (
     <AnimatedSection className="w-full">
       <div className={cn(
@@ -32,8 +21,7 @@ const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: bool
         )}></div>
 
         {/* Image Column */}
-        <motion.div
-          variants={imageVariants}
+        <div
           className={cn(
             "relative w-full h-[450px] md:h-[550px] z-10",
             "md:col-span-2",
@@ -51,11 +39,10 @@ const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: bool
             />
              <div className="absolute inset-0 bg-gradient-to-t from-dark-navy/60 via-transparent to-transparent" />
           </div>
-        </motion.div>
+        </div>
 
         {/* Text Column */}
-        <motion.div
-          variants={textVariants}
+        <div
           className={cn(
             "relative md:col-span-3 flex flex-col justify-center z-10",
             reverse ? "md:col-start-1 md:row-start-1" : ""
@@ -66,7 +53,7 @@ const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: bool
           <p className="text-lg text-gray-300 leading-relaxed">
             {partner.description}
           </p>
-        </motion.div>
+        </div>
 
       </div>
     </AnimatedSection>

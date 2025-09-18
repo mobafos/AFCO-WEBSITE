@@ -46,48 +46,18 @@ const useIntersectionObserver = (
 };
 
 // Component for the circular, glowing, animated stat
-const CircularAnimatedStatItem = ({ value, suffix, label, duration = 2000 }: { value: number; suffix: string; label: string; duration?: number }) => {
-  const [count, setCount] = useState(0);
+const CircularAnimatedStatItem = ({ value, suffix, label }: { value: number; suffix: string; label: string; }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const isVisible = useIntersectionObserver(ref, { threshold: 0.5 });
-
-  useEffect(() => {
-    if (isVisible) {
-      let start = 0;
-      const end = value;
-      if (start === end) {
-        setCount(end);
-        return;
-      }
-
-      let startTime: number | null = null;
-      const animate = (timestamp: number) => {
-        if (!startTime) startTime = timestamp;
-        const progress = timestamp - startTime;
-        const percentage = Math.min(progress / duration, 1);
-        const easedProgress = 1 - Math.pow(2, -10 * percentage);
-        const currentCount = Math.floor(easedProgress * end);
-        setCount(currentCount);
-
-        if (progress < duration) {
-          requestAnimationFrame(animate);
-        } else {
-          setCount(end);
-        }
-      };
-      requestAnimationFrame(animate);
-    }
-  }, [isVisible, value, duration]);
-
+  
   return (
     <div ref={ref} className="relative flex flex-col items-center justify-center w-40 h-40 sm:w-44 sm:h-44 group transition-transform duration-300 ease-in-out hover:scale-110">
       {/* Glow effect */}
-      <div className="absolute inset-[-2px] rounded-full bg-primary/20 blur-xl opacity-70 group-hover:opacity-100 group-hover:blur-2xl transition-all duration-500 animate-pulse" style={{ animationDuration: '4s' }}></div>
+      <div className="absolute inset-[-2px] rounded-full bg-primary/20 blur-xl opacity-70 group-hover:opacity-100 group-hover:blur-2xl transition-all duration-500"></div>
       {/* Double border circle */}
       <div className="relative flex items-center justify-center w-full h-full rounded-full bg-primary p-1">
         <div className="flex flex-col items-center justify-center w-full h-full rounded-full border-2 border-primary-foreground/30 bg-primary">
           <p className="text-4xl font-bold text-primary-foreground">
-            {count}{suffix}
+            {value}{suffix}
           </p>
           <p className="text-[10px] font-medium text-primary-foreground tracking-wider uppercase mt-1">{label}</p>
         </div>
@@ -118,7 +88,6 @@ const whyChooseUsPoints = [
 
 const AboutSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const isVisible = useIntersectionObserver(sectionRef, { threshold: 0.1 });
 
   return (
     <section 
@@ -126,10 +95,7 @@ const AboutSection = () => {
       ref={sectionRef}
       className="bg-dark-navy py-20 sm:py-28"
     >
-      <div className={cn(
-        "container mx-auto px-4 transition-opacity duration-1000 ease-in",
-        isVisible ? "opacity-100" : "opacity-0"
-      )}>
+      <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-5xl md:text-6xl font-headline font-bold">
@@ -170,7 +136,7 @@ const AboutSection = () => {
             
              <div className="pt-4">
                <Button asChild size="lg" className="btn-ripple group sh02 bg-primary text-primary-foreground hover:bg-accent font-bold text-lg py-4 px-8 rounded-md shadow-lg transition-colors whitespace-normal h-auto">
-                 <Link href="https://drive.google.com/file/d/1EaAjxezOQIIul9W-1ZgEI72zS-M8N2EW/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                 <Link href="/company-profile">
                   <FileText className="mr-2 h-5 w-5" />
                    View Our Company Profile
                  </Link>

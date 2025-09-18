@@ -56,7 +56,7 @@ export default function Home() {
           <div className="relative w-full p-6 sm:p-12 lg:px-16 lg:pb-20 pt-36 lg:pt-40 flex flex-col justify-center items-center">
             <div className="max-w-5xl mx-auto text-center">
               {/* Top Label / Slogan */}
-              <p className="font-body uppercase text-primary font-light tracking-widest text-base md:text-lg mb-8 md:mb-10 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+              <p className="font-body uppercase text-primary font-light tracking-widest text-base md:text-lg mb-8 md:mb-10">
                 SINCE 1998
               </p>
 
@@ -64,12 +64,12 @@ export default function Home() {
               <AnimatedHeadline text="Pakistan’s Most Trusted Corporate | Tax & Legal Advisors" />
 
               {/* Supporting Paragraph */}
-              <p className="font-body text-gray-200 text-base md:text-lg lg:text-xl max-w-4xl mx-auto mb-8 md:mb-12 opacity-0 animate-fade-in-up" style={{ animationDelay: '1.8s' }}>
+              <p className="font-body text-gray-200 text-base md:text-lg lg:text-xl max-w-4xl mx-auto mb-8 md:mb-12">
                 Empowering professionals and businesses with expert corporate, tax, and legal services to ensure compliance, reduce risk, and accelerate growth.
               </p>
 
               {/* CTA Buttons Row */}
-              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12 justify-center opacity-0 animate-fade-in-up" style={{ animationDelay: '2.0s' }}>
+              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12 justify-center">
                 <Button asChild size="lg" className="btn-pulse-rounded group sh02 bg-primary text-primary-foreground hover:bg-dark-navy hover:text-primary font-bold text-lg py-4 px-8 rounded-md shadow-lg w-full sm:w-auto transition-colors">
                   <Link href="/services">
                     <span className="inline-block transition-transform duration-300 group-hover:scale-110">Our Services</span>
@@ -85,7 +85,7 @@ export default function Home() {
               </div>
 
               {/* Statistics Section */}
-              <div className="w-full max-w-4xl mx-auto p-6 sm:p-8 opacity-0 animate-fade-in-up" style={{ animationDelay: '2.2s' }}>
+              <div className="w-full max-w-4xl mx-auto p-6 sm:p-8">
                 <div className="flex flex-col space-y-8 sm:flex-row sm:space-y-0 justify-around items-center">
                   <StatItem value={1000} suffix="+" label="SUCCESSFUL CASES" />
                   <div className="h-12 w-px bg-white/30 hidden sm:block"></div>

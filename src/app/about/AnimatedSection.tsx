@@ -22,7 +22,7 @@ const AnimatedSection: React.FC<AnimatedSectionProps> = ({
   const isInView = useInView(ref, { once });
 
   const variants = {
-    hidden: { opacity: 0, y: 50 },
+    hidden: { opacity: 0, y: 0 },
     visible: { opacity: 1, y: 0 },
   };
 
@@ -32,7 +32,7 @@ const AnimatedSection: React.FC<AnimatedSectionProps> = ({
       initial="hidden"
       animate={isInView ? 'visible' : 'hidden'}
       variants={variants}
-      transition={{ duration: 0.8, delay, ease: 'easeOut' }}
+      transition={{ duration: 0.5, delay }}
       className={cn(className)}
     >
       {children}

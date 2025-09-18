@@ -33,19 +33,16 @@ const WhoWeAre = () => {
 
               {/* Progress Bars Section */}
               <div className="pt-6 space-y-6">
-                {progressData.map((item, index) => (
+                {progressData.map((item) => (
                   <div key={item.label}>
                     <div className="flex justify-between mb-1">
                       <span className="text-base font-semibold text-white">{item.label}</span>
                       <span className="text-sm font-medium text-primary">{item.value}%</span>
                     </div>
                     <div className="w-full bg-white/10 rounded-full h-2.5 sm:h-3">
-                      <motion.div
+                      <div
                         className={`h-full rounded-full ${item.color}`}
-                        initial={{ width: '0%' }}
-                        whileInView={{ width: `${item.value}%` }}
-                        viewport={{ once: true, amount: 0.8 }}
-                        transition={{ duration: 1.5, delay: 0.2 + index * 0.2, ease: "easeOut" }}
+                        style={{ width: `${item.value}%` }}
                       />
                     </div>
                   </div>
@@ -60,6 +57,7 @@ const WhoWeAre = () => {
                 fill
                 className="object-cover transition-transform duration-500 hover:scale-105"
                 data-ai-hint="office meeting"
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-dark-navy/50 to-transparent" />
             </div>

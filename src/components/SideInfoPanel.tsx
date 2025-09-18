@@ -1,3 +1,4 @@
+
 import { Linkedin, Facebook, Instagram, Download, Mail, Phone, Ellipsis } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -47,7 +48,6 @@ const SideInfoPanel = () => {
         >
           <div className="relative">
             <Ellipsis className="h-6 w-6 text-primary" />
-            <div className="absolute inset-0 rounded-full animate-attention-pulse" />
           </div>
         </div>
 
@@ -80,10 +80,10 @@ const SideInfoPanel = () => {
 
           {/* Profile Download */}
           <div className="flex flex-col gap-3 px-4">
-             <a href="https://drive.google.com/file/d/1EaAjxezOQIIul9W-1ZgEI72zS-M8N2EW/view" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-all p-2 -m-2 rounded-md hover:bg-white/10 hover:scale-105">
+             <Link href="/company-profile" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-all p-2 -m-2 rounded-md hover:bg-white/10 hover:scale-105">
                 <Download className="h-5 w-5 shrink-0"/>
                 <span>Company Profile</span>
-             </a>
+             </Link>
           </div>
 
           <Separator className="bg-white/20" />

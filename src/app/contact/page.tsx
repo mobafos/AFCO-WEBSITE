@@ -1,7 +1,6 @@
 
 'use client';
 
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -37,7 +36,7 @@ const socials = [
     { name: 'TikTok', icon: TikTokIcon, cta: 'Watch Now', href: 'https://www.tiktok.com/@afco.isb', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-white' },
     { name: 'X (Twitter)', icon: XIcon, cta: 'Follow Us', href: 'https://www.x.com/afcollp', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-white' },
     { name: 'WhatsApp', icon: WhatsAppIcon, cta: 'Chat Now', href: 'https://api.whatsapp.com/send/?phone=92516124100', colorClass: 'hover:border-primary hover:shadow-primary/30', iconColor: 'group-hover:text-white' },
-    { name: 'Company Profile', icon: FileText, cta: 'Download', href: 'https://drive.google.com/file/d/1EaAjxezOQIIul9W-1ZgEI72zS-M8N2EW/view?usp=sharing', colorClass: 'hover:border-accent hover:shadow-accent/30', iconColor: 'group-hover:text-accent' },
+    { name: 'Company Profile', icon: FileText, cta: 'Download', href: '/company-profile', colorClass: 'hover:border-accent hover:shadow-accent/30', iconColor: 'group-hover:text-accent' },
 ];
 
 
@@ -72,24 +71,6 @@ const teamContacts = [
     }
 ];
 
-const FADE_UP = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.1,
-      duration: 0.6,
-      ease: "easeOut",
-    },
-  }),
-};
-
 export default function ContactPage() {
     return (
         <div className="bg-dark-navy text-white">
@@ -103,33 +84,22 @@ export default function ContactPage() {
                         <div className="absolute inset-0 bg-grid-white/[0.05]" />
                     </div>
                     <div className="container mx-auto px-4 relative z-10 pt-16">
-                        <motion.h1
+                        <h1
                             className="text-5xl md:text-7xl font-headline font-bold mb-4"
-                            variants={FADE_UP}
-                            initial="hidden"
-                            animate="visible"
                         >
                             Let's Connect
-                        </motion.h1>
-                        <motion.p
+                        </h1>
+                        <p
                             className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto"
-                            variants={FADE_UP}
-                            initial="hidden"
-                            animate="visible"
-                            transition={{ delay: 0.2 }}
                         >
                             We’re here to support, guide, and grow with you. Reach out, and let's start the conversation.
-                        </motion.p>
+                        </p>
                     </div>
                 </section>
                 
                 {/* Contact Form Section */}
-                <motion.section 
+                <section 
                     className="container mx-auto px-4 -mt-24 pb-20 sm:pb-28 relative z-20"
-                    variants={FADE_UP}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
                 >
                     <Card className="bg-white/5 backdrop-blur-lg border border-white/10 shadow-2xl shadow-primary/10 rounded-2xl overflow-hidden max-w-4xl mx-auto">
                         <div className="p-6 sm:p-8">
@@ -141,17 +111,13 @@ export default function ContactPage() {
                             <ContactForm />
                         </div>
                     </Card>
-                </motion.section>
+                </section>
                 
                 {/* New Contact Details Section */}
                 <section className="py-20 sm:py-28 bg-dark-navy">
                     <div className="container mx-auto px-4">
-                        <motion.div 
+                        <div 
                             className="text-center mb-16"
-                            variants={FADE_UP}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.3 }}
                         >
                             <h2 className="text-4xl md:text-5xl font-headline font-bold">
                                 <span className="text-accent">Our </span>
@@ -160,19 +126,13 @@ export default function ContactPage() {
                             <p className="text-lg text-gray-300 mt-4 max-w-2xl mx-auto">
                                 We’re always here to help — reach us easily via the channels below.
                             </p>
-                        </motion.div>
+                        </div>
                         
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-                            <motion.div 
+                            <div 
                                 className="space-y-6 lg:col-span-2"
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true }}
-                                variants={{
-                                    visible: { transition: { staggerChildren: 0.15 } }
-                                }}
                             >
-                                <motion.div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]" variants={FADE_UP}>
+                                <div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]">
                                     <div className="bg-primary/10 text-primary p-4 rounded-full mt-1 flex-shrink-0"><MapPin className="h-8 w-8" /></div>
                                     <div>
                                         <h3 className="text-xl font-headline font-bold text-accent mb-1">Location</h3>
@@ -182,9 +142,9 @@ export default function ContactPage() {
                                             <p>Islamabad – Pakistan.</p>
                                         </div>
                                     </div>
-                                </motion.div>
+                                </div>
                                 
-                                <motion.div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]" variants={FADE_UP}>
+                                <div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]">
                                     <div className="bg-primary/10 text-primary p-4 rounded-full mt-1 flex-shrink-0"><Phone className="h-8 w-8" /></div>
                                     <div>
                                         <h3 className="text-xl font-headline font-bold text-accent mb-1">Phone Number</h3>
@@ -192,9 +152,9 @@ export default function ContactPage() {
                                             <a href="tel:+92516124100" className="hover:text-primary transition-colors">+92-51-6124100</a>
                                         </div>
                                     </div>
-                                </motion.div>
+                                </div>
 
-                                <motion.div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]" variants={FADE_UP}>
+                                <div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]">
                                     <div className="bg-primary/10 text-primary p-4 rounded-full mt-1 flex-shrink-0"><Mail className="h-8 w-8" /></div>
                                     <div>
                                         <h3 className="text-xl font-headline font-bold text-accent mb-1">Email</h3>
@@ -202,9 +162,9 @@ export default function ContactPage() {
                                             <a href="mailto:info@afcollp.com" className="hover:text-primary transition-colors">info@afcollp.com</a>
                                         </div>
                                     </div>
-                                </motion.div>
+                                </div>
 
-                                <motion.div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]" variants={FADE_UP}>
+                                <div className="flex items-start gap-6 bg-white/5 p-6 rounded-lg border border-white/10 transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-lg hover:scale-[1.02]">
                                     <div className="bg-primary/10 text-primary p-4 rounded-full mt-1 flex-shrink-0"><Clock className="h-8 w-8" /></div>
                                     <div>
                                         <h3 className="text-xl font-headline font-bold text-accent mb-1">Office Timings</h3>
@@ -214,16 +174,12 @@ export default function ContactPage() {
                                             <p>Sunday: Closed</p>
                                         </div>
                                     </div>
-                                </motion.div>
+                                </div>
 
-                            </motion.div>
+                            </div>
 
-                            <motion.div 
+                            <div 
                                 className="hidden lg:flex justify-center items-center h-full"
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
                             >
                                 <div className="relative w-full h-full min-h-[450px] overflow-hidden rounded-xl border border-primary/20 shadow-2xl">
                                     <iframe 
@@ -238,7 +194,7 @@ export default function ContactPage() {
                                         className="grayscale-[0.8] invert-[0.9] contrast-[0.9]"
                                     ></iframe>
                                 </div>
-                            </motion.div>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -246,12 +202,8 @@ export default function ContactPage() {
                 {/* Key Contacts Section */}
                 <section className="py-20 sm:py-28 bg-dark-navy/95">
                     <div className="container mx-auto px-4">
-                        <motion.div 
+                        <div 
                             className="text-center mb-16"
-                            variants={FADE_UP}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.3 }}
                         >
                             <h2 className="text-4xl md:text-5xl font-headline font-bold">
                                 <span className="text-primary">Talk to </span>
@@ -261,16 +213,11 @@ export default function ContactPage() {
                                 Reach out to AFCO’s senior leadership directly — we’re ready to help.
                             </p>
                             <div className="mt-4 h-1 w-24 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
-                        </motion.div>
+                        </div>
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                            {teamContacts.map((member, index) => (
-                                <motion.div
+                            {teamContacts.map((member) => (
+                                <div
                                     key={member.name}
-                                    variants={FADE_UP}
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={{ once: true, amount: 0.3 }}
-                                    transition={{ delay: 0.1 * index }}
                                 >
                                     <Card className="group h-full bg-white/5 border-2 border-primary/20 text-left transition-all duration-300 hover:border-primary hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2 p-6 flex flex-col items-start gap-6">
                                         <div className="flex flex-col sm:flex-row items-center w-full gap-6 text-center sm:text-left">
@@ -332,7 +279,7 @@ export default function ContactPage() {
                                             </div>
                                         )}
                                     </Card>
-                                </motion.div>
+                                </div>
                             ))}
                         </div>
                     </div>
@@ -341,12 +288,8 @@ export default function ContactPage() {
                 {/* Stay Connected Section */}
                 <section className="py-20 sm:py-28 bg-dark-navy/95">
                     <div className="container mx-auto px-4">
-                        <motion.div
+                        <div
                             className="text-center mb-16"
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.3 }}
-                            variants={FADE_UP}
                         >
                             <h2 className="text-4xl md:text-5xl font-headline font-bold">
                                 <span className="text-accent">Stay Connected </span>
@@ -356,17 +299,12 @@ export default function ContactPage() {
                                 Follow, chat, or explore our presence across platforms — be part of the journey.
                             </p>
                             <div className="mt-4 h-1 w-24 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
-                        </motion.div>
+                        </div>
 
                         <div className="flex flex-wrap justify-center gap-8 max-w-6xl mx-auto">
-                            {socials.map((social, index) => (
-                                <motion.div
+                            {socials.map((social) => (
+                                <div
                                     key={social.name}
-                                    custom={index}
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={{ once: true, amount: 0.3 }}
-                                    variants={cardVariants}
                                     className="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] xl:w-[calc(25%-1.5rem)]"
                                 >
                                     <a href={social.href} target="_blank" rel="noopener noreferrer" className="group block h-full">
@@ -380,7 +318,7 @@ export default function ContactPage() {
                                             </Button>
                                         </Card>
                                     </a>
-                                </motion.div>
+                                </div>
                             ))}
                         </div>
                     </div>

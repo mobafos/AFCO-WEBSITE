@@ -3,27 +3,15 @@
 
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Download, Scale, Briefcase, FileText, Landmark, Users } from 'lucide-react';
+import { Download } from 'lucide-react';
 import Link from 'next/link';
 import StatItem from '@/components/StatItem';
 
 const AboutHero = () => {
-  const headline1 = "About Asif Farid & Company LLP (AFCO) – Pakistan’s Most Trusted Tax, Legal & Corporate Advisors".split(" ");
-  const headline2 = "25+ Years of Trust, 5000+ Clients, and a Legacy Built Since 1998".split(" ");
-  const signatureText = "Founded by M. Farid Khan (Late), Built on relationships, not just revenue.".split(" ");
-
   const FADE_UP_VARIANT = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } },
   };
-
-  const floatingIcons = [
-    { icon: Scale, className: 'absolute top-[15%] left-[10%] h-12 w-12 text-primary/20 animate-float-1 opacity-70' },
-    { icon: Briefcase, className: 'absolute top-[30%] right-[15%] h-16 w-16 text-primary/20 animate-float-2 opacity-70' },
-    { icon: FileText, className: 'absolute bottom-[20%] left-[20%] h-14 w-14 text-primary/20 animate-float-3 opacity-70' },
-    { icon: Landmark, className: 'absolute bottom-[35%] right-[25%] h-12 w-12 text-primary/20 animate-float-1 opacity-70' },
-    { icon: Users, className: 'absolute top-[60%] left-[5%] h-16 w-16 text-primary/20 animate-float-2 opacity-70' },
-  ];
 
   return (
     <section className="relative w-full flex flex-col justify-center items-center text-center pt-48 pb-32 overflow-hidden bg-dark-navy text-white">
@@ -49,15 +37,6 @@ const AboutHero = () => {
             `,
           }}
         />
-
-        {/* Floating SVG Icons */}
-        <div className="absolute inset-0 hidden md:block">
-          {floatingIcons.map((item, index) => {
-            const Icon = item.icon;
-            return <Icon key={index} className={item.className} />;
-          })}
-        </div>
-
         {/* Bottom Fade Effect */}
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-dark-navy to-transparent pointer-events-none" />
       </div>
@@ -68,39 +47,29 @@ const AboutHero = () => {
           className="text-4xl sm:text-5xl md:text-6xl font-headline font-bold mb-4 max-w-4xl mx-auto"
           initial="hidden"
           animate="visible"
-          transition={{ staggerChildren: 0.05 }}
+          variants={FADE_UP_VARIANT}
         >
-          {headline1.map((word, i) => (
-            <motion.span key={i} variants={FADE_UP_VARIANT} className="inline-block mr-3">
-              {word}
-            </motion.span>
-          ))}
+          About Asif Farid & Company LLP (AFCO) – Pakistan’s Most Trusted Tax, Legal & Corporate Advisors
         </motion.h1>
 
         <motion.h2
           className="text-lg md:text-2xl font-body text-primary font-semibold mb-10"
           initial="hidden"
           animate="visible"
-          transition={{ staggerChildren: 0.03, delayChildren: 0.5 }}
+          variants={FADE_UP_VARIANT}
+          transition={{ delay: 0.2 }}
         >
-           {headline2.map((word, i) => (
-            <motion.span key={i} variants={FADE_UP_VARIANT} className="inline-block mr-2">
-              {word}
-            </motion.span>
-          ))}
+           25+ Years of Trust, 5000+ Clients, and a Legacy Built Since 1998
         </motion.h2>
 
         <motion.p
           className="font-script text-2xl md:text-3xl text-gray-300 mb-12"
           initial="hidden"
           animate="visible"
-          transition={{ staggerChildren: 0.05, delayChildren: 1.2 }}
+          variants={FADE_UP_VARIANT}
+          transition={{ delay: 0.4 }}
         >
-          {signatureText.map((word, i) => (
-            <motion.span key={i} variants={FADE_UP_VARIANT} className="inline-block mr-2">
-              {word}
-            </motion.span>
-          ))}
+          Founded by M. Farid Khan (Late), Built on relationships, not just revenue.
         </motion.p>
         
         <motion.div
@@ -108,16 +77,16 @@ const AboutHero = () => {
           initial="hidden"
           animate="visible"
           variants={FADE_UP_VARIANT}
-          transition={{ duration: 0.5, delay: 2 }}
+          transition={{ delay: 0.6 }}
         >
           <Button asChild className="py-3 px-10 text-base bg-primary text-primary-foreground hover:bg-accent font-bold transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary/40">
             <Link href="/contact">Contact Us</Link>
           </Button>
           <Button asChild className="py-3 px-10 text-base bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground font-bold transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary/40">
-            <a href="https://drive.google.com/file/d/1EaAjxezOQIIul9W-1ZgEI72zS-M8N2EW/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+            <Link href="/company-profile">
               <Download className="mr-2 h-5 w-5" />
               Company Profile
-            </a>
+            </Link>
           </Button>
         </motion.div>
 
@@ -127,7 +96,7 @@ const AboutHero = () => {
             initial="hidden"
             animate="visible"
             variants={FADE_UP_VARIANT}
-            transition={{ duration: 0.5, delay: 2.2 }}
+            transition={{ delay: 0.8 }}
         >
             <div className="flex flex-col space-y-8 sm:flex-row sm:space-y-0 justify-around items-center">
               <StatItem value={5000} suffix="+" label="SATISFIED CLIENTS" />

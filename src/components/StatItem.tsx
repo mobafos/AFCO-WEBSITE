@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -39,7 +40,7 @@ const useIntersectionObserver = (
   return isIntersecting;
 };
 
-const StatItem: React.FC<StatItemProps> = ({ value, label, suffix = '', duration = 2000 }) => {
+const StatItem: React.FC<StatItemProps> = ({ value, label, suffix = '', duration = 1000 }) => {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const isVisible = useIntersectionObserver(ref, { threshold: 0.1 });

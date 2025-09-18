@@ -14,7 +14,7 @@ const AnimatedCounter = ({ value, suffix = '' }: { value: number, suffix?: strin
   useEffect(() => {
     if (isInView) {
       const animation = animate(count, value, {
-        duration: 2.5,
+        duration: 1, // Faster animation
         ease: 'easeOut',
       });
       return animation.stop;
@@ -71,7 +71,7 @@ const Achievements = () => {
           {/* Core Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             {coreStats.map((stat, index) => (
-              <AnimatedSection key={stat.label} delay={index * 0.15}>
+              <AnimatedSection key={stat.label}>
                 <div className="bg-white/5 p-8 rounded-lg border border-primary/20 h-full transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-1">
                   <stat.icon className="h-16 w-16 mx-auto text-primary mb-4" />
                   <p className="text-5xl md:text-6xl font-bold text-white">
@@ -84,7 +84,7 @@ const Achievements = () => {
           </div>
 
           {/* Training & Reach */}
-          <AnimatedSection delay={0.2}>
+          <AnimatedSection>
             <div className="text-center mb-16">
               <h3 className="text-3xl md:text-4xl font-headline font-bold text-white">
                 Training & Global Reach
@@ -95,7 +95,7 @@ const Achievements = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
               {reachStats.map((stat, index) => (
-                <AnimatedSection key={stat.label} delay={0.3 + index * 0.15}>
+                <AnimatedSection key={stat.label}>
                   <div className="bg-white/5 p-8 rounded-lg border border-primary/20 h-full transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-1">
                     <stat.icon className="h-16 w-16 mx-auto text-primary mb-4" />
                     <p className="text-5xl md:text-6xl font-bold text-white">
@@ -109,7 +109,7 @@ const Achievements = () => {
           </AnimatedSection>
           
           {/* Client-Centric Performance */}
-          <AnimatedSection delay={0.4}>
+          <AnimatedSection>
             <div className="text-center mb-16">
               <h3 className="text-3xl md:text-4xl font-headline font-bold text-white">
                 Client-Centric Performance
@@ -120,7 +120,7 @@ const Achievements = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
               {performanceStats.map((stat, index) => (
-                <AnimatedSection key={stat.label} delay={0.5 + index * 0.15}>
+                <AnimatedSection key={stat.label}>
                   <div className="bg-white/5 p-8 rounded-lg border border-primary/20 h-full transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-1">
                     <stat.icon className="h-16 w-16 mx-auto text-primary mb-4" />
                     <p className="text-5xl md:text-6xl font-bold text-white">

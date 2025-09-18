@@ -46,11 +46,10 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
 
                 {/* Managers */}
                 <div className="flex flex-wrap justify-center gap-x-6 gap-y-16 mb-20">
-                  {managers.map((member, index) => (
+                  {managers.map((member) => (
                     <div
-                      key={index}
-                      className="group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up transition-all duration-300 ease-in-out w-full max-w-[280px]"
-                      style={{ animationDelay: `${index * 100}ms` }}
+                      key={member.name}
+                      className="group relative flex flex-col items-center text-center transition-all duration-300 ease-in-out w-full max-w-[280px]"
                     >
                       <div className="relative w-full mb-4">
                         <div className="relative w-[85%] mx-auto p-1.5 bg-gradient-to-br from-primary to-accent transition-all duration-300 group-hover:from-accent group-hover:to-primary group-hover:scale-105">
@@ -61,6 +60,7 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                                     fill
                                     className="object-cover object-top"
                                     data-ai-hint="professional portrait team"
+                                    loading="lazy"
                                 />
                            </div>
                            <div className="absolute -top-2 -left-2 w-1/3 h-1 bg-primary transition-all duration-300 group-hover:bg-accent"></div>
@@ -83,13 +83,12 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-16 justify-items-center">
                     {coreTeam.map((member, index) => (
                         <div
-                            key={index}
+                            key={member.name}
                             className={cn(
-                                "group relative flex flex-col items-center text-center opacity-0 animate-fade-in-up transition-all duration-300 ease-in-out hover:scale-105",
+                                "group relative flex flex-col items-center text-center transition-all duration-300 ease-in-out hover:scale-105",
                                 "w-full max-w-xs",
                                 (index === coreTeam.length - 1 && coreTeam.length % 4 !== 0 && coreTeam.length % 3 !== 0 && coreTeam.length % 2 !== 0) && 'sm:col-span-2 md:col-span-3 lg:col-span-4'
                             )}
-                            style={{ animationDelay: `${200 + index * 75}ms` }}
                         >
                             {/* Backplate */}
                             <div className="absolute inset-x-[-8px] inset-y-[-8px] rounded-lg bg-teal-green/10 flex">
@@ -108,6 +107,7 @@ const TeamSection = ({ showDescriptions = true }: { showDescriptions?: boolean }
                                         height={150}
                                         className="object-cover w-full h-full p-2 border border-primary/50 bg-dark-navy transition-transform duration-300 group-hover:scale-110"
                                         data-ai-hint="professional portrait team"
+                                        loading="lazy"
                                     />
                                      <div className="absolute inset-x-2 -bottom-4 h-4 bg-dark-navy z-20"></div>
                                 </div>
