@@ -68,13 +68,6 @@ export const teamData: TeamMember[] = [
     category: 'core',
   },
   {
-    name: 'Muhammad Imtiaz Khan',
-    title: 'Accounts & Finance Executive',
-    description: 'MBA Finance. Manages financial operations accounting systems and internal reporting.',
-    photoUrl: 'https://i.ibb.co/fwmDm0B/7.jpg',
-    category: 'core',
-  },
-  {
     name: 'Aazam Khan',
     title: 'Associate Tax/Legal',
     description: 'LLB. Specializes in legal drafting SECP filings and corporate documentation.',
