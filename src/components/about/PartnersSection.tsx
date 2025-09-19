@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useRef } from 'react';
@@ -73,7 +72,7 @@ const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compa
       if (card) {
         const cardWidth = card.offsetWidth;
         const gap = parseInt(window.getComputedStyle(scrollContainerRef.current).gap, 10) || 24; // 24px is space-x-6
-        const scrollAmount = direction === 'left' ? -(cardWidth + gap) : (cardWidth + gap);
+        const scrollAmount = direction === 'left' ? -(cardWidth * 2 + gap) : (cardWidth * 2 + gap);
         scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
       }
     }
@@ -127,7 +126,7 @@ const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compa
                           src={partner.photoUrl}
                           alt={`Portrait of ${partner.name}`}
                           fill
-                          className="object-contain"
+                          className="object-cover"
                           data-ai-hint="professional portrait"
                           sizes="(max-width: 767px) 90vw, 350px"
                       />
