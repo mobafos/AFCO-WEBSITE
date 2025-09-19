@@ -1,22 +1,15 @@
+
 'use client';
 
+import React, { useRef } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { teamData } from '@/lib/teamData';
 import { cn } from '@/lib/utils';
 import AnimatedSection from '@/app/about/AnimatedSection';
+import { teamData } from '@/lib/teamData';
+import { Button } from '../ui/button';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: boolean }) => {
-  const textVariants = {
-    hidden: { opacity: 0, x: reverse ? 100 : -100 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut' } },
-  };
-
-  const imageVariants = {
-    hidden: { opacity: 0, scale: 0.9, x: reverse ? -50 : 50 },
-    visible: { opacity: 1, scale: 1, x: 0, transition: { duration: 0.8, ease: 'easeOut', delay: 0.2 } },
-  };
-
   return (
     <AnimatedSection className="w-full">
       <div className={cn(
@@ -31,8 +24,7 @@ const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: bool
         )}></div>
 
         {/* Image Column */}
-        <motion.div
-          variants={imageVariants}
+        <div
           className={cn(
             "relative w-full h-[450px] md:h-[550px] z-10",
             "md:col-span-2",
@@ -50,11 +42,10 @@ const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: bool
             />
              <div className="absolute inset-0 bg-gradient-to-t from-dark-navy/60 via-transparent to-transparent" />
           </div>
-        </motion.div>
+        </div>
 
         {/* Text Column */}
-        <motion.div
-          variants={textVariants}
+        <div
           className={cn(
             "relative md:col-span-3 flex flex-col justify-center z-10",
             reverse ? "md:col-start-1 md:row-start-1" : ""
@@ -65,17 +56,94 @@ const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: bool
           <p className="text-lg text-gray-300 leading-relaxed">
             {partner.description}
           </p>
-        </motion.div>
+        </div>
 
       </div>
     </AnimatedSection>
   );
 };
 
-const PartnersSection = () => {
+const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compact' }) => {
   const partners = teamData.filter(m => m.category === 'leadership');
-  const [founder, partner1, partner2, partner3] = partners;
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollContainerRef.current) {
+      const cardWidth = scrollContainerRef.current.children[0]?.clientWidth || 300;
+      const scrollAmount = direction === 'left' ? -cardWidth : cardWidth;
+      scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  };
+
+  if (variant === 'compact') {
+    return (
+      <section className="py-20 sm:py-28 bg-dark-navy overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+            <div className="mb-6 md:mb-0">
+              <h2 className="text-5xl md:text-6xl font-headline font-bold">
+                <span className="text-primary">Meet Our </span>
+                <span className="text-accent">Partners</span>
+              </h2>
+              <p className="text-gray-300 mt-4 text-xl max-w-3xl">
+                The driving force behind our firm's success and strategic vision.
+              </p>
+            </div>
+            <div className="flex space-x-4">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="bg-white/10 text-white border-white/20 hover:bg-white/20 rounded-full h-12 w-12"
+                  onClick={() => scroll('left')}
+                  aria-label="Scroll left"
+                >
+                  <ChevronLeft className="h-6 w-6" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="bg-white/10 text-white border-white/20 hover:bg-white/20 rounded-full h-12 w-12"
+                  onClick={() => scroll('right')}
+                  aria-label="Scroll right"
+                >
+                  <ChevronRight className="h-6 w-6" />
+                </Button>
+            </div>
+          </div>
+          
+          <div
+            ref={scrollContainerRef}
+            className="flex overflow-x-auto snap-x snap-mandatory space-x-6 pb-8 hide-scrollbar scroll-smooth"
+          >
+            {partners.map((partner) => (
+              <div key={partner.name} className="flex-shrink-0 w-[300px] snap-center">
+                <div className="group bg-white/5 border border-primary/20 rounded-lg overflow-hidden shadow-lg hover:shadow-primary/20 hover:border-primary transition-all duration-300 hover:scale-105">
+                    <div className="relative w-full h-[400px]">
+                      <Image
+                          src={partner.photoUrl}
+                          alt={`Portrait of ${partner.name}`}
+                          fill
+                          className="object-cover"
+                          data-ai-hint="professional portrait"
+                          sizes="300px"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-dark-navy/80 to-transparent" />
+                    </div>
+                    <div className="p-4 text-center">
+                        <h3 className="text-xl font-headline font-bold text-white">{partner.name}</h3>
+                        <p className="text-base text-primary">{partner.title}</p>
+                    </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Default, full-description layout
+  const [founder, partner1, partner2, partner3] = partners;
   return (
     <section className="py-20 sm:py-28 bg-dark-navy overflow-hidden">
       <div className="container mx-auto px-4">

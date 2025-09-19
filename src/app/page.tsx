@@ -105,7 +105,7 @@ export default function Home() {
         <TimelineSection />
         <AboutSection />
         <TestimonialsSection />
-        <PartnersSection />
+        <PartnersSection variant="compact" />
         <TeamSection showDescriptions={false} />
         <RollingGallery autoplay={true} pauseOnHover={true} />
         <Footer />
