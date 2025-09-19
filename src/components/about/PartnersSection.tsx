@@ -120,16 +120,16 @@ const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compa
             className="flex overflow-x-auto snap-x snap-mandatory space-x-6 pb-8 hide-scrollbar scroll-smooth"
           >
             {partners.map((partner) => (
-              <div key={partner.name} className="flex-shrink-0 w-[350px] snap-center">
+              <div key={partner.name} className="flex-shrink-0 w-[90vw] md:w-[350px] snap-center">
                 <div className="group bg-white/5 border border-primary/20 rounded-lg overflow-hidden shadow-lg hover:shadow-primary/20 hover:border-primary transition-all duration-300 hover:scale-105">
                     <div className="relative w-full h-[400px]">
                       <Image
                           src={partner.photoUrl}
                           alt={`Portrait of ${partner.name}`}
                           fill
-                          className="object-cover"
+                          className="object-contain"
                           data-ai-hint="professional portrait"
-                          sizes="350px"
+                          sizes="(max-width: 767px) 90vw, 350px"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-dark-navy/80 to-transparent" />
                     </div>
