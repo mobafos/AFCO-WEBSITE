@@ -1,5 +1,5 @@
 
-import { Linkedin, Facebook, Instagram, Download, Mail, Phone, Ellipsis } from 'lucide-react';
+import { Linkedin, Facebook, Instagram, Download, Mail, Phone, Ellipsis, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Separator } from './ui/separator';
@@ -80,10 +80,10 @@ const SideInfoPanel = () => {
 
           {/* Profile Download */}
           <div className="flex flex-col gap-3 px-4">
-             <Link href="/company-profile" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-all p-2 -m-2 rounded-md hover:bg-white/10 hover:scale-105">
-                <Download className="h-5 w-5 shrink-0"/>
+             <a href="https://drive.google.com/file/d/1QsvmOYGrerIHJlCRhZaKk2IFdPLInHt2/view" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-all p-2 -m-2 rounded-md hover:bg-white/10 hover:scale-105">
+                <FileText className="h-5 w-5 shrink-0"/>
                 <span>Company Profile</span>
-             </Link>
+             </a>
           </div>
 
           <Separator className="bg-white/20" />
@@ -106,3 +106,5 @@ const SideInfoPanel = () => {
 };
 
 export default SideInfoPanel;
+
+    
