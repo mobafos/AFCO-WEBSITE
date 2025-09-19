@@ -73,7 +73,7 @@ const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compa
       if (card) {
         const cardWidth = card.offsetWidth;
         const gap = parseInt(window.getComputedStyle(scrollContainerRef.current).gap, 10) || 24; // 24px is space-x-6
-        const scrollAmount = direction === 'left' ? -(cardWidth * 2 + gap * 2) : (cardWidth * 2 + gap * 2);
+        const scrollAmount = direction === 'left' ? -(cardWidth + gap) : (cardWidth + gap);
         scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
       }
     }
