@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Download } from 'lucide-react';
 import Link from 'next/link';
 import StatItem from '@/components/StatItem';
+import Image from 'next/image';
 
 const AboutHero = () => {
   const FADE_UP_VARIANT = {
@@ -17,14 +18,13 @@ const AboutHero = () => {
     <section className="relative w-full flex flex-col justify-center items-center text-center pt-48 pb-32 overflow-hidden bg-dark-navy text-white">
       {/* Background elements */}
       <div aria-hidden="true" className="absolute inset-0 z-0">
-        <video
-          src="https://videos.pexels.com/video-files/4417681/4417681-hd_1920_1080_30fps.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="https://images.pexels.com/videos/4417681/pexels-photo-4417681.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
+        <Image
+          src="https://i.ibb.co/kVG1wmCX/photo-1622546758596-f1f06ba11f58.jpg"
+          alt="Abstract background image"
+          fill
+          priority
           className="w-full h-full object-cover"
+          data-ai-hint="abstract background"
         />
         <div className="absolute inset-0 bg-black/60" />
         <div
