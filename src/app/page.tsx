@@ -5,7 +5,6 @@ import StatItem from '@/components/StatItem';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import SideInfoPanel from '@/components/SideInfoPanel';
-import AnimatedHeadline from '@/components/AnimatedHeadline';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import Image from 'next/image';
@@ -61,7 +60,7 @@ export default function Home() {
               </p>
 
               {/* Main Headline */}
-              <AnimatedHeadline text="Pakistan’s Most Trusted Corporate | Tax & Legal Advisors" />
+              <h1 className="font-headline text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6">Pakistan’s Most Trusted Corporate | Tax & Legal Advisors</h1>
 
               {/* Supporting Paragraph */}
               <p className="font-body text-gray-200 text-base md:text-lg lg:text-xl max-w-4xl mx-auto mb-8 md:mb-12">

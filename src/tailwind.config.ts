@@ -121,13 +121,33 @@ export default {
             transform: 'rotate(360deg)',
           },
         },
+        'timeline-growth': {
+          'from': { transform: 'scaleY(0)' },
+          'to': { transform: 'scaleY(1)' },
+        },
+        'float-1': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(-20px) rotate(10deg)' },
+        },
+        'float-2': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(-30px) rotate(-8deg)' },
+        },
+        'float-3': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(25px) rotate(15deg)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'scroll-x': 'scroll-x 20s linear infinite',
-        'fade-in-up': 'fade-in-up 0.5s ease-out forwards',
+        'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
         'spin-once': 'spin-once 0.6s ease-out',
+        'timeline-growth': 'timeline-growth 2s ease-out forwards',
+        'float-1': 'float-1 12s ease-in-out infinite',
+        'float-2': 'float-2 15s ease-in-out infinite',
+        'float-3': 'float-3 10s ease-in-out infinite',
       },
       letterSpacing: {
         '2px': '2px',
