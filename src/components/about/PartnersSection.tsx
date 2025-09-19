@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import AnimatedSection from '@/app/about/AnimatedSection';
@@ -10,8 +10,9 @@ import { Button } from '../ui/button';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: boolean }) => {
+  const AnimatedSectionComponent = AnimatedSection || (({ children }) => <>{children}</>);
   return (
-    <AnimatedSection className="w-full">
+    <AnimatedSectionComponent className="w-full">
       <div className={cn(
         "group relative grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-16 items-center p-4 transition-all duration-500 ease-in-out",
         "hover:scale-105 hover:z-10"
@@ -59,13 +60,17 @@ const PartnerRow = ({ partner, reverse = false }: { partner: any; reverse?: bool
         </div>
 
       </div>
-    </AnimatedSection>
+    </AnimatedSectionComponent>
   );
 };
 
 const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compact' }) => {
   const partners = teamData.filter(m => m.category === 'leadership');
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
@@ -78,6 +83,60 @@ const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compa
       }
     }
   };
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!scrollContainerRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX - scrollContainerRef.current.offsetLeft);
+    setScrollLeft(scrollContainerRef.current.scrollLeft);
+    scrollContainerRef.current.style.cursor = 'grabbing';
+    scrollContainerRef.current.style.userSelect = 'none';
+  };
+
+  const handleMouseLeave = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.style.cursor = 'grab';
+      scrollContainerRef.current.style.removeProperty('user-select');
+    }
+  };
+
+  const handleMouseUp = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.style.cursor = 'grab';
+      scrollContainerRef.current.style.removeProperty('user-select');
+    }
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDragging || !scrollContainerRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollContainerRef.current.offsetLeft;
+    const walk = (x - startX) * 2;
+    scrollContainerRef.current.scrollLeft = scrollLeft - walk;
+  };
+  
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!scrollContainerRef.current) return;
+    setIsDragging(true);
+    setStartX(e.touches[0].pageX - scrollContainerRef.current.offsetLeft);
+    setScrollLeft(scrollContainerRef.current.scrollLeft);
+  };
+  
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+  };
+  
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!isDragging || !scrollContainerRef.current) return;
+    const x = e.touches[0].pageX - scrollContainerRef.current.offsetLeft;
+    const walk = (x - startX) * 2;
+    scrollContainerRef.current.scrollLeft = scrollLeft - walk;
+  };
+
 
   if (variant === 'compact') {
     return (
@@ -117,7 +176,14 @@ const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compa
           
           <div
             ref={scrollContainerRef}
-            className="flex overflow-x-auto snap-x snap-mandatory space-x-6 pb-8 hide-scrollbar scroll-smooth"
+            onMouseDown={handleMouseDown}
+            onMouseLeave={handleMouseLeave}
+            onMouseUp={handleMouseUp}
+            onMouseMove={handleMouseMove}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            onTouchMove={handleTouchMove}
+            className="flex overflow-x-auto snap-x snap-mandatory space-x-6 pb-8 hide-scrollbar scroll-smooth cursor-grab"
           >
             {partners.map((partner) => (
               <div key={partner.name} className="flex-shrink-0 w-[90vw] md:w-[350px] snap-center">
@@ -153,10 +219,11 @@ const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compa
 
   // Default, full-description layout
   const [founder, partner1, partner2, partner3] = partners;
+  const AnimatedSectionComponent = AnimatedSection || (({ children }) => <>{children}</>);
   return (
     <section className="py-20 sm:py-28 bg-dark-navy overflow-hidden">
       <div className="container mx-auto px-4">
-        <AnimatedSection>
+        <AnimatedSectionComponent>
           <div className="text-center mb-16 sm:mb-20">
             <h2 className="text-5xl md:text-6xl font-headline font-bold">
               <span className="text-primary">Meet Our </span>
@@ -166,7 +233,7 @@ const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compa
               The driving force behind our firm's success and strategic vision.
             </p>
           </div>
-        </AnimatedSection>
+        </AnimatedSectionComponent>
 
         <div className="space-y-20 md:space-y-16">
           {founder && <PartnerRow partner={founder} reverse={false} />}
