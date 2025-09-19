@@ -82,7 +82,7 @@ const Footer = () => {
               </p>
               <em className="text-gray-400 block">“Advice That Matters”</em>
               <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold glow-on-hover">
-                 <a href="https://drive.google.com/file/d/1EaAjxezOQIIul9W-1ZgEI72zS-M8N2EW/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                 <a href="https://drive.google.com/file/d/1QsvmOYGrerIHJlCRhZaKk2IFdPLInHt2/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                    <FileText className="mr-2 h-4 w-4" />
                    View Company Profile
                  </a>
@@ -136,7 +136,7 @@ const Footer = () => {
                     </p>
                     <em className="text-gray-400 block">“Advice That Matters”</em>
                      <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold glow-on-hover">
-                       <a href="https://drive.google.com/file/d/1EaAjxezOQIIul9W-1ZgEI72zS-M8N2EW/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                       <a href="https://drive.google.com/file/d/1QsvmOYGrerIHJlCRhZaKk2IFdPLInHt2/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                          <FileText className="mr-2 h-4 w-4" />
                          View Company Profile
                        </a>
