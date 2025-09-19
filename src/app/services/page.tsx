@@ -10,6 +10,7 @@ import ScrollToTopButton from '@/components/ScrollToTopButton';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import { servicesData } from '@/lib/servicesData';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 
 const Footer = dynamic(() => import('@/components/Footer'));
 const ServicesSidebar = dynamic(() => import('@/components/ServicesSidebar'));
@@ -103,14 +104,13 @@ export default function ServicesPage() {
         <section className="relative w-full flex flex-col justify-center items-center text-center py-32 md:py-40">
             {/* Background elements are first in the DOM */}
             <div className="absolute top-0 left-0 w-full h-full">
-              <video
-                src="https://videos.pexels.com/video-files/8136060/8136060-uhd_2732_1440_25fps.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                poster="https://images.pexels.com/videos/8136060/pexels-photo-8136060.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
+              <Image
+                src="https://i.ibb.co/xKf1rgbc/work-5382501-960-720.jpg"
+                alt="Professional workspace with documents and a laptop"
+                fill
+                priority
                 className="w-full h-full object-cover"
+                data-ai-hint="professional workspace"
               />
               <div className="absolute inset-0 bg-dark-navy/60" />
               <div
