@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useRef } from 'react';
@@ -120,7 +121,7 @@ const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compa
           >
             {partners.map((partner) => (
               <div key={partner.name} className="flex-shrink-0 w-[90vw] md:w-[350px] snap-center">
-                <div className="group bg-white/5 border border-primary/20 rounded-lg overflow-hidden shadow-lg hover:shadow-primary/20 hover:border-primary transition-all duration-300 hover:scale-105">
+                <div className="group relative bg-white/5 border border-primary/20 rounded-lg overflow-hidden shadow-lg hover:shadow-primary/20 hover:border-primary transition-all duration-300 hover:scale-105">
                     <div className="relative w-full h-[400px]">
                       <Image
                           src={partner.photoUrl}
@@ -131,8 +132,13 @@ const PartnersSection = ({ variant = 'default' }: { variant?: 'default' | 'compa
                           sizes="(max-width: 767px) 90vw, 350px"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-dark-navy/80 to-transparent" />
+                       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h3 className="text-xl font-headline font-bold text-white">{partner.name}</h3>
+                        <p className="text-base text-primary mb-2">{partner.title}</p>
+                        <p className="text-sm text-gray-300">{partner.description}</p>
+                      </div>
                     </div>
-                    <div className="p-4 text-center">
+                     <div className="p-4 text-center transition-opacity duration-300 group-hover:opacity-0">
                         <h3 className="text-xl font-headline font-bold text-white">{partner.name}</h3>
                         <p className="text-base text-primary">{partner.title}</p>
                     </div>
