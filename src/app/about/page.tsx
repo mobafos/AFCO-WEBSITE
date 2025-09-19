@@ -11,7 +11,7 @@ const AboutHero = dynamic(() => import('./AboutHero'));
 const WhoWeAre = dynamic(() => import('./WhoWeAre'));
 const WhyChooseUs = dynamic(() => import('./WhyChooseUs'));
 const HistoryTimeline = dynamic(() => import('./HistoryTimeline'));
-const PartnersSection = dynamic(() => import('./PartnersSection'));
+const PartnersSection = dynamic(() => import('@/components/about/PartnersSection'));
 const TeamSection = dynamic(() => import('@/components/TeamSection'));
 const Achievements = dynamic(() => import('./Achievements'));
 const Affiliations = dynamic(() => import('./Affiliations'));
@@ -31,7 +31,7 @@ export default function AboutPage() {
         <WhoWeAre />
         <WhyChooseUs />
         <HistoryTimeline />
-        <PartnersSection />
+        <PartnersSection variant="compact" />
         <TeamSection showDescriptions={true} />
         <Achievements />
         <Affiliations />
