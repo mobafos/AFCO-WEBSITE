@@ -31,6 +31,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import { servicesData } from '@/lib/servicesData';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -117,48 +118,52 @@ const Navbar = () => {
               {navLinks.map((link) => (
                 <li key={link.label}>
                   {link.href === '/services' ? (
-                    <div 
-                      onMouseEnter={() => setOpenServiceMenu(true)}
-                      onMouseLeave={() => setOpenServiceMenu(false)}
-                      className="relative"
-                    >
-                      <DropdownMenu open={openServiceMenu} onOpenChange={setOpenServiceMenu}>
-                        <DropdownMenuTrigger asChild>
-                           <Link href={link.href} className={cn(
-                            "animated-gradient-underline flex items-center gap-1 text-base font-bold transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary",
-                            isScrolled ? "text-[#2E2E2E]" : "text-white"
-                          )}>
-                            {link.label}
-                            <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", openServiceMenu && "rotate-180")} />
-                          </Link>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent
-                          className={cn(
-                            "backdrop-blur-md p-1",
-                            isScrolled
-                              ? "bg-popover/90"
-                              : "bg-dark-navy/90 border-white/20 text-white"
-                          )}
+                     <DropdownMenu open={openServiceMenu} onOpenChange={setOpenServiceMenu}>
+                        <div 
+                          onMouseEnter={() => setOpenServiceMenu(true)}
+                          onMouseLeave={() => setOpenServiceMenu(false)}
+                          className="relative"
                         >
-                          {servicesData.map((service) => (
-                            <DropdownMenuItem
-                              key={service.id}
-                              asChild
+                            <DropdownMenuTrigger asChild>
+                               <button className={cn(
+                                "animated-gradient-underline flex items-center gap-1 text-base font-bold transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary",
+                                isScrolled ? "text-[#2E2E2E]" : "text-white"
+                              )}>
+                                {link.label}
+                                <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", openServiceMenu && "rotate-180")} />
+                              </button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent
                               className={cn(
-                                "cursor-pointer transition-all duration-300 ease-in-out",
-                                "focus:outline-none",
-                                "hover:bg-gradient-to-r hover:from-lime-green hover:to-teal-green hover:!text-primary-foreground hover:scale-105 hover:shadow-xl hover:shadow-primary/20",
-                                "focus:bg-gradient-to-r focus:from-lime-green focus:to-teal-green focus:!text-primary-foreground focus:scale-105 focus:shadow-xl focus:shadow-primary/20"
+                                "backdrop-blur-md p-1",
+                                isScrolled
+                                  ? "bg-popover/90"
+                                  : "bg-dark-navy/90 border-white/20 text-white"
                               )}
                             >
-                              <Link href={`/services/${service.id}`}>
-                                {service.title}
-                              </Link>
-                            </DropdownMenuItem>
-                          ))}
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
+                              <DropdownMenuItem asChild className="cursor-pointer font-bold">
+                                <Link href="/services">All Services</Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                              {servicesData.map((service) => (
+                                <DropdownMenuItem
+                                  key={service.id}
+                                  asChild
+                                  className={cn(
+                                    "cursor-pointer transition-all duration-300 ease-in-out",
+                                    "focus:outline-none",
+                                    "hover:bg-gradient-to-r hover:from-lime-green hover:to-teal-green hover:!text-primary-foreground hover:scale-105 hover:shadow-xl hover:shadow-primary/20",
+                                    "focus:bg-gradient-to-r focus:from-lime-green focus:to-teal-green focus:!text-primary-foreground focus:scale-105 focus:shadow-xl focus:shadow-primary/20"
+                                  )}
+                                >
+                                  <Link href={`/services/${service.id}`}>
+                                    {service.title}
+                                  </Link>
+                                </DropdownMenuItem>
+                              ))}
+                            </DropdownMenuContent>
+                        </div>
+                    </DropdownMenu>
                   ) : (
                     <Link href={link.href} className={cn(
                       "animated-gradient-underline inline-block text-base font-bold transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary",
@@ -321,5 +326,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
-    
