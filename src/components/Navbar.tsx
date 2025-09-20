@@ -125,13 +125,13 @@ const Navbar = () => {
                           className="relative"
                         >
                             <DropdownMenuTrigger asChild>
-                               <button className={cn(
+                               <Link href="/services" className={cn(
                                 "animated-gradient-underline flex items-center gap-1 text-base font-bold transition-all duration-300 ease-in-out hover:scale-110 hover:text-primary",
                                 isScrolled ? "text-[#2E2E2E]" : "text-white"
                               )}>
                                 {link.label}
                                 <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", openServiceMenu && "rotate-180")} />
-                              </button>
+                              </Link>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent
                               className={cn(
