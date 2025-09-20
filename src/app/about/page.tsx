@@ -31,7 +31,7 @@ export default function AboutPage() {
         <WhoWeAre />
         <WhyChooseUs />
         <HistoryTimeline />
-        <PartnersSection />
+        <PartnersSection variant="compact" />
         <TeamSection showDescriptions={true} />
         <Achievements />
         <Affiliations />
