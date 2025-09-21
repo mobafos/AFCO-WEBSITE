@@ -230,11 +230,11 @@ const Navbar = () => {
                             </SheetClose>
                         </div>
                         
-                        <div className="flex-grow overflow-y-auto px-6 py-8">
+                        <div className="flex-grow overflow-y-auto px-6 py-4">
                             <nav>
                                 <ul className="flex flex-col w-full space-y-4">
                                     {navLinks.map((link, index) => (
-                                        <li key={link.label} className="w-full text-center">
+                                        <li key={link.label} className="w-full">
                                             {link.label === 'Services' ? (
                                                 <Accordion type="single" collapsible className="w-full">
                                                     <AccordionItem value="services" className="border-b-0">
@@ -245,6 +245,13 @@ const Navbar = () => {
                                                         </AccordionTrigger>
                                                         <AccordionContent className="pt-2 text-center">
                                                             <ul className="flex flex-col space-y-2">
+                                                                <li>
+                                                                    <SheetClose asChild>
+                                                                        <Link href="/services" className="block rounded-md p-2 text-base font-medium text-white/80 hover:bg-white/10 hover:text-white">
+                                                                            All Services
+                                                                        </Link>
+                                                                    </SheetClose>
+                                                                </li>
                                                                 {servicesData.map(service => (
                                                                     <li key={service.id}>
                                                                         <SheetClose asChild>
