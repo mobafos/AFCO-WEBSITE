@@ -230,9 +230,9 @@ const Navbar = () => {
                             </SheetClose>
                         </div>
                         
-                        <div className="flex-grow overflow-y-auto px-6">
-                            <nav className="flex items-center h-full">
-                                <ul className="flex flex-col items-center justify-center w-full space-y-4">
+                        <div className="flex-grow overflow-y-auto px-6 py-8">
+                            <nav>
+                                <ul className="flex flex-col w-full space-y-4">
                                     {navLinks.map((link, index) => (
                                         <li key={link.label} className="w-full text-center">
                                             {link.label === 'Services' ? (
