@@ -20,7 +20,6 @@ import {
   Linkedin,
   Facebook,
   Instagram,
-  ChevronDown,
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
@@ -137,7 +136,7 @@ const Navbar = () => {
                                 isScrolled ? "text-[#2E2E2E]" : "text-white"
                               )}>
                                 {link.label}
-                                <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", openServiceMenu && "rotate-180")} />
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={cn("h-4 w-4 transition-transform duration-200", openServiceMenu && "rotate-180")}><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg>
                               </Link>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent
@@ -211,8 +210,8 @@ const Navbar = () => {
                 </SheetTrigger>
                 <SheetContent className="p-0 border-0 bg-gradient-to-b from-lime-green to-teal-green text-white data-[state=open]:animate-in data-[state=open]:fade-in data-[state=closed]:animate-out data-[state=closed]:fade-out">
                     <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
-                    <div className="flex flex-col h-full p-6">
-                        <div className="flex justify-between items-center mb-12">
+                    <div className="flex flex-col h-full">
+                        <div className="flex justify-between items-center p-6 mb-2 flex-shrink-0">
                             <SheetClose asChild>
                                 <Link href="/">
                                     <Image
@@ -230,47 +229,49 @@ const Navbar = () => {
                                 </Button>
                             </SheetClose>
                         </div>
+                        
+                        <div className="flex-grow overflow-y-auto px-6">
+                            <nav className="flex items-center h-full">
+                                <ul className="flex flex-col items-center justify-center w-full space-y-4">
+                                    {navLinks.map((link, index) => (
+                                        <li key={link.label} className="w-full text-center">
+                                            {link.label === 'Services' ? (
+                                                <Accordion type="single" collapsible className="w-full">
+                                                    <AccordionItem value="services" className="border-b-0">
+                                                        <AccordionTrigger className="w-full justify-center text-3xl font-bold py-2 hover:no-underline [&[data-state=open]>svg]:text-primary">
+                                                            <span className="flex items-center gap-3">
+                                                                {link.label}
+                                                            </span>
+                                                        </AccordionTrigger>
+                                                        <AccordionContent className="pt-2 text-center">
+                                                            <ul className="flex flex-col space-y-2">
+                                                                {servicesData.map(service => (
+                                                                    <li key={service.id}>
+                                                                        <SheetClose asChild>
+                                                                            <Link href={`/services/${service.id}`} className="block rounded-md p-2 text-base font-medium text-white/80 hover:bg-white/10 hover:text-white">
+                                                                                {service.title}
+                                                                            </Link>
+                                                                        </SheetClose>
+                                                                    </li>
+                                                                ))}
+                                                            </ul>
+                                                        </AccordionContent>
+                                                    </AccordionItem>
+                                                </Accordion>
+                                            ) : (
+                                                <SheetClose asChild>
+                                                    <Link href={link.href} className="block text-3xl font-bold py-2 rounded-lg transition-all duration-200 hover:bg-white/10 hover:scale-105">
+                                                        {link.label}
+                                                    </Link>
+                                                </SheetClose>
+                                            )}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </nav>
+                        </div>
 
-                        <nav className="flex-grow flex items-center">
-                            <ul className="flex flex-col items-center justify-center w-full space-y-4">
-                                {navLinks.map((link, index) => (
-                                    <li key={link.label} className="w-full text-center">
-                                        {link.label === 'Services' ? (
-                                            <Accordion type="single" collapsible className="w-full">
-                                                <AccordionItem value="services" className="border-b-0">
-                                                    <AccordionTrigger className="w-full justify-center text-3xl font-bold py-2 hover:no-underline [&[data-state=open]>svg]:text-primary">
-                                                        <span className="flex items-center gap-3">
-                                                            {link.label}
-                                                        </span>
-                                                    </AccordionTrigger>
-                                                    <AccordionContent className="pt-2 text-center">
-                                                        <ul className="flex flex-col space-y-2">
-                                                            {servicesData.map(service => (
-                                                                <li key={service.id}>
-                                                                    <SheetClose asChild>
-                                                                        <Link href={`/services/${service.id}`} className="block rounded-md p-2 text-base font-medium text-white/80 hover:bg-white/10 hover:text-white">
-                                                                            {service.title}
-                                                                        </Link>
-                                                                    </SheetClose>
-                                                                </li>
-                                                            ))}
-                                                        </ul>
-                                                    </AccordionContent>
-                                                </AccordionItem>
-                                            </Accordion>
-                                        ) : (
-                                            <SheetClose asChild>
-                                                <Link href={link.href} className="block text-3xl font-bold py-2 rounded-lg transition-all duration-200 hover:bg-white/10 hover:scale-105">
-                                                    {link.label}
-                                                </Link>
-                                            </SheetClose>
-                                        )}
-                                    </li>
-                                ))}
-                            </ul>
-                        </nav>
-
-                        <div className="mt-auto flex flex-col items-center gap-6">
+                        <div className="p-6 mt-auto flex flex-col items-center gap-6 flex-shrink-0">
                             <SheetClose asChild>
                                 <Link href="/contact" className="w-full max-w-sm">
                                     <Button className="btn-pulse-rounded w-full h-auto py-3 bg-primary text-primary-foreground font-bold text-lg rounded-lg shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:bg-primary hover:shadow-[0_0_20px_5px_hsl(var(--primary)/0.5)]">
