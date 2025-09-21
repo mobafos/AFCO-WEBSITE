@@ -243,7 +243,6 @@ const Navbar = () => {
                                                     <AccordionTrigger className="w-full justify-center text-3xl font-bold py-2 hover:no-underline [&[data-state=open]>svg]:text-primary">
                                                         <span className="flex items-center gap-3">
                                                             {link.label}
-                                                            <ChevronDown className="h-6 w-6 transition-transform duration-200" />
                                                         </span>
                                                     </AccordionTrigger>
                                                     <AccordionContent className="pt-2 text-center">
@@ -306,6 +305,8 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+    
 
     
 
