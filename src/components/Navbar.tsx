@@ -9,6 +9,7 @@ import {
   SheetContent,
   SheetTrigger,
   SheetClose,
+  SheetTitle,
 } from '@/components/ui/sheet';
 import {
   Menu,
@@ -211,6 +212,7 @@ const Navbar = () => {
                   </Button>
                 </SheetTrigger>
                 <SheetContent className="p-0 border-0 bg-gradient-to-b from-lime-green to-teal-green text-white data-[state=open]:animate-in data-[state=open]:fade-in data-[state=closed]:animate-out data-[state=closed]:fade-out">
+                    <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
                     <div className="flex flex-col h-full p-6">
                         <div className="flex justify-between items-center mb-12">
                             <SheetClose asChild>
@@ -304,5 +306,7 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+    
 
     
