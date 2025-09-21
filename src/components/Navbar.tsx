@@ -9,7 +9,6 @@ import {
   SheetContent,
   SheetTrigger,
   SheetClose,
-  SheetTitle,
 } from '@/components/ui/sheet';
 import {
   Menu,
@@ -38,19 +37,27 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 
 // Icons for social links in the drawer footer
 const TikTokIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" className="h-5 w-5">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" className="h-6 w-6">
       <title>TikTok</title>
       <path d="M232 64.006a72.08 72.08 0 0 1-47.3-17.7A71.52 71.52 0 0 1 160 6.006a8 8 0 0 0-8-8h-32a8 8 0 0 0-8 8v144a24 24 0 1 1-24-24 8 8 0 0 0 8-8v-32a8 8 0 0 0-8-8 72 72 0 1 0 72 72v-70.1a103.7 103.7 0 0 0 40 10.1 8 8 0 0 0 8-8v-32a8 8 0 0 0-8-8Z"/>
     </svg>
 );
 const XSocialIcon = () => (
-    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-5 w-5">
+    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-6 w-6">
         <title>X</title>
         <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.153h7.57l5.465 6.926L18.901 1.153zM16.91 20.64h2.036L6.61 3.24H4.42l12.49 17.4z"/>
     </svg>
 );
+
+const WhatsAppIcon = () => (
+    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-6 w-6">
+    <title>WhatsApp</title>
+    <path d="M12.04 2.004c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.77 3.05 1.18 4.79 1.18h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM12.04 20.15c-1.5 0-2.96-.39-4.29-1.13L3.81 20.2l1.2-3.94c-.85-1.38-1.32-2.97-1.32-4.63 0-4.54 3.69-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.55-3.69 8.24-8.24 8.24zm4.52-6.14c-.25-.12-1.47-.72-1.7-.82-.22-.1-.38-.12-.54.12-.16.25-.64.82-.79.98-.15.16-.3.18-.54.06-.25-.12-1.06-.39-2.02-1.25-.75-.66-1.25-1.48-1.4-1.73-.15-.25-.02-.38.1-.51.11-.11.25-.29.38-.43s.16-.25.24-.42c.08-.17.04-.31-.02-.43s-.54-1.29-.74-1.77c-.2-.48-.4-.41-.54-.42-.14-.01-.3 0-.46 0-.16 0-.42.06-.64.31-.22.25-.86.85-.86 2.07 0 1.22.88 2.4 1 2.56.12.16 1.76 2.68 4.28 3.77.6.26 1.08.42 1.45.53.64.2 1.22.17 1.69.1.5-.08 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/>
+  </svg>
+);
+
 const XIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-8 h-8">
     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
   </svg>
 );
@@ -84,6 +91,7 @@ const Navbar = () => {
     { href: 'https://www.instagram.com/afco.isb/', icon: Instagram, label: 'Instagram' },
     { href: 'https://www.facebook.com/afcollp/', icon: Facebook, label: 'Facebook' },
     { href: 'https://www.x.com/afcollp', icon: XSocialIcon, label: 'X' },
+     { href: 'https://api.whatsapp.com/send/?phone=92516124100', icon: WhatsAppIcon, label: 'WhatsApp' },
   ];
 
 
@@ -202,120 +210,90 @@ const Navbar = () => {
                     <span className="sr-only">Open menu</span>
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="w-full max-w-sm p-0 bg-transparent border-0">
-                  <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
-                  <div className="relative flex h-full w-full">
-                    {/* Glassmorphism Background */}
-                    <div className="absolute inset-0 bg-white/80 backdrop-blur-md rounded-r-2xl shadow-2xl"></div>
-
-                    {/* Content Container */}
-                    <div className="relative flex h-full w-full">
-                      {/* Brand Zone */}
-                      <div className="w-24 flex-shrink-0 bg-gradient-to-b from-lime-green to-teal-green rounded-l-2xl flex flex-col items-center justify-between p-4 text-white overflow-hidden">
-                        <div className="flex flex-col items-center text-center opacity-0 animate-logo-pop-in" style={{ animationDelay: '100ms' }}>
-                          <SheetClose asChild>
-                            <Link href="/">
-                              <Image
-                                src="https://i.ibb.co/VYXPZ921/Untitled-design.png"
-                                alt="AFCO Logo"
-                                width={80}
-                                height={80}
-                              />
-                            </Link>
-                          </SheetClose>
-                        </div>
-                        <div className="text-center text-xs text-gray-400">
-                            <p>&copy; {new Date().getFullYear()} AFCO LLP</p>
-                        </div>
-                      </div>
-
-                      {/* Nav Zone */}
-                      <div className="flex-grow flex flex-col p-4 sm:p-6 overflow-y-auto">
-                        <div className="flex justify-end mb-4 sm:mb-8">
+                <SheetContent className="p-0 border-0 bg-gradient-to-b from-lime-green to-teal-green text-white data-[state=open]:animate-in data-[state=open]:fade-in data-[state=closed]:animate-out data-[state=closed]:fade-out">
+                    <div className="flex flex-col h-full p-6">
+                        <div className="flex justify-between items-center mb-12">
                             <SheetClose asChild>
-                                <Button variant="ghost" size="icon" className="group/close h-10 w-10 rounded-full hover:bg-black/10">
+                                <Link href="/">
+                                    <Image
+                                        src="https://i.ibb.co/VYXPZ921/Untitled-design.png"
+                                        alt="AFCO Logo White"
+                                        width={100}
+                                        height={100}
+                                    />
+                                </Link>
+                            </SheetClose>
+                            <SheetClose asChild>
+                                <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full text-white hover:bg-white/20">
                                     <XIcon />
                                     <span className="sr-only">Close</span>
                                 </Button>
                             </SheetClose>
                         </div>
 
-                        <nav className="flex-grow">
-                          <ul className="flex flex-col space-y-1">
-                            {navLinks.map((link, index) => (
-                              <li key={link.label} className="opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${200 + index * 50}ms` }}>
-                                {link.label === 'Services' ? (
-                                  <Accordion type="single" collapsible className="w-full">
-                                    <AccordionItem value="services" className="border-b-0">
-                                      <div className="flex w-full items-center justify-between rounded-lg hover:bg-primary/10 group">
-                                        <SheetClose asChild>
-                                          <Link
-                                            href={link.href}
-                                            className="flex flex-1 items-center gap-3 p-2 sm:p-3 text-base sm:text-lg font-medium text-foreground group-hover:text-primary"
-                                          >
-                                            <link.icon className="h-5 w-5" />
-                                            <span>{link.label}</span>
-                                          </Link>
-                                        </SheetClose>
-                                        <AccordionTrigger className="flex-none p-2 rounded-lg hover:bg-accent/10 hover:no-underline [&_svg]:h-5 [&_svg]:w-5" />
-                                      </div>
-                                      <AccordionContent className="pt-2">
-                                        <ul className="flex flex-col space-y-1 pl-11">
-                                          {servicesData.map(service => (
-                                            <li key={service.id}>
-                                              <SheetClose asChild>
-                                                <Link href={`/services/${service.id}`} className="block rounded-md p-2 text-sm text-foreground hover:bg-primary/10 hover:text-primary">
-                                                  {service.title}
+                        <nav className="flex-grow flex items-center">
+                            <ul className="flex flex-col items-center justify-center w-full space-y-4">
+                                {navLinks.map((link, index) => (
+                                    <li key={link.label} className="w-full text-center">
+                                        {link.label === 'Services' ? (
+                                            <Accordion type="single" collapsible className="w-full">
+                                                <AccordionItem value="services" className="border-b-0">
+                                                    <AccordionTrigger className="w-full justify-center text-3xl font-bold py-2 hover:no-underline [&[data-state=open]>svg]:text-primary">
+                                                        <span className="flex items-center gap-3">
+                                                            {link.label}
+                                                            <ChevronDown className="h-6 w-6 transition-transform duration-200" />
+                                                        </span>
+                                                    </AccordionTrigger>
+                                                    <AccordionContent className="pt-2 text-center">
+                                                        <ul className="flex flex-col space-y-2">
+                                                            {servicesData.map(service => (
+                                                                <li key={service.id}>
+                                                                    <SheetClose asChild>
+                                                                        <Link href={`/services/${service.id}`} className="block rounded-md p-2 text-base font-medium text-white/80 hover:bg-white/10 hover:text-white">
+                                                                            {service.title}
+                                                                        </Link>
+                                                                    </SheetClose>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </AccordionContent>
+                                                </AccordionItem>
+                                            </Accordion>
+                                        ) : (
+                                            <SheetClose asChild>
+                                                <Link href={link.href} className="block text-3xl font-bold py-2 rounded-lg transition-all duration-200 hover:bg-white/10 hover:scale-105">
+                                                    {link.label}
                                                 </Link>
-                                              </SheetClose>
-                                            </li>
-                                          ))}
-                                        </ul>
-                                      </AccordionContent>
-                                    </AccordionItem>
-                                  </Accordion>
-                                ) : (
-                                  <SheetClose asChild>
-                                    <Link href={link.href} className="flex items-center gap-3 p-2 sm:p-3 rounded-lg text-base sm:text-lg font-medium text-foreground transition-all duration-200 hover:bg-primary/10 hover:text-primary hover:pl-5">
-                                      <link.icon className="h-5 w-5" />
-                                      <span>{link.label}</span>
-                                    </Link>
-                                  </SheetClose>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
+                                            </SheetClose>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
                         </nav>
 
-                        <div className="mt-auto flex flex-col gap-4">
-                            <div className="opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${200 + navLinks.length * 50}ms` }}>
-                                <SheetClose asChild>
-                                    <Link href="/contact">
-                                        <Button className="btn-pulse-rounded w-full h-auto py-3 leading-tight whitespace-normal text-center bg-primary text-primary-foreground font-bold text-base sm:text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:bg-primary hover:shadow-[0_0_20px_5px_hsl(var(--primary)/0.5)] relative">
-                                            <span>Book A Consultation</span>
-                                        </Button>
-                                    </Link>
-                                </SheetClose>
-                            </div>
+                        <div className="mt-auto flex flex-col items-center gap-6">
+                            <SheetClose asChild>
+                                <Link href="/contact" className="w-full max-w-sm">
+                                    <Button className="btn-pulse-rounded w-full h-auto py-3 bg-primary text-primary-foreground font-bold text-lg rounded-lg shadow-lg transition-all duration-300 ease-in-out hover:scale-105 hover:bg-primary hover:shadow-[0_0_20px_5px_hsl(var(--primary)/0.5)]">
+                                        Book a Consultation
+                                    </Button>
+                                </Link>
+                            </SheetClose>
 
-                            <div className="pt-4 border-t border-gray-200 opacity-0 animate-drawer-item-slide-in" style={{ animationDelay: `${250 + navLinks.length * 50}ms` }}>
-                                <div className="flex justify-center items-center gap-3 sm:gap-4 mb-2 sm:mb-3">
-                                  {socialLinks.map((link) => (
-                                      <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-primary transition-colors">
+                            <div className="flex justify-center items-center gap-4">
+                                {socialLinks.map((link) => (
+                                    <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="text-white hover:text-primary transition-colors hover:scale-110">
                                         <link.icon />
                                         <span className="sr-only">{link.label}</span>
-                                      </a>
-                                  ))}
-                                </div>
-                                <div className="text-center">
-                                    <a href="mailto:info@afcollp.com" className="block text-sm text-gray-600 hover:text-primary">info@afcollp.com</a>
-                                    <a href="tel:+92516124100" className="block text-sm text-gray-600 hover:text-primary">+92-51-6124100</a>
-                                </div>
+                                    </a>
+                                ))}
+                            </div>
+                            <div className="text-center text-sm">
+                                <a href="mailto:info@afcollp.com" className="block hover:underline">info@afcollp.com</a>
+                                <a href="tel:+92516124100" className="block hover:underline">+92-51-6124100</a>
                             </div>
                         </div>
-                      </div>
                     </div>
-                  </div>
                 </SheetContent>
               </Sheet>
             </div>
@@ -326,3 +304,5 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+    
