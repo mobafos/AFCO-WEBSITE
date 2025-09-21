@@ -4,7 +4,6 @@ import Navbar from '@/components/Navbar';
 import StatItem from '@/components/StatItem';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import SideInfoPanel from '@/components/SideInfoPanel';
 import FloatingSocialMenu from '@/components/FloatingSocialMenu';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import Image from 'next/image';
@@ -26,7 +25,6 @@ export default function Home() {
       <Navbar />
       <main className="flex-grow">
         <section className="relative flex flex-col overflow-hidden">
-          <SideInfoPanel />
           <div aria-hidden="true" className="absolute inset-0">
             <video
               src="https://videos.pexels.com/video-files/16555148/16555148-uhd_2560_1440_50fps.mp4"

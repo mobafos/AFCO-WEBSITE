@@ -15,13 +15,11 @@ import {
   Menu,
   Home,
   Briefcase,
-  Users,
   Info,
   Mail,
   Linkedin,
   Facebook,
   Instagram,
-  FileText,
   ChevronDown,
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -305,9 +303,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
-    
-
-    
-
-    
